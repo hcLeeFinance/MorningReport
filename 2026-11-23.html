@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>每日晨報 - 2026-11-23 全球市場觀盤與台股開盤焦點</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --card-border: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-blue: #38bdf8;
+            --accent-purple: #c084fc;
+            --accent-green: #34d399;
+            --accent-gold: #fbbf24;
+            --up-color: #ef4444;
+            --down-color: #10b981;
+            --hm-pos: #f87171;
+            --hm-neg: #34d399;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft JhengHei", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+        .top-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            border-bottom: 1px solid var(--card-border);
+            padding: 14px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .brand-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .history-select {
+            background: rgba(15, 23, 42, 0.9);
+            color: var(--accent-blue);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+        }
+        .report-date-badge {
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent-blue);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+        .container {
+            max-width: 960px;
+            margin: 20px auto 0;
+            padding: 0 16px;
+        }
+        .hero-banner {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 24px 20px;
+            margin-bottom: 24px;
+        }
+        .hero-title { font-size: 1.45rem; font-weight: 800; margin-bottom: 16px; color: #ffffff; display: flex; align-items: center; gap: 8px; }
+
+        .hero-highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .highlight-item {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        @media (max-width: 640px) {
+            .highlight-item { flex-direction: column; gap: 6px; }
+        }
+        .highlight-tag {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            white-space: nowrap;
+            display: inline-block;
+        }
+        .tag-us { background: rgba(56, 189, 248, 0.2); color: var(--accent-blue); border: 1px solid rgba(56, 189, 248, 0.4); }
+        .tag-global { background: rgba(192, 132, 252, 0.2); color: var(--accent-purple); border: 1px solid rgba(192, 132, 252, 0.4); }
+        .tag-tw { background: rgba(251, 191, 36, 0.2); color: var(--accent-gold); border: 1px solid rgba(251, 191, 36, 0.4); }
+        .highlight-text { font-size: 0.92rem; color: #e2e8f0; line-height: 1.6; }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        @media (min-width: 640px) {
+            .chart-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .index-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .index-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+        .index-name { font-size: 1rem; font-weight: 700; color: #ffffff; }
+        .index-subname { font-size: 0.75rem; color: var(--text-muted); }
+        .index-price { font-size: 1.25rem; font-weight: 800; margin-top: 2px; }
+        .chart-container { margin-top: 10px; width: 100%; }
+
+        .section-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+        .section-header {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .asset-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        @media (min-width: 640px) {
+            .asset-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        .asset-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 14px;
+        }
+        .asset-label { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; }
+        .asset-val { font-size: 1.1rem; font-weight: 700; color: #ffffff; }
+
+        .table-responsive { width: 100%; overflow-x: auto; margin-bottom: 16px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th { background: rgba(15, 23, 42, 0.8); color: var(--text-muted); padding: 10px 12px; text-align: left; font-weight: 600; }
+        td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .badge-tag { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; }
+        .badge-up { background: rgba(239, 68, 68, 0.15); color: var(--up-color); border: 1px solid rgba(239, 68, 68, 0.3); }
+        .badge-down { background: rgba(16, 185, 129, 0.15); color: var(--down-color); border: 1px solid rgba(16, 185, 129, 0.3); }
+        .badge-na { background: rgba(148, 163, 184, 0.12); color: var(--text-muted); border: 1px solid rgba(148, 163, 184, 0.3); }
+        .up { color: var(--up-color); }
+        .down { color: var(--down-color); }
+
+        table.heatmap-table { border-collapse: collapse; font-size: 0.78rem; width: 100%; min-width: 780px; }
+        table.heatmap-table th, table.heatmap-table td { padding: 6px 8px; text-align: center; }
+        table.heatmap-table th { background: rgba(15,23,42,0.8); color: var(--text-muted); font-weight: 600; position: sticky; top: 0; }
+        .hm-year { text-align: left; font-weight: 700; color: var(--text-main); position: sticky; left: 0; background: var(--card-bg); }
+        .hm-cell { font-weight: 600; }
+        .hm-pos { background: rgba(248, 113, 113, 0.22); color: var(--hm-pos); }
+        .hm-neg { background: rgba(52, 211, 153, 0.22); color: var(--hm-neg); }
+        .hm-empty { color: var(--text-muted); font-weight: 400; }
+        .hm-live { outline: 1.5px dashed currentColor; outline-offset: -1.5px; }
+        .hm-mdd { color: #fbbf24; background: rgba(251, 191, 36, 0.1); }
+        .hm-avg-row .hm-year, .hm-avg-row .hm-cell { border-top: 2px solid var(--card-border); font-weight: 800; }
+        .hm-avg { background: rgba(148, 163, 184, 0.15); color: var(--text-main); }
+
+        .lookback-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+        .lookback-label { font-size: 0.8rem; color: var(--text-muted); margin-right: 2px; }
+        .lookback-chip {
+            border: 1px solid var(--card-border);
+            background: rgba(255,255,255,0.05);
+            color: var(--text-main);
+            border-radius: 999px;
+            padding: 5px 14px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .lookback-chip.active { background: var(--accent-blue); color: #0f172a; border-color: var(--accent-blue); }
+
+        .analysis-box {
+            background: linear-gradient(135deg, rgba(30,41,59,0.9) 0%, rgba(15,23,42,0.9) 100%);
+            border-left: 4px solid var(--accent-blue);
+            border-radius: 0 12px 12px 0;
+            padding: 16px;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+        .analysis-box h4 { color: var(--accent-blue); font-size: 1.05rem; margin-bottom: 8px; font-weight: 700; }
+
+        .taiwan-box {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 1) 0%, rgba(15, 23, 42, 1) 100%);
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+        .taiwan-header { color: var(--accent-gold); font-weight: 700; font-size: 1.2rem; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+
+        footer { text-align: center; color: var(--text-muted); font-size: 0.8rem; margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <header class="top-header">
+        <div class="header-content">
+            <span class="brand-title"><span>📈</span> FinLab 每日晨報戰情室</span>
+            <div class="header-right">
+                <select id="quickHistorySelect" class="history-select" onchange="if(this.value) window.location.href=this.value;">
+                    <option value="">📅 切換歷史日報...</option>
+                </select>
+                <div class="report-date-badge">2026-11-23</div>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <!-- Data-as-of notice: generation timestamp + live-vs-close data caveat -->
+        <div style="background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; font-size: 0.85rem; color: var(--text-muted);">
+            🕒 本報告產出時間：<strong style="color:#38bdf8;">2026-11-23 06:32（台灣時間）</strong>。所有指數與商品報酬皆為擷取產出當下之即時報價：已收盤市場（如美股、歐股）為當日正式收盤數據；尚在交易中的市場（如產出當下已開盤之亞太／東南亞股市）則反映截至產出當下的盤中最新走勢，並非前一交易日收盤價，請留意數據性質再行判讀。
+        </div>
+        <!-- Hero Section with Summary Highlights -->
+        <div class="hero-banner">
+            <h1 class="hero-title"><span>🎯</span> 全球市場觀盤與台股開盤焦點速覽</h1>
+            
+            <div class="hero-highlights">
+                <div class="highlight-item">
+                    <span class="highlight-tag tag-us">美股觀盤</span>
+                    <div class="highlight-text">
+                        道瓊工業 <span class="badge-tag badge-down">-949.77 (-1.93%)</span>、標普500 <span class="badge-tag badge-down">-265.44 (-3.70%)</span>、那斯達克 <span class="badge-tag badge-down">-1261.47 (-5.28%)</span>、費半 <span class="badge-tag badge-down">-1011.13 (-10.73%)</span>。<strong>VIX 恐慌指數報 35.89 (+26.20%)</strong>，美債 10 年期殖利率報 <strong>4.91%</strong>。 美股上週五（11/20）在路透獨家揭露美國證交會（SEC）執法部門正檢視輝達（NVIDIA）潛在會計處理與財務揭露議題的震撼彈下，引爆全面性科技與半導體恐慌性拋售：費城半導體指數單日狂瀉 10.73% 收 8,408.59 點，那斯達克綜合指數重挫 5.28% 收 22,617.73 點（一舉吐光 2026 年全年漲幅），標普 500 指數下跌 3.70% 收 6,910.39 點（自 52 週高點 7,844.52 點累計回檔 11.9%，正式步入技術性修正區間），道瓊工業指數下挫 1.93% 收 48,147.33 點。焦點個股方面，輝達（NVDA）單日暴跌 14.01% 收 125.53 美元並創 52 週新低，單日市值蒸發近 5,000 億美元；AI 晶片與記憶體板塊全線重創，美光（MU）重挫約 13.9%、AMD 跌約 13.3%、博通（AVGO）挫約 12.2%，台積電 ADR 大跌 9.48% 收 318.71 美元；剛掛牌的 AI 獨角獸 Anthropic（ANT）於上市次日亦遭獲利了結與風險趨避拖累，收跌約 8.5% 至 9.1%。
+                    </div>
+                </div>
+                <div class="highlight-item">
+                    <span class="highlight-tag tag-global">全球資產</span>
+                    <div class="highlight-text">
+                        美元指數報 <strong>103.84 (+0.03%)</strong>，紐約黃金 <strong>$3,515.40 (+0.00%)</strong>，輕原油 <strong>$83.41 (+0.00%)</strong>；美股科技與晶片恐慌性拋售引爆全球避險資金湧入美債，推低 10 年期殖利率重返 5% 下方至 4.91%，惟美元指數高居 103.84 壓抑黃金瀕臨 52 週低點，歐亞股市除印度逆勢收紅外全面遭逢重挫。 跨資產市場呈現典型的「股債蹺蹺板避險」與「強美元流動性擠壓」雙重格局：避險買盤湧入美國公債，將 10 年期美債殖利率單日壓低 2.77% 至 4.91%（重返 5% 大關下方，仍處 52 週區間 91.6% 高分位），ICE BofA MOVE 美債波動度指數同步跳升至 106.31。匯市方面，美元指數（DXY）微升 0.03% 報 103.84（高踞 52 週位階 98.5%），美元兌新台幣報 32.96 元（+0.03%，52 週位階 93.2%），日圓則在避險平倉需求下走強、美元兌日圓回落 0.65% 至 158.57。大宗商品方面，紐約黃金期貨報 3,515.40 美元（+0.00%，跌至 52 週位階僅 0.6%，距 52 週低點 3,502.90 美元僅一步之遙），輕原油（WTI）報 83.41 美元（+0.00%）。區域股市方面，歐股全線收黑（EuroStoxx50 跌 2.81%、德國 DAX 跌 2.60%、法國 CAC 跌 1.89%、英國富時跌 1.02%）；亞太市場同步遭遇猛烈外溢賣壓，韓股 KOSPI 重挫 5.21%、日經 225 大跌 5.06%、新加坡 STI 跌 2.05%、泰國 SET 跌 1.31%，僅印度 Nifty50 逆勢勁揚 2.27%。
+                    </div>
+                </div>
+                <div class="highlight-item">
+                    <span class="highlight-tag tag-tw">台股開盤</span>
+                    <div class="highlight-text">
+                        台積電 ADR 報 <strong>318.71 (-9.48%)</strong>，美元/新台幣 <strong>32.96</strong>。台股在創紀錄單週重挫後，今晨將正面迎戰夜盤失守 34,000 點衝擊與金管會「限空令 3.0」暨國安基金進場之政策防線，早盤切忌於恐慌斷頭潮中殺低，應嚴密檢視 34,000 點整數關卡與台積電 1,900～2,000 元之官股承接與量縮止跌訊號。 台股上週五（11/20）在美股連跌與多殺多斷頭壓力下，終場重挫 2,393.60 點（-6.23%）收 36,033.29 點，成交金額爆出 9,323.21 億元巨量，累計全週狂瀉 7,641.83 點（單週跌幅 17.5% 創史上最慘單週紀錄）；櫃買指數同步暴跌 7.72%，權值王台積電盤中一度下探 1,970 元，尾盤獲護盤買盤拉抬力守 2,000 元大關。籌碼面出現歷史級清洗：集中市場單日融資餘額暴減 491.41 億元（創歷史最大單日減額）降至 4,352.27 億元，單日融資追繳戶數飆升至 6,462 戶；三大法人合計賣超 522.46 億元（自營商大砍 340.84 億、外資賣超收斂至 94.13 億、投信賣超 87.49 億）。惟週五夜盤受費半崩跌 10.73% 與台積電 ADR 重挫 9.48% 衝擊，台指期夜盤大跌逾 1,800 點失守 34,000 點下探 33,919 點附近。面對系統性恐慌，週末（11/21～22）政府全面總動員：財政部正式證實國安基金已進場護盤、行政院長卓榮泰緊急召集四大財經部會應變，金管會更宣布自今日（11/23）起祭出「限空令 3.0」五大措施（全面禁止平盤以下放空、最低融券保證金成數拉高至史上最高 150%、暫停受理新發行認售權證、鼓勵庫藏股納入 ESG 評鑑及金融機構暫停出借股票與召回借券），證交所亦於 11/22 邀集 10 家大型券商研議將融資維持率由 130% 短期調降至 120%。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Daily Financial News Digest (US & Taiwan, agent-curated) -->
+        
+        <div class="section-card" style="border-left: 4px solid var(--accent-blue);">
+            <div class="section-header" style="color:var(--accent-blue);">
+                <span>📰</span> 今日財經焦點新聞 (Daily Financial News Digest)
+            </div>
+            <h4 style="color:var(--accent-blue); margin:4px 0 8px;">🇺🇸 美國財經焦點新聞 (Reuters／Bloomberg／CNBC／Investing.com)</h4>
+            
+            <div style="margin-bottom:14px;">
+                <div style="font-size:0.82rem; font-weight:700; color:var(--accent-blue); margin-bottom:6px;">Reuters</div>
+                <ul style="margin:0; padding-left:18px; font-size:0.88rem; line-height:1.7; color:var(--text-main);"><li style="margin-bottom:4px;"><strong>Nvidia plunges 14.01% to 52-week low of $125.53, wiping out ~$500B in value after report of US SEC accounting and disclosure probe</strong> — 路透於 11 月 20 日獨家報導美國證交會（SEC）執法部門正檢視輝達潛在會計與財務揭露議題，引爆輝達股價單日暴跌 14.01% 收 125.53 美元，單日蒸發近 5,000 億美元市值。</li><li style="margin-bottom:4px;"><strong>Safe-haven Treasury rally pulls 10-year yield back below 5% to 4.91% while MOVE bond volatility index breaks above 106</strong> — 股市暴跌觸發資金湧入美國公債避險，10 年期美債殖利率回落 2.77% 至 4.91%，但債市波動率指標 MOVE 指數逆勢大漲突破百點至 106.31，反映利率與總經不確定性高企。</li></ul>
+            </div>
+            <div style="margin-bottom:14px;">
+                <div style="font-size:0.82rem; font-weight:700; color:var(--accent-green); margin-bottom:6px;">CNBC</div>
+                <ul style="margin:0; padding-left:18px; font-size:0.88rem; line-height:1.7; color:var(--text-main);"><li style="margin-bottom:4px;"><strong>S&P 500 tumbles 3.70% into correction territory while Nasdaq crashes 5.28% to erase all 2026 gains in brutal Friday rout</strong> — 受 AI 晶片股恐慌性拋售與緊縮預期夾擊，標普 500 週五重挫 3.70% 收 6,910.39 點（自高點回檔逾 10% 正式步入修正），那斯達克崩跌 5.28% 收 22,617.73 點吐光今年全部漲幅，道瓊跌 1.93%。</li></ul>
+            </div>
+            <div style="margin-bottom:14px;">
+                <div style="font-size:0.82rem; font-weight:700; color:var(--accent-purple); margin-bottom:6px;">Bloomberg</div>
+                <ul style="margin:0; padding-left:18px; font-size:0.88rem; line-height:1.7; color:var(--text-main);"><li style="margin-bottom:4px;"><strong>Philadelphia Semiconductor Index craters 10.73% as AMD, Broadcom, Micron suffer double-digit losses and TSMC ADR drops 9.48%</strong> — 費城半導體指數週五狂瀉 10.73% 收 8,408.59 點，晶片權值股全線重創：美光跌約 13.9%、AMD 跌約 13.3%、博通跌約 12.2%，台積電 ADR 重挫 9.48% 收 318.71 美元。</li><li style="margin-bottom:4px;"><strong>US high-yield credit spreads widen past 3.50% to 3.52% and CCC spreads hit 13.61% as equity sell-off spills into credit</strong> — 美股連日重挫向信用市場傳導，美國高收益債利差（HY OAS）週五走闊至 3.52% 突破 3.50% 關卡，CCC 級以下垃圾債利差升至 13.61%，顯示高槓桿融資環境進一步趨緊。</li></ul>
+            </div>
+            <div style="margin-bottom:14px;">
+                <div style="font-size:0.82rem; font-weight:700; color:var(--accent-blue); margin-bottom:6px;">Los Angeles Times</div>
+                <ul style="margin:0; padding-left:18px; font-size:0.88rem; line-height:1.7; color:var(--text-main);"><li style="margin-bottom:4px;"><strong>Anthropic falls ~8.5% to 9.1% in second trading session following mega-IPO as investors question AI CapEx payback timeline</strong> — 甫完成 810 億美元史上最大 IPO 的 AI 巨頭 Anthropic（ANT）於掛牌次日續遭賣壓打擊，終場下跌約 8.5% 至 9.1%，凸顯市場對巨額 AI 資本支出變現時程的估值重估。</li></ul>
+            </div>
+            <div style="margin-bottom:14px;">
+                <div style="font-size:0.82rem; font-weight:700; color:var(--accent-gold); margin-bottom:6px;">Investing.com</div>
+                <ul style="margin:0; padding-left:18px; font-size:0.88rem; line-height:1.7; color:var(--text-main);"><li style="margin-bottom:4px;"><strong>VIX surges 26.20% to 35.89 and VVIX spikes to 138.03 as CBOE total put/call ratio jumps to 1.13 amid hedging rush</strong> — 市場避險情緒急劇升溫，CBOE VIX 恐慌指數單日暴衝 26.20% 至 35.89（52 週位階 84.5%），VVIX 跳升至 138.03，CBOE 總體 Put/Call Ratio 攀升至 1.13。</li></ul>
+            </div>
+            <div style="margin-bottom:14px;">
+                <div style="font-size:0.82rem; font-weight:700; color:var(--accent-blue); margin-bottom:6px;">AP News</div>
+                <ul style="margin:0; padding-left:18px; font-size:0.88rem; line-height:1.7; color:var(--text-main);"><li style="margin-bottom:4px;"><strong>Global markets reel from Wall Street chip rout as Japan's Nikkei and Korea's KOSPI plunge over 5%, while India's Nifty50 rallies 2.27%</strong> — 美股科技股災迅速外溢全球，歐股 EuroStoxx50 重挫 2.81%、日經 225 跌 5.06%、韓股 KOSPI 跌 5.21%，惟內需防禦色彩較濃的印度 Nifty50 逆勢上漲 2.27%。</li></ul>
+            </div>
+            <h4 style="color:var(--accent-gold); margin:16px 0 8px;">🇹🇼 台灣財經焦點新聞 (工商時報／經濟日報)</h4>
+            
+            <div style="margin-bottom:14px;">
+                <div style="font-size:0.82rem; font-weight:700; color:var(--accent-blue); margin-bottom:6px;">工商時報</div>
+                <ul style="margin:0; padding-left:18px; font-size:0.88rem; line-height:1.7; color:var(--text-main);"><li style="margin-bottom:4px;"><strong>金管會祭出史上最強「限空令 3.0」今日（11/23）上路！全面禁止平盤以下放空、融券保證金成數拉高至 150%</strong> — 金管會 21 日宣布五大穩市升級措施並自 23 日生效：取消 3.5% 跌幅限制全面禁止平盤下融券及借券賣出、最低融券保證金成數調高至史上最高 150%、暫停新發認售權證、鼓勵庫藏股納入 ESG 評鑑及金融機構暫停出借股票與召回借券。</li><li style="margin-bottom:4px;"><strong>歷史級斷頭潮！上市融資單日暴減 491.41 億元創史上最大減額，單日融資追繳戶數飆至 6,462 戶</strong> — 截至 11 月 20 日，台股集中市場融資餘額單日劇減 491.41 億元（減幅逾 10%）降至 4,352.27 億元，創歷史最大單日融資減幅，全市場單日融資追繳戶數飆升至 6,462 戶。</li><li style="margin-bottom:4px;"><strong>美股費半崩跌逾 10% 衝擊！台指期夜盤週五重挫逾 1,800 點失守 34,000 點大關，下探 33,919 點</strong> — 受週五晚間輝達暴跌 14% 與台積電 ADR 重挫 9.48% 拖累，台指期夜盤跟進重摔逾 1,800 點下探 33,919 點，今日開盤將直接考驗政策救市防線。</li></ul>
+            </div>
+            <div style="margin-bottom:14px;">
+                <div style="font-size:0.82rem; font-weight:700; color:var(--accent-blue); margin-bottom:6px;">中央社</div>
+                <ul style="margin:0; padding-left:18px; font-size:0.88rem; line-height:1.7; color:var(--text-main);"><li style="margin-bottom:4px;"><strong>財政部正式證實國安基金已進場護盤！行政院長卓榮泰緊急召集四大財經部會祭出四項穩市裁示</strong> — 財政部與國安基金 21 日對外證實自 11 月 6 日授權後已實際進場執行護盤任務；卓榮泰院長同日召集財政部、金管會、經濟部與央行首長應變，要求強化護盤力道、維持交易秩序並關注匯率動態。</li><li style="margin-bottom:4px;"><strong>經濟部徵詢八大工商團體信心喊話：實體企業接單與營運未受股市波動影響，前三季出口動能穩健</strong> — 針對台股劇烈震盪，經濟部週末對外強調已與八大工商團體溝通，確認台灣科技與傳統製造業基本面及接單狀況維持正常，呼籲投資人理性看待短線非理性殺盤。</li></ul>
+            </div>
+            <div style="margin-bottom:14px;">
+                <div style="font-size:0.82rem; font-weight:700; color:var(--accent-purple); margin-bottom:6px;">經濟日報</div>
+                <ul style="margin:0; padding-left:18px; font-size:0.88rem; line-height:1.7; color:var(--text-main);"><li style="margin-bottom:4px;"><strong>台股週五狂瀉 2,393.60 點收 36,033.29 點！全週暴跌 7,641.83 點（-17.5%）創史上最慘單週紀錄</strong> — 台股 20 日爆出 9,323.21 億元巨量重挫 6.23% 失守 37,000 點，櫃買指數暴跌 7.72%；累計單週狂瀉 7,641.83 點創歷史最慘紀錄，台積電盤中探 1,970 元後尾盤獲拉抬力守 2,000 元大關。</li><li style="margin-bottom:4px;"><strong>緩解斷頭賣壓！證交所週末急召十大券商開會，爭取將融資維持率下限由 130% 短期調降至 120%</strong> — 面對融資追繳潮擴大，證交所於 22 日邀集 10 家大型券商緊急研商，券商公會與業界建請將融資維持率門檻暫時由 130% 下調至 120%，相關方案已呈報金管會研議中。</li><li style="margin-bottom:4px;"><strong>三大法人 20 日合計賣超 522.46 億元！自營商大砍 340.84 億為主力，外資現貨賣超收斂至 94.13 億元</strong> — 20 日盤面殺盤結構顯示自營商（含權證避險）狂賣 340.84 億元與投信賣超 87.49 億元成為主要賣壓，反觀外資現貨賣超已由先前單日逾 700 億明顯縮減至 94.13 億元。</li></ul>
+            </div>
+            <p style="font-size:0.72rem; color:var(--text-muted); margin-top:6px;">
+                以上新聞由 AI Agent 於執行「晨報」當下即時檢視各媒體站台整理而成，非程式碼自動爬蟲抓取；若當次未提供，此區塊顯示「本次無擷取到焦點新聞」，不影響其餘報告內容。
+            </p>
+        </div>
+    
+
+        <!-- Section 1: US 4 Major Indices & Intraday Sparklines -->
+        <div class="section-card">
+            <div class="section-header">
+                美股四大指數與費半表現 (含日內走勢)
+            </div>
+            <div class="chart-grid">
+                <div class="index-card">
+                    <div class="index-header">
+                        <div>
+                            <div class="index-name">道瓊工業指數</div>
+                            <div class="index-subname">Dow Jones (DJI)</div>
+                        </div>
+                        <span class="badge-tag badge-down">-949.77 (-1.93%)</span>
+                    </div>
+                    <div class="index-price down">48,147.33</div>
+                    <div class="chart-container"><svg viewBox="0 0 320 90" width="100%" height="90" style="overflow:visible; font-family:sans-serif;">
+      <defs>
+        <linearGradient id="grad_dji_6765" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#10b981" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#10b981" stop-opacity="0.0"/>
+        </linearGradient>
+      </defs>
+      <rect width="320" height="90" fill="rgba(15,23,42,0.5)" rx="8" stroke="rgba(255,255,255,0.05)"/>
+      <line x1="10" y1="35.0" x2="310" y2="35.0" stroke="#64748b" stroke-dasharray="3,3" stroke-width="1"/>
+      <path d="M 10.0,32.4 L 13.8,25.9 L 17.7,26.0 L 21.5,25.9 L 25.4,23.6 L 29.2,17.7 L 33.1,16.6 L 36.9,18.1 L 40.8,20.4 L 44.6,25.9 L 48.5,28.7 L 52.3,28.0 L 56.2,30.5 L 60.0,28.5 L 63.8,32.1 L 67.7,27.7 L 71.5,31.2 L 75.4,32.8 L 79.2,37.3 L 83.1,36.4 L 86.9,32.0 L 90.8,35.1 L 94.6,35.2 L 98.5,35.5 L 102.3,39.4 L 106.2,41.7 L 110.0,43.9 L 113.8,44.3 L 117.7,43.7 L 121.5,40.1 L 125.4,47.0 L 129.2,42.7 L 133.1,44.7 L 136.9,46.7 L 140.8,47.0 L 144.6,47.6 L 148.5,46.7 L 152.3,49.0 L 156.2,49.8 L 160.0,50.4 L 163.8,50.1 L 167.7,47.7 L 171.5,50.3 L 175.4,49.0 L 179.2,50.4 L 183.1,47.5 L 186.9,48.3 L 190.8,50.8 L 194.6,46.3 L 198.5,45.1 L 202.3,48.7 L 206.2,48.1 L 210.0,44.1 L 213.8,45.8 L 217.7,47.2 L 221.5,48.2 L 225.4,52.5 L 229.2,52.9 L 233.1,55.3 L 236.9,61.0 L 240.8,63.6 L 244.6,56.2 L 248.5,56.0 L 252.3,58.4 L 256.2,58.6 L 260.0,59.9 L 263.8,62.6 L 267.7,62.0 L 271.5,61.9 L 275.4,59.9 L 279.2,63.4 L 283.1,65.8 L 286.9,71.5 L 290.8,68.6 L 294.6,72.8 L 298.5,63.6 L 302.3,73.3 L 306.2,71.9 L 310.0,73.4 L 310.0,85 L 10,85 Z" fill="url(#grad_dji_6765)"/>
+      <path d="M 10.0,32.4 L 13.8,25.9 L 17.7,26.0 L 21.5,25.9 L 25.4,23.6 L 29.2,17.7 L 33.1,16.6 L 36.9,18.1 L 40.8,20.4 L 44.6,25.9 L 48.5,28.7 L 52.3,28.0 L 56.2,30.5 L 60.0,28.5 L 63.8,32.1 L 67.7,27.7 L 71.5,31.2 L 75.4,32.8 L 79.2,37.3 L 83.1,36.4 L 86.9,32.0 L 90.8,35.1 L 94.6,35.2 L 98.5,35.5 L 102.3,39.4 L 106.2,41.7 L 110.0,43.9 L 113.8,44.3 L 117.7,43.7 L 121.5,40.1 L 125.4,47.0 L 129.2,42.7 L 133.1,44.7 L 136.9,46.7 L 140.8,47.0 L 144.6,47.6 L 148.5,46.7 L 152.3,49.0 L 156.2,49.8 L 160.0,50.4 L 163.8,50.1 L 167.7,47.7 L 171.5,50.3 L 175.4,49.0 L 179.2,50.4 L 183.1,47.5 L 186.9,48.3 L 190.8,50.8 L 194.6,46.3 L 198.5,45.1 L 202.3,48.7 L 206.2,48.1 L 210.0,44.1 L 213.8,45.8 L 217.7,47.2 L 221.5,48.2 L 225.4,52.5 L 229.2,52.9 L 233.1,55.3 L 236.9,61.0 L 240.8,63.6 L 244.6,56.2 L 248.5,56.0 L 252.3,58.4 L 256.2,58.6 L 260.0,59.9 L 263.8,62.6 L 267.7,62.0 L 271.5,61.9 L 275.4,59.9 L 279.2,63.4 L 283.1,65.8 L 286.9,71.5 L 290.8,68.6 L 294.6,72.8 L 298.5,63.6 L 302.3,73.3 L 306.2,71.9 L 310.0,73.4" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="310.0" cy="73.4" r="4" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="308" y="31.0" fill="#94a3b8" font-size="9" text-anchor="end">平盤 49,097.1</text>
+    </svg></div>
+                </div>
+
+                <div class="index-card">
+                    <div class="index-header">
+                        <div>
+                            <div class="index-name">標普 500 指數</div>
+                            <div class="index-subname">S&P 500 (SPX)</div>
+                        </div>
+                        <span class="badge-tag badge-down">-265.44 (-3.70%)</span>
+                    </div>
+                    <div class="index-price down">6,910.39</div>
+                    <div class="chart-container"><svg viewBox="0 0 320 90" width="100%" height="90" style="overflow:visible; font-family:sans-serif;">
+      <defs>
+        <linearGradient id="grad_spx_6765" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#10b981" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#10b981" stop-opacity="0.0"/>
+        </linearGradient>
+      </defs>
+      <rect width="320" height="90" fill="rgba(15,23,42,0.5)" rx="8" stroke="rgba(255,255,255,0.05)"/>
+      <line x1="10" y1="18.8" x2="310" y2="18.8" stroke="#64748b" stroke-dasharray="3,3" stroke-width="1"/>
+      <path d="M 10.0,27.1 L 13.8,24.4 L 17.7,25.6 L 21.5,23.4 L 25.4,20.0 L 29.2,16.6 L 33.1,17.4 L 36.9,20.2 L 40.8,23.2 L 44.6,28.5 L 48.5,31.7 L 52.3,30.1 L 56.2,32.6 L 60.0,31.4 L 63.8,35.1 L 67.7,32.1 L 71.5,34.6 L 75.4,36.1 L 79.2,40.2 L 83.1,38.5 L 86.9,34.6 L 90.8,38.5 L 94.6,39.4 L 98.5,40.3 L 102.3,43.2 L 106.2,44.3 L 110.0,46.1 L 113.8,46.8 L 117.7,46.5 L 121.5,43.1 L 125.4,50.0 L 129.2,45.6 L 133.1,48.5 L 136.9,49.6 L 140.8,49.1 L 144.6,50.1 L 148.5,48.9 L 152.3,51.1 L 156.2,51.5 L 160.0,52.0 L 163.8,52.3 L 167.7,49.6 L 171.5,52.3 L 175.4,51.1 L 179.2,52.5 L 183.1,49.0 L 186.9,48.8 L 190.8,51.6 L 194.6,48.3 L 198.5,48.0 L 202.3,51.7 L 206.2,50.9 L 210.0,46.8 L 213.8,48.7 L 217.7,50.6 L 221.5,52.1 L 225.4,56.0 L 229.2,56.8 L 233.1,58.4 L 236.9,62.5 L 240.8,65.3 L 244.6,59.5 L 248.5,59.3 L 252.3,61.0 L 256.2,60.7 L 260.0,61.8 L 263.8,64.5 L 267.7,64.1 L 271.5,65.2 L 275.4,63.5 L 279.2,65.3 L 283.1,66.9 L 286.9,71.8 L 290.8,69.1 L 294.6,72.5 L 298.5,64.2 L 302.3,72.5 L 306.2,71.8 L 310.0,73.4 L 310.0,85 L 10,85 Z" fill="url(#grad_spx_6765)"/>
+      <path d="M 10.0,27.1 L 13.8,24.4 L 17.7,25.6 L 21.5,23.4 L 25.4,20.0 L 29.2,16.6 L 33.1,17.4 L 36.9,20.2 L 40.8,23.2 L 44.6,28.5 L 48.5,31.7 L 52.3,30.1 L 56.2,32.6 L 60.0,31.4 L 63.8,35.1 L 67.7,32.1 L 71.5,34.6 L 75.4,36.1 L 79.2,40.2 L 83.1,38.5 L 86.9,34.6 L 90.8,38.5 L 94.6,39.4 L 98.5,40.3 L 102.3,43.2 L 106.2,44.3 L 110.0,46.1 L 113.8,46.8 L 117.7,46.5 L 121.5,43.1 L 125.4,50.0 L 129.2,45.6 L 133.1,48.5 L 136.9,49.6 L 140.8,49.1 L 144.6,50.1 L 148.5,48.9 L 152.3,51.1 L 156.2,51.5 L 160.0,52.0 L 163.8,52.3 L 167.7,49.6 L 171.5,52.3 L 175.4,51.1 L 179.2,52.5 L 183.1,49.0 L 186.9,48.8 L 190.8,51.6 L 194.6,48.3 L 198.5,48.0 L 202.3,51.7 L 206.2,50.9 L 210.0,46.8 L 213.8,48.7 L 217.7,50.6 L 221.5,52.1 L 225.4,56.0 L 229.2,56.8 L 233.1,58.4 L 236.9,62.5 L 240.8,65.3 L 244.6,59.5 L 248.5,59.3 L 252.3,61.0 L 256.2,60.7 L 260.0,61.8 L 263.8,64.5 L 267.7,64.1 L 271.5,65.2 L 275.4,63.5 L 279.2,65.3 L 283.1,66.9 L 286.9,71.8 L 290.8,69.1 L 294.6,72.5 L 298.5,64.2 L 302.3,72.5 L 306.2,71.8 L 310.0,73.4" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="310.0" cy="73.4" r="4" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="308" y="14.8" fill="#94a3b8" font-size="9" text-anchor="end">平盤 7,175.8</text>
+    </svg></div>
+                </div>
+
+                <div class="index-card">
+                    <div class="index-header">
+                        <div>
+                            <div class="index-name">那斯達克指數</div>
+                            <div class="index-subname">Nasdaq Composite (IXIC)</div>
+                        </div>
+                        <span class="badge-tag badge-down">-1261.47 (-5.28%)</span>
+                    </div>
+                    <div class="index-price down">22,617.73</div>
+                    <div class="chart-container"><svg viewBox="0 0 320 90" width="100%" height="90" style="overflow:visible; font-family:sans-serif;">
+      <defs>
+        <linearGradient id="grad_ixic_6765" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#10b981" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#10b981" stop-opacity="0.0"/>
+        </linearGradient>
+      </defs>
+      <rect width="320" height="90" fill="rgba(15,23,42,0.5)" rx="8" stroke="rgba(255,255,255,0.05)"/>
+      <line x1="10" y1="16.6" x2="310" y2="16.6" stroke="#64748b" stroke-dasharray="3,3" stroke-width="1"/>
+      <path d="M 10.0,32.0 L 13.8,30.1 L 17.7,30.7 L 21.5,26.2 L 25.4,23.7 L 29.2,21.2 L 33.1,22.2 L 36.9,25.8 L 40.8,29.4 L 44.6,35.1 L 48.5,37.8 L 52.3,36.5 L 56.2,38.5 L 60.0,37.6 L 63.8,41.0 L 67.7,39.3 L 71.5,40.3 L 75.4,41.4 L 79.2,45.5 L 83.1,43.6 L 86.9,39.4 L 90.8,43.5 L 94.6,44.2 L 98.5,45.8 L 102.3,48.2 L 106.2,48.6 L 110.0,50.6 L 113.8,51.3 L 117.7,51.2 L 121.5,48.6 L 125.4,55.0 L 129.2,51.3 L 133.1,54.0 L 136.9,54.5 L 140.8,53.5 L 144.6,54.7 L 148.5,53.2 L 152.3,55.3 L 156.2,55.6 L 160.0,56.1 L 163.8,56.2 L 167.7,53.6 L 171.5,56.2 L 175.4,55.3 L 179.2,56.8 L 183.1,52.9 L 186.9,52.5 L 190.8,55.2 L 194.6,52.7 L 198.5,52.7 L 202.3,55.9 L 206.2,55.3 L 210.0,51.2 L 213.8,52.8 L 217.7,54.3 L 221.5,55.9 L 225.4,59.6 L 229.2,60.4 L 233.1,61.6 L 236.9,64.3 L 240.8,67.1 L 244.6,61.8 L 248.5,61.2 L 252.3,63.2 L 256.2,63.0 L 260.0,64.1 L 263.8,66.3 L 267.7,66.5 L 271.5,68.1 L 275.4,66.6 L 279.2,67.6 L 283.1,69.1 L 286.9,73.1 L 290.8,70.5 L 294.6,72.6 L 298.5,66.2 L 302.3,72.3 L 306.2,71.9 L 310.0,73.4 L 310.0,85 L 10,85 Z" fill="url(#grad_ixic_6765)"/>
+      <path d="M 10.0,32.0 L 13.8,30.1 L 17.7,30.7 L 21.5,26.2 L 25.4,23.7 L 29.2,21.2 L 33.1,22.2 L 36.9,25.8 L 40.8,29.4 L 44.6,35.1 L 48.5,37.8 L 52.3,36.5 L 56.2,38.5 L 60.0,37.6 L 63.8,41.0 L 67.7,39.3 L 71.5,40.3 L 75.4,41.4 L 79.2,45.5 L 83.1,43.6 L 86.9,39.4 L 90.8,43.5 L 94.6,44.2 L 98.5,45.8 L 102.3,48.2 L 106.2,48.6 L 110.0,50.6 L 113.8,51.3 L 117.7,51.2 L 121.5,48.6 L 125.4,55.0 L 129.2,51.3 L 133.1,54.0 L 136.9,54.5 L 140.8,53.5 L 144.6,54.7 L 148.5,53.2 L 152.3,55.3 L 156.2,55.6 L 160.0,56.1 L 163.8,56.2 L 167.7,53.6 L 171.5,56.2 L 175.4,55.3 L 179.2,56.8 L 183.1,52.9 L 186.9,52.5 L 190.8,55.2 L 194.6,52.7 L 198.5,52.7 L 202.3,55.9 L 206.2,55.3 L 210.0,51.2 L 213.8,52.8 L 217.7,54.3 L 221.5,55.9 L 225.4,59.6 L 229.2,60.4 L 233.1,61.6 L 236.9,64.3 L 240.8,67.1 L 244.6,61.8 L 248.5,61.2 L 252.3,63.2 L 256.2,63.0 L 260.0,64.1 L 263.8,66.3 L 267.7,66.5 L 271.5,68.1 L 275.4,66.6 L 279.2,67.6 L 283.1,69.1 L 286.9,73.1 L 290.8,70.5 L 294.6,72.6 L 298.5,66.2 L 302.3,72.3 L 306.2,71.9 L 310.0,73.4" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="310.0" cy="73.4" r="4" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="308" y="12.6" fill="#94a3b8" font-size="9" text-anchor="end">平盤 23,879.2</text>
+    </svg></div>
+                </div>
+
+                <div class="index-card">
+                    <div class="index-header">
+                        <div>
+                            <div class="index-name">費城半導體指數</div>
+                            <div class="index-subname">PHLX Semiconductor (SOX)</div>
+                        </div>
+                        <span class="badge-tag badge-down">-1011.13 (-10.73%)</span>
+                    </div>
+                    <div class="index-price down">8,408.59</div>
+                    <div class="chart-container"><svg viewBox="0 0 320 90" width="100%" height="90" style="overflow:visible; font-family:sans-serif;">
+      <defs>
+        <linearGradient id="grad_sox_6765" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#10b981" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#10b981" stop-opacity="0.0"/>
+        </linearGradient>
+      </defs>
+      <rect width="320" height="90" fill="rgba(15,23,42,0.5)" rx="8" stroke="rgba(255,255,255,0.05)"/>
+      <line x1="10" y1="16.6" x2="310" y2="16.6" stroke="#64748b" stroke-dasharray="3,3" stroke-width="1"/>
+      <path d="M 10.0,38.5 L 13.8,37.5 L 17.7,39.7 L 21.5,34.1 L 25.4,31.7 L 29.2,30.9 L 33.1,34.2 L 36.9,36.9 L 40.8,40.4 L 44.6,46.4 L 48.5,49.6 L 52.3,48.4 L 56.2,50.7 L 60.0,51.1 L 63.8,53.2 L 67.7,52.0 L 71.5,51.3 L 75.4,52.8 L 79.2,55.7 L 83.1,53.7 L 86.9,50.8 L 90.8,54.1 L 94.6,55.3 L 98.5,56.2 L 102.3,58.4 L 106.2,58.7 L 110.0,60.1 L 113.8,60.8 L 117.7,60.9 L 121.5,58.7 L 125.4,65.6 L 129.2,60.7 L 133.1,64.3 L 136.9,63.5 L 140.8,62.4 L 144.6,63.7 L 148.5,61.4 L 152.3,63.2 L 156.2,62.5 L 160.0,63.5 L 163.8,64.2 L 167.7,62.2 L 171.5,64.2 L 175.4,63.4 L 179.2,64.4 L 183.1,60.6 L 186.9,60.3 L 190.8,61.8 L 194.6,60.8 L 198.5,59.6 L 202.3,61.9 L 206.2,61.2 L 210.0,57.8 L 213.8,58.8 L 217.7,59.6 L 221.5,61.6 L 225.4,63.9 L 229.2,64.9 L 233.1,64.9 L 236.9,67.1 L 240.8,69.6 L 244.6,66.4 L 248.5,65.6 L 252.3,66.7 L 256.2,66.3 L 260.0,66.8 L 263.8,68.7 L 267.7,69.6 L 271.5,71.2 L 275.4,70.0 L 279.2,70.3 L 283.1,70.9 L 286.9,73.4 L 290.8,71.1 L 294.6,72.9 L 298.5,68.9 L 302.3,72.4 L 306.2,72.7 L 310.0,73.4 L 310.0,85 L 10,85 Z" fill="url(#grad_sox_6765)"/>
+      <path d="M 10.0,38.5 L 13.8,37.5 L 17.7,39.7 L 21.5,34.1 L 25.4,31.7 L 29.2,30.9 L 33.1,34.2 L 36.9,36.9 L 40.8,40.4 L 44.6,46.4 L 48.5,49.6 L 52.3,48.4 L 56.2,50.7 L 60.0,51.1 L 63.8,53.2 L 67.7,52.0 L 71.5,51.3 L 75.4,52.8 L 79.2,55.7 L 83.1,53.7 L 86.9,50.8 L 90.8,54.1 L 94.6,55.3 L 98.5,56.2 L 102.3,58.4 L 106.2,58.7 L 110.0,60.1 L 113.8,60.8 L 117.7,60.9 L 121.5,58.7 L 125.4,65.6 L 129.2,60.7 L 133.1,64.3 L 136.9,63.5 L 140.8,62.4 L 144.6,63.7 L 148.5,61.4 L 152.3,63.2 L 156.2,62.5 L 160.0,63.5 L 163.8,64.2 L 167.7,62.2 L 171.5,64.2 L 175.4,63.4 L 179.2,64.4 L 183.1,60.6 L 186.9,60.3 L 190.8,61.8 L 194.6,60.8 L 198.5,59.6 L 202.3,61.9 L 206.2,61.2 L 210.0,57.8 L 213.8,58.8 L 217.7,59.6 L 221.5,61.6 L 225.4,63.9 L 229.2,64.9 L 233.1,64.9 L 236.9,67.1 L 240.8,69.6 L 244.6,66.4 L 248.5,65.6 L 252.3,66.7 L 256.2,66.3 L 260.0,66.8 L 263.8,68.7 L 267.7,69.6 L 271.5,71.2 L 275.4,70.0 L 279.2,70.3 L 283.1,70.9 L 286.9,73.4 L 290.8,71.1 L 294.6,72.9 L 298.5,68.9 L 302.3,72.4 L 306.2,72.7 L 310.0,73.4" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="310.0" cy="73.4" r="4" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="308" y="12.6" fill="#94a3b8" font-size="9" text-anchor="end">平盤 9,419.7</text>
+    </svg></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Forex, Bonds & Gold / Commodities -->
+        <div class="section-card">
+            <div class="section-header">
+                <span>💱</span> 外匯、債市與黃金/大宗商品 (Forex, Bonds & Commodities)
+            </div>
+            <div class="asset-grid">
+                <div class="asset-card">
+                    <div class="asset-label">💵 美元指數 (DXY)</div>
+                    <div class="asset-val">103.84</div>
+                    <div style="font-size:0.8rem; margin-top:4px;"><span class="badge-tag badge-up">+0.03 (+0.03%)</span></div>
+                </div>
+                <div class="asset-card">
+                    <div class="asset-label">🇹🇼 美元 / 新台幣 (USD/TWD)</div>
+                    <div class="asset-val">32.96</div>
+                    <div style="font-size:0.8rem; margin-top:4px;"><span class="badge-tag badge-up">+0.01 (+0.03%)</span></div>
+                </div>
+                <div class="asset-card">
+                    <div class="asset-label">🇯🇵 美元 / 日圓 (USD/JPY)</div>
+                    <div class="asset-val">158.54</div>
+                    <div style="font-size:0.8rem; margin-top:4px;"><span class="badge-tag badge-down">-1.06 (-0.66%)</span></div>
+                </div>
+                <div class="asset-card">
+                    <div class="asset-label">📉 美國 10 年期國債殖利率</div>
+                    <div class="asset-val">4.91%</div>
+                    <div style="font-size:0.8rem; margin-top:4px;"><span class="badge-tag badge-down">-0.14 (-2.77%)</span></div>
+                </div>
+                <div class="asset-card">
+                    <div class="asset-label">🪙 紐約黃金期貨 (Gold)</div>
+                    <div class="asset-val">$3,515.40</div>
+                    <div style="font-size:0.8rem; margin-top:4px;"><span class="badge-tag badge-up">+0.00 (+0.00%)</span></div>
+                </div>
+                <div class="asset-card">
+                    <div class="asset-label">🛢️ 紐約輕原油期貨 (WTI)</div>
+                    <div class="asset-val">$83.41</div>
+                    <div style="font-size:0.8rem; margin-top:4px;"><span class="badge-tag badge-up">+0.00 (+0.00%)</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Global Regional Stock Markets -->
+        <div class="section-card">
+            <div class="section-header">
+                <span>🌐</span> 全球區域股市表現 (美洲 / 歐洲 / 亞太與東南亞)
+            </div>
+
+            <h4 style="color:var(--accent-blue); margin:12px 0 8px;">🇪🇺 歐洲主要指數</h4>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr><th>市場 / 指數名稱</th><th>最新收盤</th><th>當日漲跌</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>英國富時 100 (FTSE 100)</strong></td><td>10,346.34</td><td><span class="badge-tag badge-down">-106.36 (-1.02%)</span></td></tr>
+                        <tr><td><strong>德國 DAX 指數</strong></td><td>24,802.78</td><td><span class="badge-tag badge-down">-661.02 (-2.60%)</span></td></tr>
+                        <tr><td><strong>法國 CAC 40 指數</strong></td><td>7,927.75</td><td><span class="badge-tag badge-down">-152.99 (-1.89%)</span></td></tr>
+                        <tr><td><strong>歐洲斯托克 50 (Euro Stoxx 50)</strong></td><td>5,941.95</td><td><span class="badge-tag badge-down">-171.91 (-2.81%)</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4 style="color:var(--accent-purple); margin:16px 0 8px;">🌏 亞太與東南亞主要指數</h4>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr><th>市場 / 指數名稱</th><th>最新收盤</th><th>當日漲跌</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>日本日經 225 (Nikkei 225)</strong></td><td>56,436.65</td><td><span class="badge-tag badge-down">-3007.55 (-5.06%)</span></td></tr>
+                        <tr><td><strong>南韓 KOSPI 指數</strong></td><td>4,869.96</td><td><span class="badge-tag badge-down">-267.93 (-5.21%)</span></td></tr>
+                        <tr><td><strong>印度 Nifty 50 指數</strong></td><td>25,800.60</td><td><span class="badge-tag badge-up">+572.70 (+2.27%)</span></td></tr>
+                        <tr><td><strong>新加坡海峽時報指數 (STI)</strong></td><td>4,975.17</td><td><span class="badge-tag badge-down">-104.32 (-2.05%)</span></td></tr>
+                        <tr><td><strong>泰國 SET 指數</strong></td><td>1,453.28</td><td><span class="badge-tag badge-down">-19.36 (-1.31%)</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section 3.5: International Steel Market (CSC independent-director panel) -->
+        
+        <div class="section-card" style="border-left: 4px solid var(--accent-green);">
+            <div class="section-header" style="color:var(--accent-green);">
+                <span>🏭</span> 國際鋼市 (Global Steel Market)
+            </div>
+            <h4 style="color:var(--accent-green); margin:4px 0 8px;">⚙️ 原物料與成品價格 / 冶煉利差 (Price &amp; Spread)</h4>
+            <p style="font-size:0.9rem; line-height:1.7; color:var(--text-main);">國際鋼市延續「美強亞弱、原料軟化」之鮮明區域分化格局：原物料端因冬季需求放緩與中國鋼廠利潤偏薄，澳洲優質硬焦煤 FOB 報價回落至每公噸 262 至 263 美元，海運鐵礦砂現貨亦於每公噸 90 美元出頭之低檔區間徘徊；成品鋼材方面，北美電爐龍頭 Nucor 憑藉強勁製造業需求與拉長之交期，於 11 月中旬再度調漲熱軋捲板（HRC）週度現貨報價每短噸 15 美元（西岸合資廠 CSI 報價已達 1,380 美元/短噸），反觀中國寶鋼因國內房地產與建築用鋼疲軟，決定將 12 月份內銷熱軋等主力平鋼盤價維持平盤。此外，歐盟執委會於 11 月 16 日正式對日本、台灣、越南、印度與土耳其之冷軋平鋼祭出終判反傾銷稅（台灣配合廠商如中鋼稅率 20.7%），為亞洲鋼廠對歐外銷增添實質關稅壁壘。</p>
+            <h4 style="color:var(--accent-blue); margin:16px 0 8px;">🏛️ 國際龍頭鋼廠股價與新聞雷達 (Peer Intelligence)</h4>
+            <div class="table-responsive">
+        <table>
+            <thead><tr><th>公司 / 代碼</th><th>最新股價（原幣別）</th><th>當日漲跌</th></tr></thead>
+            <tbody><tr>
+            <td><strong>中鋼 China Steel</strong><br><span style="font-size:0.72rem; color:var(--text-muted);">台灣・中鋼集團（2002.TW, TWD）</span></td>
+            <td>17.10</td>
+            <td><span class="badge-tag badge-down">-0.50 (-2.84%)</span></td>
+        </tr><tr>
+            <td><strong>中鴻 Chun Yuan Steel</strong><br><span style="font-size:0.72rem; color:var(--text-muted);">台灣・中鋼集團（2014.TW, TWD）</span></td>
+            <td>13.05</td>
+            <td><span class="badge-tag badge-down">-0.75 (-5.43%)</span></td>
+        </tr><tr>
+            <td><strong>Nucor</strong><br><span style="font-size:0.72rem; color:var(--text-muted);">美國（NUE, USD）</span></td>
+            <td>239.62</td>
+            <td><span class="badge-tag badge-down">-7.81 (-3.16%)</span></td>
+        </tr><tr>
+            <td><strong>Cleveland-Cliffs</strong><br><span style="font-size:0.72rem; color:var(--text-muted);">美國（CLF, USD）</span></td>
+            <td>10.67</td>
+            <td><span class="badge-tag badge-down">-1.05 (-8.96%)</span></td>
+        </tr><tr>
+            <td><strong>ArcelorMittal</strong><br><span style="font-size:0.72rem; color:var(--text-muted);">歐洲/全球（MT, USD）</span></td>
+            <td>55.52</td>
+            <td><span class="badge-tag badge-down">-3.65 (-6.17%)</span></td>
+        </tr><tr>
+            <td><strong>日本製鐵 Nippon Steel</strong><br><span style="font-size:0.72rem; color:var(--text-muted);">日本（5401.T, JPY）</span></td>
+            <td>667.00</td>
+            <td><span class="badge-tag badge-down">-20.60 (-3.00%)</span></td>
+        </tr><tr>
+            <td><strong>POSCO Holdings</strong><br><span style="font-size:0.72rem; color:var(--text-muted);">韓國（005490.KS, KRW）</span></td>
+            <td>252,000.00</td>
+            <td><span class="badge-tag badge-down">-7500.00 (-2.89%)</span></td>
+        </tr><tr>
+            <td><strong>寶山鋼鐵 Baosteel</strong><br><span style="font-size:0.72rem; color:var(--text-muted);">中國（600019.SS, CNY）</span></td>
+            <td>6.34</td>
+            <td><span class="badge-tag badge-up">+0.04 (+0.63%)</span></td>
+        </tr></tbody>
+        </table>
+    </div>
+            
+            <div style="margin-bottom:14px;">
+                <div style="font-size:0.82rem; font-weight:700; color:var(--accent-blue); margin-bottom:6px;">European Commission</div>
+                <ul style="margin:0; padding-left:18px; font-size:0.88rem; line-height:1.7; color:var(--text-main);"><li style="margin-bottom:4px;"><strong>EU imposes definitive anti-dumping duties on cold-rolled flat steel from Japan (27.9%), Taiwan (20.7%-27.0%), Vietnam (16.0%), India (9.5%) and Turkey (3.0%-7.8%)</strong> — 歐盟執委會於 11 月 16 日宣布對五國冷軋平鋼課徵終判反傾銷稅（11 月 17 日生效），其中台灣配合廠商（含中鋼）稅率為 20.7%、非配合廠商 27.0%，並首度啟用「特殊市場狀況（PMS）」條款調整成本計算。</li></ul>
+            </div>
+            <div style="margin-bottom:14px;">
+                <div style="font-size:0.82rem; font-weight:700; color:var(--accent-blue); margin-bottom:6px;">EUROMETAL</div>
+                <ul style="margin:0; padding-left:18px; font-size:0.88rem; line-height:1.7; color:var(--text-main);"><li style="margin-bottom:4px;"><strong>European Commission publishes Implementing Regulation (EU) 2026/2498 formalizing CBAM third-country carbon price deduction rules</strong> — 歐盟於 11 月 16 日正式頒布 CBAM 施行細則（EU 2026/2498），明訂非歐盟國家已繳納碳價（含碳稅、國家碳排交易體系及上限 10% 之巴黎協定第六條碳權）折抵 CBAM 憑證義務之具體計算標準。</li></ul>
+            </div>
+            <div style="margin-bottom:14px;">
+                <div style="font-size:0.82rem; font-weight:700; color:var(--accent-blue); margin-bottom:6px;">Yieh Corp</div>
+                <ul style="margin:0; padding-left:18px; font-size:0.88rem; line-height:1.7; color:var(--text-main);"><li style="margin-bottom:4px;"><strong>Nucor lifts US hot-rolled coil consumer spot price by another $15/short ton as CSI reaches $1,380/st</strong> — 北美電爐龍頭 Nucor 延續連週提價策略，11 月中旬再度調漲熱軋捲板（HRC）現貨價每短噸 15 美元，其西岸合資廠 California Steel Industries（CSI）報價同步升至每短噸 1,380 美元高位。</li></ul>
+            </div>
+            <div style="margin-bottom:14px;">
+                <div style="font-size:0.82rem; font-weight:700; color:var(--accent-blue); margin-bottom:6px;">Mysteel</div>
+                <ul style="margin:0; padding-left:18px; font-size:0.88rem; line-height:1.7; color:var(--text-main);"><li style="margin-bottom:4px;"><strong>Baosteel holds December domestic flat-rolled steel list prices flat as coking coal eases to $262-$263/t FOB Australia</strong> — 面對中國國內建築用鋼需求低迷，寶山鋼鐵宣布 12 月內銷熱軋等主要平板鋼盤價開出平盤；同期原料端澳洲優質硬焦煤 FOB 報價回軟至每噸 262～263 美元，海運鐵礦砂則在 90 美元低檔區間整理。</li></ul>
+            </div>
+            
+            <div style="margin-top:20px; padding-top:16px; border-top:1px dashed rgba(148,163,184,0.3);">
+                <div style="font-size:0.95rem; font-weight:700; color:var(--accent-purple); margin-bottom:8px;">📅 週一戰略專題 (Weekly Strategic Deep Dive)</div>
+                
+                
+        <h4 style="color:var(--accent-purple); margin:16px 0 8px;">🌿 綠能轉型與 CBAM (ESG &amp; Carbon)</h4>
+        <p style="font-size:0.9rem; line-height:1.7;">過去一週（11/16～11/22）歐盟碳邊境調整機制（CBAM）迎來正式期最具實務影響力之法規里程碑：歐盟執委會於 11 月 16 日正式發布施行細則（Commission Implementing Regulation (EU) 2026/2498），完整確立進口商如何將出口國當地「已實際支付之碳價」自 CBAM 憑證清繳義務中予以折抵。該細則涵蓋合格的國家碳排放交易系統（ETS）、碳稅及強制性基準信用機制，並允許納入符合《巴黎協定》第六條規範之國際碳權（上限為申報排放量之 10%），惟必須扣除當地政府給予之免費配額或補貼退稅，方能以「淨實付碳成本」進行扣抵。隨著 2026 年 CBAM 正式期進入年底結算倒數（首批正式申報與憑證清繳將於 2027 年啟動），目前歐盟 ETS 連動之暫定 CBAM 憑證價格維持於每公噸 80 歐元中高檔區間，對以高爐－轉爐（BF-BOF）為主力且面臨碳價落差之亞洲鋼廠而言，國內碳費制度能否符合歐盟折抵認證並落實第三方查證之實際排放數據，已直接牽動對歐報價之實質淨回收率。</p>
+        <h4 style="color:var(--accent-blue); margin:16px 0 8px;">🌏 全球供需與區域政策 (Supply/Demand &amp; Regional Policy)</h4>
+        <p style="font-size:0.9rem; line-height:1.7;">過去一週全球鋼鐵供需與貿易防衛迎來重大震盪——歐盟於 11 月 16 日正式對印度、日本、台灣、土耳其與越南五國之冷軋平鋼祭出終判反傾銷稅（11 月 17 日生效），其中日本高達 27.9%（涵蓋日本製鐵與 JFE）、台灣配合廠商（含中鋼）為 20.7%（非配合廠商 27.0%）、越南 16.0%（含 POSCO 越南廠）、印度 9.5%、土耳其 3.0%～7.8%。此案最具系統性警訊之處，在於歐盟首度啟用「特殊市場狀況（Particular Market Situations, PMS）」條款，認定台灣受中國廉價過剩產能外溢干擾、印度受國策扭曲鐵礦成本，進而重構出口國正常價格與傾銷幅度，此舉大幅墊高亞洲鋼廠對歐防衛風險。區域行情方面則呈現強烈「美強亞弱」分化：北美電爐龍頭 Nucor 憑藉強勁製造業與基建交期，11 月中旬再度調漲熱軋現貨價每短噸 15 美元（西岸 CSI 達 1,380 美元/短噸）；反觀中國受房市拖累，寶鋼宣布 12 月內銷盤價維持平盤。原料端則出現利差緩衝，澳洲優質硬焦煤 FOB 報價回軟至 262～263 美元/噸、海運鐵礦砂徘徊於 90 美元出頭之低檔，有助稍緩亞洲高爐廠第四季之成本壓力。</p>
+        <h4 style="color:var(--accent-gold); margin:16px 0 8px;">🎯 戰略提示與集團連動 (Strategic Takeaways)</h4>
+        <p style="font-size:0.9rem; line-height:1.7;">【獨董觀盤 1 分鐘速讀】
+1. 因應歐盟冷軋 20.7% 反傾銷稅與 PMS 條款先例：歐盟 11/16 終判對台灣冷軋課徵 20.7% 關稅，並首度援引「特殊市場狀況（PMS）」將中國過剩產能外溢視為台灣市場扭曲依據，此法理先例未來恐擴及熱軋或鍍面鋼品；中鋼集團除須審慎評估對歐冷軋出貨轉向（如聚焦未受限之高品級電磁鋼片、非歐美利基市場與國內科技廠辦內需）外，亦應聯合公會與政府強化對原產地與中國低價鋼材進口之國內防衛舉證，避免再遭歐美援引 PMS 連坐。
+2. 把握 CBAM 施行細則（2026/2498）之碳費折抵機制：歐盟已明確規範第三國「淨實付碳價」及上限 10% 巴黎協定第六條碳權可折抵 CBAM 費用；建議集團加速盤點台灣碳費繳納憑證、自主減量計畫優惠費率與歐盟扣抵規定之銜接細節，確保 2027 年首批清繳時能完整主張折抵，同時將低碳製程實績轉化為高階外銷客戶之議價籌碼。
+3. 善用原物料回軟窗口優化利差與定價紀律：目前澳洲焦煤回落至 262～263 美元、鐵礦砂處 90 美元低檔，配合中鋼 12 月月盤已溫和調漲 300 元/噸及台幣貶近 33 元，短期煉鋼利差具備修復空間；惟鑑於中國寶鋼 12 月開出平盤顯示亞洲終端需求仍脆弱，後續明年初盤價策略宜兼顧原料低檔紅利與下游外銷競爭力，並持續拉升精緻鋼品比重以抵禦貿易壁壘衝擊。</p>
+    
+            </div>
+        
+            <p style="font-size:0.72rem; color:var(--text-muted); margin-top:10px;">
+                股價為 Yahoo Finance 即時報價（各公司原幣別，未換算台幣）；原物料價格/利差評論、公司新聞、週一戰略專題皆由 AI Agent 人工研究後寫入，非程式碼自動爬蟲抓取。
+            </p>
+        </div>
+    
+
+        <!-- Section 4: Deep Analysis & Global Market Commentary -->
+        <div class="section-card" style="border-left: 4px solid var(--accent-blue);">
+            <div class="section-header" style="color:var(--accent-blue);">
+                <span>📊</span> 全球市場觀盤深度解讀 (Detailed Global Analysis)
+            </div>
+            
+            
+            <div class="analysis-box" style="border-left-color: var(--accent-blue);">
+                <h4 style="color:var(--accent-blue);">1. 【輝達遭美 SEC 會計調查引爆費半狂瀉 10.73% 與 AI 晶片信任危機】NVDA 重挫 14.01% 單日蒸發近 5,000 億美元、AMD／美光／博通齊崩逾 12% 與 Anthropic 掛牌次日續挫：從「公司治理與財報透明度重估」拆解台積電 ADR 重挫 9.48% 之供應鏈傳導</h4>
+                <p>美股上週五（11/20）爆發今年以來最具毀滅性的 AI 晶片拋售潮：路透獨家報導指出，美國證交會（SEC）執法部門正針對輝達（NVIDIA）潛在會計處理與財務揭露議題展開檢視，此一監管變數疊加先前執行長黃仁勳閃辭與美國商務部出口管制疑慮，徹底擊潰市場對 AI 龍頭公司治理的信心。輝達（NVDA）單日暴跌 14.01% 收 125.53 美元並創 52 週新低，單日蒸發近 5,000 億美元市值；骨牌效應迅速吞噬整個半導體生態鏈，美光（MU）重挫約 13.9%、AMD 跌約 13.3%、博通（AVGO）挫約 12.2%，剛完成 810 億美元史詩級 IPO 的模型龍頭 Anthropic（ANT）於掛牌次日亦續挫約 8.5% 至 9.1%，拖累費城半導體指數狂瀉 10.73% 收 8,408.59 點（自 52 週高點 14,655.29 點累計深跌 42.6%），那斯達克暴跌 5.28% 一舉抹去 2026 年全年漲幅，台積電 ADR 亦難逃波及重挫 9.48% 收 318.71 美元。在傳導機制上，SEC 調查雖尚未構成違法定論，卻迫使機構法人在風險控管模型中瞬間大幅上調輝達的「治理折價（Governance Discount）」與財報認列不確定性，進而觸發被動式半導體 ETF 與量化動能基金的無差別去槓桿賣壓，使基本面與訂單能見度相對穩固的台積電與台廠 AI 伺服器供應鏈同步遭殃。後續關鍵驗證訊號在於：(1) 輝達官方是否於美股開盤前針對 SEC 檢視範圍發布正式澄清聲明；(2) 台積電 ADR（自 52 週高點 487.47 美元已回檔 34.6%）在 310～320 美元區間能否率先與輝達脫鉤止跌，反映先進製程代工獨佔地位不受單一客戶治理風波顛覆。</p>
+            </div>
+            <div class="analysis-box" style="border-left-color: var(--accent-purple);">
+                <h4 style="color:var(--accent-purple);">2. 【標普 500 正式步入修正與 MOVE 衝破 106、HY 利差站上 3.52% 之跨資產避險潮】VIX 飆至 35.89（52 週位階 84.5%）、10 年期殖利率避險回落至 4.91% vs. 強勢美元 103.84 壓垮金價探 52 週低點：信用緊縮升級下之尾部風險與極端超賣統計檢視</h4>
+                <p>上週五（11/20）的市場動盪已由單純科技股修正升級為跨資產流動性壓力測試：標普 500 指數重挫 3.70% 收 6,910.39 點（自 52 週高點 7,844.52 點回檔 11.9%，正式進入技術性修正區間），道瓊工業指數跌 1.93% 收 48,147.33 點，歐亞主要股市同步遭逢重擊（德國 DAX -2.60%、日經 225 -5.06%、韓股 KOSPI -5.21%）。在跨資產定價機制上，本次殺盤呈現兩大關鍵訊號：第一，美債終於重新發揮避險港灣功能，避險買盤將 10 年期美債殖利率壓低 2.77% 重返 5% 下方至 4.91%，但利率市場內部不安並未消退，ICE BofA MOVE 美債波動度指數反向大漲突破百點至 106.31；第二，美元指數（DXY）高居 103.84（52 週位階 98.5%）持續抽乾無息資產流動性，壓抑紐約黃金期貨跌至 3,515.40 美元（52 週位階僅 0.6%，瀕臨 3,502.90 美元低點，自高點回檔 37.1%），同時股市重挫已正式向公司債市場外溢——美國高收益債利差（HY OAS）突破 3.50% 警戒區升至 3.52%，CCC 級以下垃圾債利差攀升至 13.61%。值得留意的是，CBOE VIX 單日飆升 26.20% 至 35.89（52 週位階達 84.5%，深入後 30% 極端恐慌區間）、VVIX 衝上 138.03 且 CBOE 總體 Put/Call Ratio 達 1.13；從歷史量化統計視角觀察，當恐慌波動率與核心資產跌幅同時落入此等極端區間後，市場常在短線宣洩後浮現技術性反彈或均值回歸（惟此僅屬歷史統計觀察，不宜單憑位階直接判定多空），本週適逢美國感恩節縮短交易週，須緊盯 HY OAS 能否在 3.55%～3.60% 止穩及 MOVE 指數是否自 106 高檔回落作為系統性風險降溫之先行驗證。</p>
+            </div>
+            <div class="analysis-box" style="border-left-color: var(--accent-green);">
+                <h4 style="color:var(--accent-green);">3. 【台股創史上最慘單週重挫 7,641 點與政府「限空令 3.0＋國安基金」全面救市對決】單日融資斷頭狂減 491 億創歷史紀錄 vs. 全面禁止平盤下放空與融券保證金 150% 今晨上路：夜盤破 34,000 點後之開盤政策底與籌碼出清攻防戰</h4>
+                <p>台股上週經歷史詩級多殺多洗禮：上週五（11/20）大盤爆出 9,323.21 億元巨量重挫 2,393.60 點（-6.23%）收 36,033.29 點，累計全週暴跌 7,641.83 點（單週跌幅 17.5% 創史上最慘紀錄），櫃買指數暴跌 7.72%，集中市場單日融資餘額更狂減 491.41 億元（創歷史最大單日減額）降至 4,352.27 億元，單日融資追繳戶數飆至 6,462 戶；雪上加霜的是，週五晚間美股費半崩跌逾 10% 與台積電 ADR 重挫 9.48%，拖累台指期夜盤大跌逾 1,800 點失守 34,000 點大關下探 33,919 點附近。面對市場流動性失血，政府於週末（11/21～22）祭出史上最高規格總動員防線：財政部正式證實國安基金已進場護盤、行政院長卓榮泰召集四大部會緊急應變，金管會並宣布自今日（11/23）起實施「限空令 3.0」——全面取消 3.5% 跌幅限制、所有上市櫃個股一律禁止平盤以下融券及借券放空、最低融券保證金成數拉高至史上最高 150%、暫停新發認售權證並鼓勵金融機構暫停出借股票與召回借券，證交所週末亦邀集十大券商研議將融資維持率下限由 130% 短期調降至 120%。從微觀籌碼結構拆解，上週五三大法人賣超 522.46 億元中，外資現貨賣超已急遽收斂至僅 94.13 億元，主要殺盤實為自營商避險砍倉（-340.84 億元）與散戶融資斷頭所致；今晨「限空令 3.0」直接截斷現貨空方摜壓槓桿後，關鍵驗證訊號將聚焦於早盤反映夜盤跌點測試 34,000 點與台積電 1,900～2,000 元區間時，能否在國安基金與公股點火下爆量收斂跌幅、留長下影線，以及金管會對 120% 融資維持率放寬案之拍板時點。</p>
+            </div>
+        </div>
+
+        <!-- Section 5: Investor Sentiment (VIX + CNN Fear & Greed) -->
+        
+        <div class="section-card" style="border-left: 4px solid var(--accent-gold);">
+            <div class="section-header" style="color:var(--accent-gold);">
+                <span>🧭</span> 投資人情緒 (Investor Sentiment)
+            </div>
+            <div class="asset-grid" style="grid-template-columns: repeat(2, 1fr);">
+                <div class="asset-card">
+                    <div class="asset-label">😨 CBOE VIX 恐慌指數</div>
+                    <div class="asset-val up">35.89</div>
+                    <div style="font-size:0.8rem; margin-top:4px;"><span class="badge-tag badge-up">+7.45 (+26.20%)</span></div>
+                </div>
+            <div class="asset-card">
+                <div class="asset-label">🧭 CNN 恐懼與貪婪指數</div>
+                <div class="asset-val" style="color:#ef4444;">10 <span style="font-size:0.85rem; font-weight:600;">(極度恐懼)</span></div>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">
+                    前一交易日 19　前一週 37　前一月 29
+                </div>
+            </div>
+            </div>
+            
+            <div style="margin: 16px 0 4px;">
+                <div style="position:relative; height:14px; border-radius:7px; background:linear-gradient(90deg, #ef4444 0%, #f97316 25%, #facc15 50%, #a3e635 75%, #22c55e 100%);">
+                    <div style="position:absolute; top:-4px; left:10%; transform:translateX(-50%); width:2px; height:22px; background:#0f172a; border:1px solid #fff; border-radius:1px;"></div>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:0.68rem; color:var(--text-muted); margin-top:4px;">
+                    <span>極度恐懼</span><span>恐懼</span><span>中性</span><span>貪婪</span><span>極度貪婪</span>
+                </div>
+            </div>
+            <p style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">
+                恐懼與貪婪指數配色沿用 CNN 官方慣例（紅色代表恐懼、綠色代表貪婪），與本報告其餘紅漲綠跌之台股慣例相反，方便直接對照 CNN 原始畫面；資料來源為 CNN 非正式公開端點，若當日擷取失敗僅省略此卡片，不影響其餘報告內容。
+            </p>
+
+            <div class="analysis-box" style="border-left-color: var(--accent-gold); margin-top:14px;">
+                <h4 style="color:var(--accent-gold);">市場情緒與輿論觀察</h4>
+                <p>CNN 恐懼與貪婪指數現為 10 分（極度恐懼），較一週前的 37 分下滑，較一個月前的 29 分則下滑。與 VIX 走勢同步指向風險趨避情緒升溫。 隨著費半暴跌逾一成與標普 500 正式步入修正，CBOE VIX 恐慌指數單日狂飆 26.20% 至 35.89（52 週區間位階一舉躍升至 84.5%，正式深入高點端後 30% 極端恐慌區間），衡量 VIX 選擇權波動率之 VVIX 亦飆高至 138.03；選擇權市場避險需求全面湧現，11/20 CBOE 總體 Put/Call Ratio 升至 1.13（其中指數 Put/Call Ratio 達 1.27、ETP 達 1.35、個股 Equity 亦升至 0.77）。散戶情緒方面，最新一期（截至 11/18～19）AAII 調查顯示看空比例維持 42.2%（雖較前週 51.4% 略降，但仍遠高於歷史均值 31.5%），看多僅 33.3%（低於均值 37.5%）、中性 24.4%。從歷史量化統計視角觀察，目前不僅 VIX 52 週位階高達 84.5% 進入後 30% 極端區間，核心風險資產自 52 週高點累計跌幅亦已遠超 25% 深跌門檻——費城半導體指數自 14,655.29 點回檔達 42.6%、台積電 ADR 自 487.47 美元回檔達 34.6%、黃金自 5,586.20 美元回檔達 37.1%；歷史上當恐慌指標與核心資產跌幅同時達到此等極端水準後，市場後續常伴隨劇烈的技術性反彈或均值回歸，惟此僅屬歷史統計規律觀察，仍須配合信用利差動向與財報治理雜音消化進度綜合研判，不宜單憑位階高低或跌幅直接判定多空。</p>
+            </div>
+
+            <h4 style="color:var(--text-main); margin:20px 0 8px; font-size:1rem;">52週高低位階 (52-Week Range Position)</h4>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr><th>指數</th><th>52週低點</th><th>目前價位</th><th>52週高點</th><th>目前位階</th></tr>
+                    </thead>
+                    <tbody><tr>
+        <td><strong>道瓊工業</strong><br><span style="font-size:0.75rem; color:var(--text-muted);">DJI</span></td>
+        <td>45,057.28</td>
+        <td class="down">48,147.33</td>
+        <td>54,744.33</td>
+        <td><div style="display:flex; align-items:center; gap:8px;">
+            <div style="position:relative; flex:1; min-width:70px; height:10px; border-radius:5px; background:linear-gradient(90deg, var(--down-color) 0%, #facc15 50%, var(--up-color) 100%);">
+                <div style="position:absolute; top:-3px; left:31.9%; transform:translateX(-50%); width:2px; height:16px; background:#0f172a; border:1px solid #fff; border-radius:1px;"></div>
+            </div>
+            <span style="font-size:0.8rem; color:var(--text-muted); white-space:nowrap;">32%</span>
+        </div></td>
+    </tr><tr>
+        <td><strong>標普500</strong><br><span style="font-size:0.75rem; color:var(--text-muted);">SPX</span></td>
+        <td>6,316.91</td>
+        <td class="down">6,910.39</td>
+        <td>7,844.52</td>
+        <td><div style="display:flex; align-items:center; gap:8px;">
+            <div style="position:relative; flex:1; min-width:70px; height:10px; border-radius:5px; background:linear-gradient(90deg, var(--down-color) 0%, #facc15 50%, var(--up-color) 100%);">
+                <div style="position:absolute; top:-3px; left:38.9%; transform:translateX(-50%); width:2px; height:16px; background:#0f172a; border:1px solid #fff; border-radius:1px;"></div>
+            </div>
+            <span style="font-size:0.8rem; color:var(--text-muted); white-space:nowrap;">39%</span>
+        </div></td>
+    </tr><tr>
+        <td><strong>那斯達克</strong><br><span style="font-size:0.75rem; color:var(--text-muted);">IXIC</span></td>
+        <td>20,690.25</td>
+        <td class="down">22,617.73</td>
+        <td>27,722.75</td>
+        <td><div style="display:flex; align-items:center; gap:8px;">
+            <div style="position:relative; flex:1; min-width:70px; height:10px; border-radius:5px; background:linear-gradient(90deg, var(--down-color) 0%, #facc15 50%, var(--up-color) 100%);">
+                <div style="position:absolute; top:-3px; left:27.4%; transform:translateX(-50%); width:2px; height:16px; background:#0f172a; border:1px solid #fff; border-radius:1px;"></div>
+            </div>
+            <span style="font-size:0.8rem; color:var(--text-muted); white-space:nowrap;">27%</span>
+        </div></td>
+    </tr><tr>
+        <td><strong>費城半導體</strong><br><span style="font-size:0.75rem; color:var(--text-muted);">SOX</span></td>
+        <td>6,457.30</td>
+        <td class="down">8,408.59</td>
+        <td>14,655.29</td>
+        <td><div style="display:flex; align-items:center; gap:8px;">
+            <div style="position:relative; flex:1; min-width:70px; height:10px; border-radius:5px; background:linear-gradient(90deg, var(--down-color) 0%, #facc15 50%, var(--up-color) 100%);">
+                <div style="position:absolute; top:-3px; left:23.8%; transform:translateX(-50%); width:2px; height:16px; background:#0f172a; border:1px solid #fff; border-radius:1px;"></div>
+            </div>
+            <span style="font-size:0.8rem; color:var(--text-muted); white-space:nowrap;">24%</span>
+        </div></td>
+    </tr><tr>
+        <td><strong>VIX恐慌指數</strong><br><span style="font-size:0.75rem; color:var(--text-muted);">VIX</span></td>
+        <td>13.38</td>
+        <td class="up">35.89</td>
+        <td>40.03</td>
+        <td><div style="display:flex; align-items:center; gap:8px;">
+            <div style="position:relative; flex:1; min-width:70px; height:10px; border-radius:5px; background:linear-gradient(90deg, var(--down-color) 0%, #facc15 50%, var(--up-color) 100%);">
+                <div style="position:absolute; top:-3px; left:84.5%; transform:translateX(-50%); width:2px; height:16px; background:#0f172a; border:1px solid #fff; border-radius:1px;"></div>
+            </div>
+            <span style="font-size:0.8rem; color:var(--text-muted); white-space:nowrap;">84%</span>
+        </div></td>
+    </tr></tbody>
+                </table>
+            </div>
+            <p style="font-size:0.75rem; color:var(--text-muted); margin-top:6px;">
+                位階 = (目前價位－52週低點) ÷ (52週高點－52週低點)，數值愈高代表愈貼近 52 週高點，儀表條沿用本報告紅漲綠跌配色（僅反映價位相對位置，非漲跌方向判斷）。四大指數平均落在 52 週區間的 30% 位置，尚未明顯貼近年度高點或低點，動能延續與反轉訊號均不明顯，多空尚在拉鋸。 VIX 目前落在自身 52 週區間的 84% 位置——VIX 屬於均值回歸型指標，貼近 52 週高點通常代表恐慌情緒已達極端、後續傾向回落，貼近低點則代表市場過度平靜、波動可能醞釀回升，解讀方向與上述四大指數的動能/反轉效應剛好相反，不可套用同一套邏輯。
+            </p>
+        </div>
+    
+
+        <!-- Section 6: Economic & Financial Uncertainty (EPU + SKEW + VVIX + MOVE) -->
+        
+        <div class="section-card" style="border-left: 4px solid var(--accent-purple);">
+            <div class="section-header" style="color:var(--accent-purple);">
+                <span>📉</span> 經濟與金融不確定性指標 (Economic &amp; Financial Uncertainty)
+            </div>
+            <div class="asset-grid" style="grid-template-columns: repeat(2, 1fr);">
+                <div class="asset-card">
+        <div class="asset-label">經濟政策不確定性指數 <span style="font-size:0.72rem; color:var(--text-muted);">US EPU (Baker, Bloom &amp; Davis)</span></div>
+        <div class="asset-val">288.84</div>
+        <div style="font-size:0.78rem; margin-top:2px;" class="up">↑ 較 05/26 +100.85 (+53.6%)</div>
+        <div class="chart-container" style="margin-top:8px;"><svg viewBox="0 0 320 100" width="100%" height="100" style="overflow:visible; font-family:sans-serif;">
+      <defs>
+        <linearGradient id="grad_ts_27037" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.0"/>
+        </linearGradient>
+      </defs>
+      <rect width="320" height="100" fill="rgba(15,23,42,0.5)" rx="8" stroke="rgba(255,255,255,0.05)"/>
+      <path d="M 10.0,69.3 L 11.7,60.7 L 13.4,63.6 L 15.0,59.1 L 16.7,67.6 L 18.4,56.7 L 20.1,66.3 L 21.7,67.2 L 23.4,52.4 L 25.1,58.3 L 26.8,66.7 L 28.4,58.7 L 30.1,59.9 L 31.8,57.4 L 33.5,63.8 L 35.1,69.4 L 36.8,65.0 L 38.5,67.2 L 40.2,66.9 L 41.8,63.4 L 43.5,57.4 L 45.2,50.3 L 46.9,60.2 L 48.5,54.5 L 50.2,46.1 L 51.9,57.8 L 53.6,49.3 L 55.3,57.8 L 56.9,56.1 L 58.6,52.0 L 60.3,64.0 L 62.0,65.3 L 63.6,63.1 L 65.3,21.3 L 67.0,68.2 L 68.7,60.2 L 70.3,68.0 L 72.0,70.3 L 73.7,70.7 L 75.4,60.3 L 77.0,62.2 L 78.7,65.8 L 80.4,65.2 L 82.1,69.2 L 83.7,63.4 L 85.4,66.7 L 87.1,64.4 L 88.8,60.7 L 90.4,67.0 L 92.1,62.3 L 93.8,62.7 L 95.5,63.3 L 97.2,57.9 L 98.8,50.6 L 100.5,68.8 L 102.2,57.3 L 103.9,58.4 L 105.5,71.4 L 107.2,68.9 L 108.9,35.7 L 110.6,62.9 L 112.2,65.9 L 113.9,60.7 L 115.6,64.2 L 117.3,66.4 L 118.9,59.9 L 120.6,65.3 L 122.3,67.4 L 124.0,58.7 L 125.6,69.4 L 127.3,56.9 L 129.0,61.8 L 130.7,64.7 L 132.3,60.3 L 134.0,72.7 L 135.7,60.3 L 137.4,63.1 L 139.1,67.7 L 140.7,62.9 L 142.4,69.0 L 144.1,67.5 L 145.8,70.3 L 147.4,62.0 L 149.1,71.5 L 150.8,67.9 L 152.5,72.8 L 154.1,67.2 L 155.8,71.5 L 157.5,70.2 L 159.2,65.0 L 160.8,59.5 L 162.5,70.3 L 164.2,64.5 L 165.9,70.6 L 167.5,69.8 L 169.2,74.7 L 170.9,64.8 L 172.6,64.4 L 174.2,68.8 L 175.9,66.1 L 177.6,65.7 L 179.3,68.7 L 180.9,41.4 L 182.6,37.2 L 184.3,52.8 L 186.0,65.4 L 187.7,64.2 L 189.3,51.9 L 191.0,50.7 L 192.7,67.5 L 194.4,55.1 L 196.0,68.9 L 197.7,65.9 L 199.4,69.9 L 201.1,58.9 L 202.7,65.6 L 204.4,72.1 L 206.1,69.6 L 207.8,70.0 L 209.4,73.5 L 211.1,69.9 L 212.8,63.6 L 214.5,62.1 L 216.1,69.1 L 217.8,53.3 L 219.5,71.3 L 221.2,69.2 L 222.8,70.8 L 224.5,71.3 L 226.2,71.2 L 227.9,50.6 L 229.6,65.5 L 231.2,56.0 L 232.9,44.8 L 234.6,62.9 L 236.3,62.1 L 237.9,65.5 L 239.6,72.0 L 241.3,66.6 L 243.0,66.3 L 244.6,65.6 L 246.3,65.8 L 248.0,73.3 L 249.7,56.0 L 251.3,66.3 L 253.0,51.1 L 254.7,63.7 L 256.4,64.6 L 258.0,66.3 L 259.7,65.5 L 261.4,62.7 L 263.1,60.4 L 264.7,55.2 L 266.4,68.5 L 268.1,67.8 L 269.8,68.9 L 271.5,60.5 L 273.1,65.5 L 274.8,67.1 L 276.5,51.0 L 278.2,57.6 L 279.8,64.7 L 281.5,63.6 L 283.2,66.6 L 284.9,57.2 L 286.5,55.5 L 288.2,58.1 L 289.9,66.2 L 291.6,59.8 L 293.2,66.6 L 294.9,66.2 L 296.6,59.1 L 298.3,73.1 L 299.9,49.4 L 301.6,59.7 L 303.3,61.5 L 305.0,62.9 L 306.6,68.6 L 308.3,68.9 L 310.0,63.0 L 310.0,84 L 10.0,84 Z" fill="url(#grad_ts_27037)"/>
+      <path d="M 10.0,69.3 L 11.7,60.7 L 13.4,63.6 L 15.0,59.1 L 16.7,67.6 L 18.4,56.7 L 20.1,66.3 L 21.7,67.2 L 23.4,52.4 L 25.1,58.3 L 26.8,66.7 L 28.4,58.7 L 30.1,59.9 L 31.8,57.4 L 33.5,63.8 L 35.1,69.4 L 36.8,65.0 L 38.5,67.2 L 40.2,66.9 L 41.8,63.4 L 43.5,57.4 L 45.2,50.3 L 46.9,60.2 L 48.5,54.5 L 50.2,46.1 L 51.9,57.8 L 53.6,49.3 L 55.3,57.8 L 56.9,56.1 L 58.6,52.0 L 60.3,64.0 L 62.0,65.3 L 63.6,63.1 L 65.3,21.3 L 67.0,68.2 L 68.7,60.2 L 70.3,68.0 L 72.0,70.3 L 73.7,70.7 L 75.4,60.3 L 77.0,62.2 L 78.7,65.8 L 80.4,65.2 L 82.1,69.2 L 83.7,63.4 L 85.4,66.7 L 87.1,64.4 L 88.8,60.7 L 90.4,67.0 L 92.1,62.3 L 93.8,62.7 L 95.5,63.3 L 97.2,57.9 L 98.8,50.6 L 100.5,68.8 L 102.2,57.3 L 103.9,58.4 L 105.5,71.4 L 107.2,68.9 L 108.9,35.7 L 110.6,62.9 L 112.2,65.9 L 113.9,60.7 L 115.6,64.2 L 117.3,66.4 L 118.9,59.9 L 120.6,65.3 L 122.3,67.4 L 124.0,58.7 L 125.6,69.4 L 127.3,56.9 L 129.0,61.8 L 130.7,64.7 L 132.3,60.3 L 134.0,72.7 L 135.7,60.3 L 137.4,63.1 L 139.1,67.7 L 140.7,62.9 L 142.4,69.0 L 144.1,67.5 L 145.8,70.3 L 147.4,62.0 L 149.1,71.5 L 150.8,67.9 L 152.5,72.8 L 154.1,67.2 L 155.8,71.5 L 157.5,70.2 L 159.2,65.0 L 160.8,59.5 L 162.5,70.3 L 164.2,64.5 L 165.9,70.6 L 167.5,69.8 L 169.2,74.7 L 170.9,64.8 L 172.6,64.4 L 174.2,68.8 L 175.9,66.1 L 177.6,65.7 L 179.3,68.7 L 180.9,41.4 L 182.6,37.2 L 184.3,52.8 L 186.0,65.4 L 187.7,64.2 L 189.3,51.9 L 191.0,50.7 L 192.7,67.5 L 194.4,55.1 L 196.0,68.9 L 197.7,65.9 L 199.4,69.9 L 201.1,58.9 L 202.7,65.6 L 204.4,72.1 L 206.1,69.6 L 207.8,70.0 L 209.4,73.5 L 211.1,69.9 L 212.8,63.6 L 214.5,62.1 L 216.1,69.1 L 217.8,53.3 L 219.5,71.3 L 221.2,69.2 L 222.8,70.8 L 224.5,71.3 L 226.2,71.2 L 227.9,50.6 L 229.6,65.5 L 231.2,56.0 L 232.9,44.8 L 234.6,62.9 L 236.3,62.1 L 237.9,65.5 L 239.6,72.0 L 241.3,66.6 L 243.0,66.3 L 244.6,65.6 L 246.3,65.8 L 248.0,73.3 L 249.7,56.0 L 251.3,66.3 L 253.0,51.1 L 254.7,63.7 L 256.4,64.6 L 258.0,66.3 L 259.7,65.5 L 261.4,62.7 L 263.1,60.4 L 264.7,55.2 L 266.4,68.5 L 268.1,67.8 L 269.8,68.9 L 271.5,60.5 L 273.1,65.5 L 274.8,67.1 L 276.5,51.0 L 278.2,57.6 L 279.8,64.7 L 281.5,63.6 L 283.2,66.6 L 284.9,57.2 L 286.5,55.5 L 288.2,58.1 L 289.9,66.2 L 291.6,59.8 L 293.2,66.6 L 294.9,66.2 L 296.6,59.1 L 298.3,73.1 L 299.9,49.4 L 301.6,59.7 L 303.3,61.5 L 305.0,62.9 L 306.6,68.6 L 308.3,68.9 L 310.0,63.0" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="310.0" cy="63.0" r="3.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="10" y="96" fill="#64748b" font-size="9" text-anchor="start">05/26</text>
+      <text x="160.0" y="96" fill="#64748b" font-size="9" text-anchor="middle">08/24</text>
+      <text x="310" y="96" fill="#64748b" font-size="9" text-anchor="end">11/21</text>
+    </svg></div>
+    </div><div class="asset-card">
+        <div class="asset-label">CBOE SKEW 指數 <span style="font-size:0.72rem; color:var(--text-muted);">尾端風險 Tail Risk</span></div>
+        <div class="asset-val">138.84</div>
+        <div style="font-size:0.78rem; margin-top:2px;" class="up">↑ 較 05/21 +1.88 (+1.4%)</div>
+        <div class="chart-container" style="margin-top:8px;"><svg viewBox="0 0 320 100" width="100%" height="100" style="overflow:visible; font-family:sans-serif;">
+      <defs>
+        <linearGradient id="grad_ts_21079" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#a855f7" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#a855f7" stop-opacity="0.0"/>
+        </linearGradient>
+      </defs>
+      <rect width="320" height="100" fill="rgba(15,23,42,0.5)" rx="8" stroke="rgba(255,255,255,0.05)"/>
+      <path d="M 10.0,61.3 L 12.4,60.8 L 14.7,58.7 L 17.1,59.3 L 19.4,58.1 L 21.8,52.2 L 24.2,54.4 L 26.5,53.4 L 28.9,61.5 L 31.3,54.8 L 33.6,42.0 L 36.0,51.2 L 38.3,55.0 L 40.7,53.6 L 43.1,53.7 L 45.4,54.2 L 47.8,52.0 L 50.2,54.1 L 52.5,54.2 L 54.9,49.0 L 57.2,55.1 L 59.6,53.5 L 62.0,50.8 L 64.3,57.6 L 66.7,58.2 L 69.1,51.8 L 71.4,45.3 L 73.8,38.7 L 76.1,44.8 L 78.5,50.7 L 80.9,50.2 L 83.2,45.1 L 85.6,51.6 L 88.0,52.1 L 90.3,50.3 L 92.7,51.0 L 95.0,46.7 L 97.4,50.3 L 99.8,48.3 L 102.1,49.8 L 104.5,42.7 L 106.9,44.6 L 109.2,50.0 L 111.6,48.3 L 113.9,49.1 L 116.3,53.7 L 118.7,58.1 L 121.0,57.6 L 123.4,55.9 L 125.7,57.5 L 128.1,74.7 L 130.5,65.9 L 132.8,64.1 L 135.2,66.9 L 137.6,61.1 L 139.9,63.1 L 142.3,61.9 L 144.6,64.6 L 147.0,59.6 L 149.4,53.8 L 151.7,52.9 L 154.1,53.8 L 156.5,53.4 L 158.8,52.6 L 161.2,50.4 L 163.5,53.3 L 165.9,53.7 L 168.3,52.4 L 170.6,45.1 L 173.0,46.7 L 175.4,45.8 L 177.7,52.3 L 180.1,44.0 L 182.4,42.8 L 184.8,46.3 L 187.2,45.8 L 189.5,48.6 L 191.9,39.2 L 194.3,42.2 L 196.6,49.1 L 199.0,50.0 L 201.3,50.3 L 203.7,47.2 L 206.1,54.7 L 208.4,51.4 L 210.8,49.7 L 213.1,49.8 L 215.5,51.3 L 217.9,49.6 L 220.2,51.7 L 222.6,55.1 L 225.0,54.0 L 227.3,51.3 L 229.7,53.6 L 232.0,56.0 L 234.4,55.2 L 236.8,45.9 L 239.1,39.4 L 241.5,38.4 L 243.9,38.8 L 246.2,35.6 L 248.6,31.6 L 250.9,21.3 L 253.3,29.8 L 255.7,31.7 L 258.0,44.4 L 260.4,41.8 L 262.8,42.6 L 265.1,43.6 L 267.5,45.8 L 269.8,46.4 L 272.2,43.5 L 274.6,45.1 L 276.9,41.3 L 279.3,44.8 L 281.7,43.7 L 284.0,45.6 L 286.4,40.4 L 288.7,44.4 L 291.1,43.4 L 293.5,46.0 L 295.8,44.6 L 298.2,48.5 L 300.6,49.5 L 302.9,51.0 L 305.3,53.9 L 307.6,56.4 L 310.0,58.9 L 310.0,84 L 10.0,84 Z" fill="url(#grad_ts_21079)"/>
+      <path d="M 10.0,61.3 L 12.4,60.8 L 14.7,58.7 L 17.1,59.3 L 19.4,58.1 L 21.8,52.2 L 24.2,54.4 L 26.5,53.4 L 28.9,61.5 L 31.3,54.8 L 33.6,42.0 L 36.0,51.2 L 38.3,55.0 L 40.7,53.6 L 43.1,53.7 L 45.4,54.2 L 47.8,52.0 L 50.2,54.1 L 52.5,54.2 L 54.9,49.0 L 57.2,55.1 L 59.6,53.5 L 62.0,50.8 L 64.3,57.6 L 66.7,58.2 L 69.1,51.8 L 71.4,45.3 L 73.8,38.7 L 76.1,44.8 L 78.5,50.7 L 80.9,50.2 L 83.2,45.1 L 85.6,51.6 L 88.0,52.1 L 90.3,50.3 L 92.7,51.0 L 95.0,46.7 L 97.4,50.3 L 99.8,48.3 L 102.1,49.8 L 104.5,42.7 L 106.9,44.6 L 109.2,50.0 L 111.6,48.3 L 113.9,49.1 L 116.3,53.7 L 118.7,58.1 L 121.0,57.6 L 123.4,55.9 L 125.7,57.5 L 128.1,74.7 L 130.5,65.9 L 132.8,64.1 L 135.2,66.9 L 137.6,61.1 L 139.9,63.1 L 142.3,61.9 L 144.6,64.6 L 147.0,59.6 L 149.4,53.8 L 151.7,52.9 L 154.1,53.8 L 156.5,53.4 L 158.8,52.6 L 161.2,50.4 L 163.5,53.3 L 165.9,53.7 L 168.3,52.4 L 170.6,45.1 L 173.0,46.7 L 175.4,45.8 L 177.7,52.3 L 180.1,44.0 L 182.4,42.8 L 184.8,46.3 L 187.2,45.8 L 189.5,48.6 L 191.9,39.2 L 194.3,42.2 L 196.6,49.1 L 199.0,50.0 L 201.3,50.3 L 203.7,47.2 L 206.1,54.7 L 208.4,51.4 L 210.8,49.7 L 213.1,49.8 L 215.5,51.3 L 217.9,49.6 L 220.2,51.7 L 222.6,55.1 L 225.0,54.0 L 227.3,51.3 L 229.7,53.6 L 232.0,56.0 L 234.4,55.2 L 236.8,45.9 L 239.1,39.4 L 241.5,38.4 L 243.9,38.8 L 246.2,35.6 L 248.6,31.6 L 250.9,21.3 L 253.3,29.8 L 255.7,31.7 L 258.0,44.4 L 260.4,41.8 L 262.8,42.6 L 265.1,43.6 L 267.5,45.8 L 269.8,46.4 L 272.2,43.5 L 274.6,45.1 L 276.9,41.3 L 279.3,44.8 L 281.7,43.7 L 284.0,45.6 L 286.4,40.4 L 288.7,44.4 L 291.1,43.4 L 293.5,46.0 L 295.8,44.6 L 298.2,48.5 L 300.6,49.5 L 302.9,51.0 L 305.3,53.9 L 307.6,56.4 L 310.0,58.9" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="310.0" cy="58.9" r="3.5" fill="#a855f7" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="10" y="96" fill="#64748b" font-size="9" text-anchor="start">05/21</text>
+      <text x="160.0" y="96" fill="#64748b" font-size="9" text-anchor="middle">08/24</text>
+      <text x="310" y="96" fill="#64748b" font-size="9" text-anchor="end">11/20</text>
+    </svg></div>
+    </div><div class="asset-card">
+        <div class="asset-label">CBOE VVIX 指數 <span style="font-size:0.72rem; color:var(--text-muted);">VIX 波動度之波動度</span></div>
+        <div class="asset-val">138.03</div>
+        <div style="font-size:0.78rem; margin-top:2px;" class="up">↑ 較 05/21 +46.15 (+50.2%)</div>
+        <div class="chart-container" style="margin-top:8px;"><svg viewBox="0 0 320 100" width="100%" height="100" style="overflow:visible; font-family:sans-serif;">
+      <defs>
+        <linearGradient id="grad_ts_21079" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0"/>
+        </linearGradient>
+      </defs>
+      <rect width="320" height="100" fill="rgba(15,23,42,0.5)" rx="8" stroke="rgba(255,255,255,0.05)"/>
+      <path d="M 10.0,65.7 L 12.4,66.4 L 14.7,68.0 L 17.1,69.9 L 19.4,71.4 L 21.8,71.3 L 24.2,66.0 L 26.5,67.0 L 28.9,67.7 L 31.3,71.6 L 33.6,56.0 L 36.0,65.2 L 38.3,61.9 L 40.7,50.1 L 43.1,57.3 L 45.4,63.9 L 47.8,69.9 L 50.2,69.8 L 52.5,63.2 L 54.9,69.0 L 57.2,65.9 L 59.6,58.4 L 62.0,62.2 L 64.3,66.4 L 66.7,68.5 L 69.1,68.8 L 71.4,70.5 L 73.8,68.5 L 76.1,68.7 L 78.5,70.3 L 80.9,69.6 L 83.2,66.2 L 85.6,68.7 L 88.0,70.2 L 90.3,62.5 L 92.7,64.1 L 95.0,65.8 L 97.4,60.5 L 99.8,53.2 L 102.1,55.2 L 104.5,61.4 L 106.9,62.2 L 109.2,55.8 L 111.6,57.2 L 113.9,57.0 L 116.3,59.4 L 118.7,48.8 L 121.0,63.1 L 123.4,66.0 L 125.7,66.8 L 128.1,65.1 L 130.5,67.1 L 132.8,68.8 L 135.2,67.1 L 137.6,65.1 L 139.9,66.7 L 142.3,69.0 L 144.6,68.1 L 147.0,70.0 L 149.4,63.8 L 151.7,64.8 L 154.1,70.9 L 156.5,67.7 L 158.8,71.1 L 161.2,68.8 L 163.5,71.7 L 165.9,72.1 L 168.3,74.4 L 170.6,70.8 L 173.0,71.1 L 175.4,66.3 L 177.7,71.1 L 180.1,73.5 L 182.4,72.9 L 184.8,68.8 L 187.2,63.2 L 189.5,55.4 L 191.9,66.3 L 194.3,62.8 L 196.6,62.8 L 199.0,62.3 L 201.3,69.7 L 203.7,70.1 L 206.1,71.6 L 208.4,74.1 L 210.8,68.9 L 213.1,67.0 L 215.5,69.6 L 217.9,66.6 L 220.2,67.8 L 222.6,68.0 L 225.0,65.6 L 227.3,70.4 L 229.7,71.9 L 232.0,74.7 L 234.4,74.1 L 236.8,69.8 L 239.1,72.5 L 241.5,71.5 L 243.9,72.0 L 246.2,63.3 L 248.6,65.1 L 250.9,48.4 L 253.3,51.3 L 255.7,60.7 L 258.0,63.2 L 260.4,50.3 L 262.8,48.6 L 265.1,56.5 L 267.5,58.4 L 269.8,61.2 L 272.2,59.8 L 274.6,51.7 L 276.9,47.8 L 279.3,50.8 L 281.7,67.1 L 284.0,24.3 L 286.4,36.8 L 288.7,59.4 L 291.1,61.2 L 293.5,67.1 L 295.8,61.1 L 298.2,56.4 L 300.6,44.2 L 302.9,37.4 L 305.3,40.2 L 307.6,31.8 L 310.0,21.3 L 310.0,84 L 10.0,84 Z" fill="url(#grad_ts_21079)"/>
+      <path d="M 10.0,65.7 L 12.4,66.4 L 14.7,68.0 L 17.1,69.9 L 19.4,71.4 L 21.8,71.3 L 24.2,66.0 L 26.5,67.0 L 28.9,67.7 L 31.3,71.6 L 33.6,56.0 L 36.0,65.2 L 38.3,61.9 L 40.7,50.1 L 43.1,57.3 L 45.4,63.9 L 47.8,69.9 L 50.2,69.8 L 52.5,63.2 L 54.9,69.0 L 57.2,65.9 L 59.6,58.4 L 62.0,62.2 L 64.3,66.4 L 66.7,68.5 L 69.1,68.8 L 71.4,70.5 L 73.8,68.5 L 76.1,68.7 L 78.5,70.3 L 80.9,69.6 L 83.2,66.2 L 85.6,68.7 L 88.0,70.2 L 90.3,62.5 L 92.7,64.1 L 95.0,65.8 L 97.4,60.5 L 99.8,53.2 L 102.1,55.2 L 104.5,61.4 L 106.9,62.2 L 109.2,55.8 L 111.6,57.2 L 113.9,57.0 L 116.3,59.4 L 118.7,48.8 L 121.0,63.1 L 123.4,66.0 L 125.7,66.8 L 128.1,65.1 L 130.5,67.1 L 132.8,68.8 L 135.2,67.1 L 137.6,65.1 L 139.9,66.7 L 142.3,69.0 L 144.6,68.1 L 147.0,70.0 L 149.4,63.8 L 151.7,64.8 L 154.1,70.9 L 156.5,67.7 L 158.8,71.1 L 161.2,68.8 L 163.5,71.7 L 165.9,72.1 L 168.3,74.4 L 170.6,70.8 L 173.0,71.1 L 175.4,66.3 L 177.7,71.1 L 180.1,73.5 L 182.4,72.9 L 184.8,68.8 L 187.2,63.2 L 189.5,55.4 L 191.9,66.3 L 194.3,62.8 L 196.6,62.8 L 199.0,62.3 L 201.3,69.7 L 203.7,70.1 L 206.1,71.6 L 208.4,74.1 L 210.8,68.9 L 213.1,67.0 L 215.5,69.6 L 217.9,66.6 L 220.2,67.8 L 222.6,68.0 L 225.0,65.6 L 227.3,70.4 L 229.7,71.9 L 232.0,74.7 L 234.4,74.1 L 236.8,69.8 L 239.1,72.5 L 241.5,71.5 L 243.9,72.0 L 246.2,63.3 L 248.6,65.1 L 250.9,48.4 L 253.3,51.3 L 255.7,60.7 L 258.0,63.2 L 260.4,50.3 L 262.8,48.6 L 265.1,56.5 L 267.5,58.4 L 269.8,61.2 L 272.2,59.8 L 274.6,51.7 L 276.9,47.8 L 279.3,50.8 L 281.7,67.1 L 284.0,24.3 L 286.4,36.8 L 288.7,59.4 L 291.1,61.2 L 293.5,67.1 L 295.8,61.1 L 298.2,56.4 L 300.6,44.2 L 302.9,37.4 L 305.3,40.2 L 307.6,31.8 L 310.0,21.3" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="310.0" cy="21.3" r="3.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="10" y="96" fill="#64748b" font-size="9" text-anchor="start">05/21</text>
+      <text x="160.0" y="96" fill="#64748b" font-size="9" text-anchor="middle">08/24</text>
+      <text x="310" y="96" fill="#64748b" font-size="9" text-anchor="end">11/20</text>
+    </svg></div>
+    </div><div class="asset-card">
+        <div class="asset-label">ICE BofA MOVE 指數 <span style="font-size:0.72rem; color:var(--text-muted);">美債市場波動度</span></div>
+        <div class="asset-val">106.31</div>
+        <div style="font-size:0.78rem; margin-top:2px;" class="up">↑ 較 05/21 +26.59 (+33.4%)</div>
+        <div class="chart-container" style="margin-top:8px;"><svg viewBox="0 0 320 100" width="100%" height="100" style="overflow:visible; font-family:sans-serif;">
+      <defs>
+        <linearGradient id="grad_ts_21079" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f472b6" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#f472b6" stop-opacity="0.0"/>
+        </linearGradient>
+      </defs>
+      <rect width="320" height="100" fill="rgba(15,23,42,0.5)" rx="8" stroke="rgba(255,255,255,0.05)"/>
+      <path d="M 10.0,58.8 L 12.4,60.2 L 14.8,64.1 L 17.2,68.6 L 19.6,69.9 L 22.0,69.3 L 24.4,65.9 L 26.8,65.8 L 29.2,65.6 L 31.6,68.3 L 34.0,63.8 L 36.4,61.8 L 38.8,61.8 L 41.2,65.2 L 43.6,70.2 L 46.0,70.3 L 48.4,70.3 L 50.8,72.6 L 53.2,68.8 L 55.6,74.7 L 58.0,69.5 L 60.4,70.9 L 62.8,70.6 L 65.2,72.8 L 67.6,73.1 L 70.0,71.6 L 72.4,67.4 L 74.8,71.2 L 77.2,74.7 L 79.6,74.3 L 82.0,69.3 L 84.4,66.9 L 86.8,70.8 L 89.2,70.1 L 91.6,61.0 L 94.0,64.0 L 96.4,71.2 L 98.8,71.6 L 101.2,68.6 L 103.6,66.6 L 106.0,64.4 L 108.4,62.6 L 110.8,58.4 L 113.2,62.0 L 115.6,61.6 L 118.0,62.8 L 120.4,64.9 L 122.8,61.7 L 125.2,55.2 L 127.6,58.0 L 130.0,61.2 L 132.4,65.6 L 134.8,62.8 L 137.2,67.3 L 139.6,63.5 L 142.0,60.8 L 144.4,67.3 L 146.8,70.4 L 149.2,70.0 L 151.6,63.3 L 154.0,64.1 L 156.4,68.2 L 158.8,66.0 L 161.2,65.8 L 163.6,65.2 L 166.0,67.4 L 168.4,70.2 L 170.8,69.7 L 173.2,68.5 L 175.6,63.7 L 178.0,60.8 L 180.4,58.8 L 182.8,64.4 L 185.2,66.1 L 187.6,62.8 L 190.0,62.1 L 192.4,56.2 L 194.8,56.1 L 197.2,54.2 L 199.6,54.4 L 202.0,57.7 L 204.4,62.7 L 206.8,57.8 L 209.2,57.2 L 211.6,60.1 L 214.0,41.4 L 216.4,31.3 L 218.8,40.8 L 221.2,34.4 L 223.6,29.1 L 226.0,24.8 L 228.4,27.4 L 230.8,28.3 L 233.2,21.3 L 235.6,30.6 L 238.0,33.5 L 240.4,35.6 L 242.8,38.1 L 245.2,35.2 L 247.6,37.4 L 250.0,33.6 L 252.4,35.2 L 254.8,34.9 L 257.2,34.5 L 259.6,40.9 L 262.0,28.8 L 264.4,32.7 L 266.8,34.0 L 269.2,38.7 L 271.6,42.4 L 274.0,43.5 L 276.4,36.2 L 278.8,36.0 L 281.2,36.4 L 283.6,43.1 L 286.0,38.7 L 288.4,44.4 L 290.8,51.9 L 293.2,44.8 L 295.6,38.1 L 298.0,37.7 L 300.4,35.0 L 302.8,34.3 L 305.2,38.4 L 307.6,40.8 L 310.0,29.4 L 310.0,84 L 10.0,84 Z" fill="url(#grad_ts_21079)"/>
+      <path d="M 10.0,58.8 L 12.4,60.2 L 14.8,64.1 L 17.2,68.6 L 19.6,69.9 L 22.0,69.3 L 24.4,65.9 L 26.8,65.8 L 29.2,65.6 L 31.6,68.3 L 34.0,63.8 L 36.4,61.8 L 38.8,61.8 L 41.2,65.2 L 43.6,70.2 L 46.0,70.3 L 48.4,70.3 L 50.8,72.6 L 53.2,68.8 L 55.6,74.7 L 58.0,69.5 L 60.4,70.9 L 62.8,70.6 L 65.2,72.8 L 67.6,73.1 L 70.0,71.6 L 72.4,67.4 L 74.8,71.2 L 77.2,74.7 L 79.6,74.3 L 82.0,69.3 L 84.4,66.9 L 86.8,70.8 L 89.2,70.1 L 91.6,61.0 L 94.0,64.0 L 96.4,71.2 L 98.8,71.6 L 101.2,68.6 L 103.6,66.6 L 106.0,64.4 L 108.4,62.6 L 110.8,58.4 L 113.2,62.0 L 115.6,61.6 L 118.0,62.8 L 120.4,64.9 L 122.8,61.7 L 125.2,55.2 L 127.6,58.0 L 130.0,61.2 L 132.4,65.6 L 134.8,62.8 L 137.2,67.3 L 139.6,63.5 L 142.0,60.8 L 144.4,67.3 L 146.8,70.4 L 149.2,70.0 L 151.6,63.3 L 154.0,64.1 L 156.4,68.2 L 158.8,66.0 L 161.2,65.8 L 163.6,65.2 L 166.0,67.4 L 168.4,70.2 L 170.8,69.7 L 173.2,68.5 L 175.6,63.7 L 178.0,60.8 L 180.4,58.8 L 182.8,64.4 L 185.2,66.1 L 187.6,62.8 L 190.0,62.1 L 192.4,56.2 L 194.8,56.1 L 197.2,54.2 L 199.6,54.4 L 202.0,57.7 L 204.4,62.7 L 206.8,57.8 L 209.2,57.2 L 211.6,60.1 L 214.0,41.4 L 216.4,31.3 L 218.8,40.8 L 221.2,34.4 L 223.6,29.1 L 226.0,24.8 L 228.4,27.4 L 230.8,28.3 L 233.2,21.3 L 235.6,30.6 L 238.0,33.5 L 240.4,35.6 L 242.8,38.1 L 245.2,35.2 L 247.6,37.4 L 250.0,33.6 L 252.4,35.2 L 254.8,34.9 L 257.2,34.5 L 259.6,40.9 L 262.0,28.8 L 264.4,32.7 L 266.8,34.0 L 269.2,38.7 L 271.6,42.4 L 274.0,43.5 L 276.4,36.2 L 278.8,36.0 L 281.2,36.4 L 283.6,43.1 L 286.0,38.7 L 288.4,44.4 L 290.8,51.9 L 293.2,44.8 L 295.6,38.1 L 298.0,37.7 L 300.4,35.0 L 302.8,34.3 L 305.2,38.4 L 307.6,40.8 L 310.0,29.4" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="310.0" cy="29.4" r="3.5" fill="#f472b6" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="10" y="96" fill="#64748b" font-size="9" text-anchor="start">05/21</text>
+      <text x="160.0" y="96" fill="#64748b" font-size="9" text-anchor="middle">08/21</text>
+      <text x="310" y="96" fill="#64748b" font-size="9" text-anchor="end">11/20</text>
+    </svg></div>
+    </div>
+            </div>
+            <p style="font-size:0.75rem; color:var(--text-muted); margin-top:10px;">
+                美國經濟政策不確定性指數(EPU)最新為 289、CBOE SKEW 尾端風險指數為 138.8、VVIX 為 138.0、美債 MOVE 指數為 106.3，皆屬市場對未來不確定性的量化定價，數值愈高代表市場預期波動/政策風險愈大，可與 VIX、恐懼貪婪指數交叉對照解讀。EPU 資料來源為 policyuncertainty.com（Baker, Bloom &amp; Davis 學術團隊公開每日資料）；SKEW/VVIX/MOVE 皆為 CBOE/ICE 官方指數，經 Yahoo Finance 取得每日收盤。以上四項皆為 best-effort 擷取，任一項失敗僅省略該卡片，不影響報告其餘內容。
+            </p>
+            <div class="analysis-box" style="border-left-color: var(--accent-purple); margin-top:14px;">
+                <h4 style="color:var(--accent-purple);">不確定性觀察</h4>
+                <p>美國經濟政策不確定性指數（EPU）報 288.84 維持高檔，而金融市場內生波動與跨資產壓力指標則於上週五全面急升：VVIX 由 127.10 跳升至 138.03、ICE BofA MOVE 美債波動度指數由 96.04 大幅躍升突破百點大關至 106.31、CBOE SKEW 報 138.84；信用市場利差同步全面走闊，美國高收益債利差（HY OAS）正式突破 3.50% 警戒線升至 3.52%（前日 3.47%）、CCC 級以下垃圾債利差續攀至 13.61%、投資等級債（IG OAS）升至 0.94%、BBB 級升至 1.17%。核心驅動因素在於路透揭露美證交會（SEC）執法部門展開輝達會計與財務揭露檢視，疊加先前執行長閃辭與出口管制疑慮，引爆 AI 龍頭公司治理信任危機，並在聯準會 12 月鷹派升息預期尚未解除之際，觸發機構法人跨資產去槓桿與流動性收緊。</p>
+            </div>
+        </div>
+    
+
+        <!-- Section 6.5: Credit Market Spreads (IG + HY OAS via FRED) -->
+        
+        <div class="section-card" style="border-left: 4px solid var(--accent-green);">
+            <div class="section-header" style="color:var(--accent-green);">
+                <span>🏦</span> 信用市場利差 (Credit Market Spreads)
+            </div>
+            <div class="asset-grid" style="grid-template-columns: repeat(2, 1fr);">
+                <div class="asset-card">
+        <div class="asset-label">美國投資等級公司債利差 <span style="font-size:0.72rem; color:var(--text-muted);">ICE BofA US Corporate OAS (%)</span></div>
+        <div class="asset-val">0.94</div>
+        <div style="font-size:0.78rem; margin-top:2px;" class="up">↑ 較 03/16 +0.00 (+0.0%)</div>
+        <div class="chart-container" style="margin-top:8px;"><svg viewBox="0 0 320 100" width="100%" height="100" style="overflow:visible; font-family:sans-serif;">
+      <defs>
+        <linearGradient id="grad_ts_22799" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.0"/>
+        </linearGradient>
+      </defs>
+      <rect width="320" height="100" fill="rgba(15,23,42,0.5)" rx="8" stroke="rgba(255,255,255,0.05)"/>
+      <path d="M 10.0,21.3 L 11.7,26.4 L 13.4,29.0 L 15.0,31.5 L 16.7,36.6 L 18.4,36.6 L 20.1,39.1 L 21.7,39.1 L 23.4,36.6 L 25.1,29.0 L 26.8,23.9 L 28.4,31.5 L 30.1,39.1 L 31.8,41.7 L 33.5,41.7 L 35.1,44.2 L 36.8,41.7 L 38.5,49.3 L 40.2,49.3 L 41.8,51.8 L 43.5,51.8 L 45.2,54.3 L 46.9,56.9 L 48.5,54.3 L 50.2,56.9 L 51.9,54.3 L 53.6,56.9 L 55.3,59.4 L 56.9,56.9 L 58.6,56.9 L 60.3,54.3 L 62.0,54.3 L 63.6,54.3 L 65.3,54.3 L 67.0,54.3 L 68.7,56.9 L 70.3,59.4 L 72.0,62.0 L 73.7,59.4 L 75.4,59.4 L 77.0,62.0 L 78.7,64.5 L 80.4,67.0 L 82.1,67.0 L 83.7,69.6 L 85.4,69.6 L 87.1,67.0 L 88.8,69.6 L 90.4,69.6 L 92.1,72.1 L 93.8,72.1 L 95.5,72.1 L 97.2,72.1 L 98.8,74.7 L 100.5,74.7 L 102.2,72.1 L 103.9,74.7 L 105.5,72.1 L 107.2,72.1 L 108.9,72.1 L 110.6,72.1 L 112.2,69.6 L 113.9,69.6 L 115.6,69.6 L 117.3,69.6 L 118.9,72.1 L 120.6,74.7 L 122.3,69.6 L 124.0,72.1 L 125.6,72.1 L 127.3,72.1 L 129.0,72.1 L 130.7,72.1 L 132.3,69.6 L 134.0,67.0 L 135.7,64.5 L 137.4,67.0 L 139.1,67.0 L 140.7,67.0 L 142.4,69.6 L 144.1,69.6 L 145.8,69.6 L 147.4,67.0 L 149.1,67.0 L 150.8,67.0 L 152.5,64.5 L 154.1,62.0 L 155.8,59.4 L 157.5,59.4 L 159.2,62.0 L 160.8,59.4 L 162.5,62.0 L 164.2,62.0 L 165.9,62.0 L 167.5,59.4 L 169.2,56.9 L 170.9,54.3 L 172.6,54.3 L 174.2,54.3 L 175.9,56.9 L 177.6,59.4 L 179.3,62.0 L 180.9,62.0 L 182.6,62.0 L 184.3,62.0 L 186.0,62.0 L 187.7,62.0 L 189.3,59.4 L 191.0,59.4 L 192.7,59.4 L 194.4,56.9 L 196.0,54.3 L 197.7,51.8 L 199.4,54.3 L 201.1,51.8 L 202.7,54.3 L 204.4,54.3 L 206.1,54.3 L 207.8,56.9 L 209.4,59.4 L 211.1,59.4 L 212.8,56.9 L 214.5,54.3 L 216.1,54.3 L 217.8,54.3 L 219.5,54.3 L 221.2,54.3 L 222.8,54.3 L 224.5,54.3 L 226.2,56.9 L 227.9,56.9 L 229.6,56.9 L 231.2,56.9 L 232.9,62.0 L 234.6,62.0 L 236.3,64.5 L 237.9,64.5 L 239.6,64.5 L 241.3,64.5 L 243.0,59.4 L 244.6,54.3 L 246.3,49.3 L 248.0,46.7 L 249.7,46.7 L 251.3,41.7 L 253.0,44.2 L 254.7,46.7 L 256.4,49.3 L 258.0,51.8 L 259.7,51.8 L 261.4,49.3 L 263.1,49.3 L 264.7,49.3 L 266.4,46.7 L 268.1,46.7 L 269.8,44.2 L 271.5,39.1 L 273.1,39.1 L 274.8,36.6 L 276.5,34.0 L 278.2,29.0 L 279.8,31.5 L 281.5,36.6 L 283.2,41.7 L 284.9,34.0 L 286.5,21.3 L 288.2,21.3 L 289.9,23.9 L 291.6,29.0 L 293.2,23.9 L 294.9,23.9 L 296.6,29.0 L 298.3,31.5 L 299.9,31.5 L 301.6,34.0 L 303.3,34.0 L 305.0,31.5 L 306.6,26.4 L 308.3,23.9 L 310.0,21.3 L 310.0,84 L 10.0,84 Z" fill="url(#grad_ts_22799)"/>
+      <path d="M 10.0,21.3 L 11.7,26.4 L 13.4,29.0 L 15.0,31.5 L 16.7,36.6 L 18.4,36.6 L 20.1,39.1 L 21.7,39.1 L 23.4,36.6 L 25.1,29.0 L 26.8,23.9 L 28.4,31.5 L 30.1,39.1 L 31.8,41.7 L 33.5,41.7 L 35.1,44.2 L 36.8,41.7 L 38.5,49.3 L 40.2,49.3 L 41.8,51.8 L 43.5,51.8 L 45.2,54.3 L 46.9,56.9 L 48.5,54.3 L 50.2,56.9 L 51.9,54.3 L 53.6,56.9 L 55.3,59.4 L 56.9,56.9 L 58.6,56.9 L 60.3,54.3 L 62.0,54.3 L 63.6,54.3 L 65.3,54.3 L 67.0,54.3 L 68.7,56.9 L 70.3,59.4 L 72.0,62.0 L 73.7,59.4 L 75.4,59.4 L 77.0,62.0 L 78.7,64.5 L 80.4,67.0 L 82.1,67.0 L 83.7,69.6 L 85.4,69.6 L 87.1,67.0 L 88.8,69.6 L 90.4,69.6 L 92.1,72.1 L 93.8,72.1 L 95.5,72.1 L 97.2,72.1 L 98.8,74.7 L 100.5,74.7 L 102.2,72.1 L 103.9,74.7 L 105.5,72.1 L 107.2,72.1 L 108.9,72.1 L 110.6,72.1 L 112.2,69.6 L 113.9,69.6 L 115.6,69.6 L 117.3,69.6 L 118.9,72.1 L 120.6,74.7 L 122.3,69.6 L 124.0,72.1 L 125.6,72.1 L 127.3,72.1 L 129.0,72.1 L 130.7,72.1 L 132.3,69.6 L 134.0,67.0 L 135.7,64.5 L 137.4,67.0 L 139.1,67.0 L 140.7,67.0 L 142.4,69.6 L 144.1,69.6 L 145.8,69.6 L 147.4,67.0 L 149.1,67.0 L 150.8,67.0 L 152.5,64.5 L 154.1,62.0 L 155.8,59.4 L 157.5,59.4 L 159.2,62.0 L 160.8,59.4 L 162.5,62.0 L 164.2,62.0 L 165.9,62.0 L 167.5,59.4 L 169.2,56.9 L 170.9,54.3 L 172.6,54.3 L 174.2,54.3 L 175.9,56.9 L 177.6,59.4 L 179.3,62.0 L 180.9,62.0 L 182.6,62.0 L 184.3,62.0 L 186.0,62.0 L 187.7,62.0 L 189.3,59.4 L 191.0,59.4 L 192.7,59.4 L 194.4,56.9 L 196.0,54.3 L 197.7,51.8 L 199.4,54.3 L 201.1,51.8 L 202.7,54.3 L 204.4,54.3 L 206.1,54.3 L 207.8,56.9 L 209.4,59.4 L 211.1,59.4 L 212.8,56.9 L 214.5,54.3 L 216.1,54.3 L 217.8,54.3 L 219.5,54.3 L 221.2,54.3 L 222.8,54.3 L 224.5,54.3 L 226.2,56.9 L 227.9,56.9 L 229.6,56.9 L 231.2,56.9 L 232.9,62.0 L 234.6,62.0 L 236.3,64.5 L 237.9,64.5 L 239.6,64.5 L 241.3,64.5 L 243.0,59.4 L 244.6,54.3 L 246.3,49.3 L 248.0,46.7 L 249.7,46.7 L 251.3,41.7 L 253.0,44.2 L 254.7,46.7 L 256.4,49.3 L 258.0,51.8 L 259.7,51.8 L 261.4,49.3 L 263.1,49.3 L 264.7,49.3 L 266.4,46.7 L 268.1,46.7 L 269.8,44.2 L 271.5,39.1 L 273.1,39.1 L 274.8,36.6 L 276.5,34.0 L 278.2,29.0 L 279.8,31.5 L 281.5,36.6 L 283.2,41.7 L 284.9,34.0 L 286.5,21.3 L 288.2,21.3 L 289.9,23.9 L 291.6,29.0 L 293.2,23.9 L 294.9,23.9 L 296.6,29.0 L 298.3,31.5 L 299.9,31.5 L 301.6,34.0 L 303.3,34.0 L 305.0,31.5 L 306.6,26.4 L 308.3,23.9 L 310.0,21.3" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="310.0" cy="21.3" r="3.5" fill="#22d3ee" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="10" y="96" fill="#64748b" font-size="9" text-anchor="start">03/16</text>
+      <text x="160.0" y="96" fill="#64748b" font-size="9" text-anchor="middle">07/17</text>
+      <text x="310" y="96" fill="#64748b" font-size="9" text-anchor="end">11/19</text>
+    </svg></div>
+    </div><div class="asset-card">
+        <div class="asset-label">美國高收益債利差 <span style="font-size:0.72rem; color:var(--text-muted);">ICE BofA US High Yield OAS (%)</span></div>
+        <div class="asset-val">3.52</div>
+        <div style="font-size:0.78rem; margin-top:2px;" class="up">↑ 較 03/16 +0.25 (+7.6%)</div>
+        <div class="chart-container" style="margin-top:8px;"><svg viewBox="0 0 320 100" width="100%" height="100" style="overflow:visible; font-family:sans-serif;">
+      <defs>
+        <linearGradient id="grad_ts_22799" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fb7185" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#fb7185" stop-opacity="0.0"/>
+        </linearGradient>
+      </defs>
+      <rect width="320" height="100" fill="rgba(15,23,42,0.5)" rx="8" stroke="rgba(255,255,255,0.05)"/>
+      <path d="M 10.0,35.8 L 11.7,38.7 L 13.4,39.9 L 15.0,35.8 L 16.7,37.6 L 18.4,40.5 L 20.1,40.5 L 21.7,41.6 L 23.4,39.3 L 25.1,27.1 L 26.8,24.8 L 28.4,35.2 L 30.1,42.2 L 31.8,41.6 L 33.5,43.9 L 35.1,48.6 L 36.8,44.5 L 38.5,55.0 L 40.2,57.3 L 41.8,55.0 L 43.5,54.4 L 45.2,60.8 L 46.9,60.2 L 48.5,59.6 L 50.2,61.3 L 51.9,59.0 L 53.6,60.2 L 55.3,60.8 L 56.9,59.6 L 58.6,59.6 L 60.3,60.8 L 62.0,60.2 L 63.6,61.9 L 65.3,61.3 L 67.0,64.8 L 68.7,64.2 L 70.3,64.8 L 72.0,66.0 L 73.7,63.7 L 75.4,62.5 L 77.0,63.7 L 78.7,61.9 L 80.4,61.9 L 82.1,65.4 L 83.7,63.1 L 85.4,61.3 L 87.1,59.6 L 88.8,63.1 L 90.4,64.2 L 92.1,66.6 L 93.8,66.6 L 95.5,67.7 L 97.2,68.3 L 98.8,67.7 L 100.5,67.7 L 102.2,66.6 L 103.9,67.7 L 105.5,68.3 L 107.2,66.0 L 108.9,66.6 L 110.6,65.4 L 112.2,66.0 L 113.9,64.2 L 115.6,63.1 L 117.3,64.2 L 118.9,68.3 L 120.6,71.2 L 122.3,68.3 L 124.0,72.9 L 125.6,71.2 L 127.3,71.2 L 129.0,71.8 L 130.7,68.3 L 132.3,65.4 L 134.0,64.2 L 135.7,61.3 L 137.4,63.1 L 139.1,66.0 L 140.7,66.6 L 142.4,66.0 L 144.1,66.6 L 145.8,67.7 L 147.4,70.6 L 149.1,68.9 L 150.8,68.9 L 152.5,69.4 L 154.1,69.4 L 155.8,67.7 L 157.5,68.3 L 159.2,68.3 L 160.8,67.1 L 162.5,69.4 L 164.2,69.4 L 165.9,70.0 L 167.5,64.8 L 169.2,63.7 L 170.9,62.5 L 172.6,60.8 L 174.2,59.0 L 175.9,60.8 L 177.6,60.2 L 179.3,64.2 L 180.9,67.1 L 182.6,66.0 L 184.3,68.3 L 186.0,68.9 L 187.7,68.9 L 189.3,67.7 L 191.0,68.3 L 192.7,68.3 L 194.4,70.6 L 196.0,68.9 L 197.7,66.0 L 199.4,67.1 L 201.1,66.0 L 202.7,68.9 L 204.4,69.4 L 206.1,68.9 L 207.8,70.6 L 209.4,72.9 L 211.1,74.7 L 212.8,72.9 L 214.5,71.8 L 216.1,71.2 L 217.8,71.8 L 219.5,70.0 L 221.2,70.0 L 222.8,70.6 L 224.5,68.3 L 226.2,68.9 L 227.9,71.8 L 229.6,68.3 L 231.2,65.4 L 232.9,68.9 L 234.6,68.9 L 236.3,70.0 L 237.9,71.2 L 239.6,70.0 L 241.3,67.1 L 243.0,63.1 L 244.6,55.5 L 246.3,50.3 L 248.0,46.8 L 249.7,44.5 L 251.3,37.6 L 253.0,45.7 L 254.7,44.5 L 256.4,49.7 L 258.0,46.3 L 259.7,42.8 L 261.4,45.1 L 263.1,45.1 L 264.7,42.2 L 266.4,37.0 L 268.1,38.1 L 269.8,33.5 L 271.5,34.7 L 273.1,32.3 L 274.8,35.8 L 276.5,28.3 L 278.2,29.4 L 279.8,34.1 L 281.5,41.0 L 283.2,43.4 L 284.9,36.4 L 286.5,26.0 L 288.2,26.6 L 289.9,28.3 L 291.6,32.9 L 293.2,23.7 L 294.9,27.1 L 296.6,31.8 L 298.3,34.1 L 299.9,34.1 L 301.6,39.9 L 303.3,38.1 L 305.0,31.8 L 306.6,26.6 L 308.3,24.2 L 310.0,21.3 L 310.0,84 L 10.0,84 Z" fill="url(#grad_ts_22799)"/>
+      <path d="M 10.0,35.8 L 11.7,38.7 L 13.4,39.9 L 15.0,35.8 L 16.7,37.6 L 18.4,40.5 L 20.1,40.5 L 21.7,41.6 L 23.4,39.3 L 25.1,27.1 L 26.8,24.8 L 28.4,35.2 L 30.1,42.2 L 31.8,41.6 L 33.5,43.9 L 35.1,48.6 L 36.8,44.5 L 38.5,55.0 L 40.2,57.3 L 41.8,55.0 L 43.5,54.4 L 45.2,60.8 L 46.9,60.2 L 48.5,59.6 L 50.2,61.3 L 51.9,59.0 L 53.6,60.2 L 55.3,60.8 L 56.9,59.6 L 58.6,59.6 L 60.3,60.8 L 62.0,60.2 L 63.6,61.9 L 65.3,61.3 L 67.0,64.8 L 68.7,64.2 L 70.3,64.8 L 72.0,66.0 L 73.7,63.7 L 75.4,62.5 L 77.0,63.7 L 78.7,61.9 L 80.4,61.9 L 82.1,65.4 L 83.7,63.1 L 85.4,61.3 L 87.1,59.6 L 88.8,63.1 L 90.4,64.2 L 92.1,66.6 L 93.8,66.6 L 95.5,67.7 L 97.2,68.3 L 98.8,67.7 L 100.5,67.7 L 102.2,66.6 L 103.9,67.7 L 105.5,68.3 L 107.2,66.0 L 108.9,66.6 L 110.6,65.4 L 112.2,66.0 L 113.9,64.2 L 115.6,63.1 L 117.3,64.2 L 118.9,68.3 L 120.6,71.2 L 122.3,68.3 L 124.0,72.9 L 125.6,71.2 L 127.3,71.2 L 129.0,71.8 L 130.7,68.3 L 132.3,65.4 L 134.0,64.2 L 135.7,61.3 L 137.4,63.1 L 139.1,66.0 L 140.7,66.6 L 142.4,66.0 L 144.1,66.6 L 145.8,67.7 L 147.4,70.6 L 149.1,68.9 L 150.8,68.9 L 152.5,69.4 L 154.1,69.4 L 155.8,67.7 L 157.5,68.3 L 159.2,68.3 L 160.8,67.1 L 162.5,69.4 L 164.2,69.4 L 165.9,70.0 L 167.5,64.8 L 169.2,63.7 L 170.9,62.5 L 172.6,60.8 L 174.2,59.0 L 175.9,60.8 L 177.6,60.2 L 179.3,64.2 L 180.9,67.1 L 182.6,66.0 L 184.3,68.3 L 186.0,68.9 L 187.7,68.9 L 189.3,67.7 L 191.0,68.3 L 192.7,68.3 L 194.4,70.6 L 196.0,68.9 L 197.7,66.0 L 199.4,67.1 L 201.1,66.0 L 202.7,68.9 L 204.4,69.4 L 206.1,68.9 L 207.8,70.6 L 209.4,72.9 L 211.1,74.7 L 212.8,72.9 L 214.5,71.8 L 216.1,71.2 L 217.8,71.8 L 219.5,70.0 L 221.2,70.0 L 222.8,70.6 L 224.5,68.3 L 226.2,68.9 L 227.9,71.8 L 229.6,68.3 L 231.2,65.4 L 232.9,68.9 L 234.6,68.9 L 236.3,70.0 L 237.9,71.2 L 239.6,70.0 L 241.3,67.1 L 243.0,63.1 L 244.6,55.5 L 246.3,50.3 L 248.0,46.8 L 249.7,44.5 L 251.3,37.6 L 253.0,45.7 L 254.7,44.5 L 256.4,49.7 L 258.0,46.3 L 259.7,42.8 L 261.4,45.1 L 263.1,45.1 L 264.7,42.2 L 266.4,37.0 L 268.1,38.1 L 269.8,33.5 L 271.5,34.7 L 273.1,32.3 L 274.8,35.8 L 276.5,28.3 L 278.2,29.4 L 279.8,34.1 L 281.5,41.0 L 283.2,43.4 L 284.9,36.4 L 286.5,26.0 L 288.2,26.6 L 289.9,28.3 L 291.6,32.9 L 293.2,23.7 L 294.9,27.1 L 296.6,31.8 L 298.3,34.1 L 299.9,34.1 L 301.6,39.9 L 303.3,38.1 L 305.0,31.8 L 306.6,26.6 L 308.3,24.2 L 310.0,21.3" fill="none" stroke="#fb7185" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="310.0" cy="21.3" r="3.5" fill="#fb7185" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="10" y="96" fill="#64748b" font-size="9" text-anchor="start">03/16</text>
+      <text x="160.0" y="96" fill="#64748b" font-size="9" text-anchor="middle">07/17</text>
+      <text x="310" y="96" fill="#64748b" font-size="9" text-anchor="end">11/19</text>
+    </svg></div>
+    </div><div class="asset-card">
+        <div class="asset-label">美國BBB級公司債利差 <span style="font-size:0.72rem; color:var(--text-muted);">ICE BofA BBB US Corporate OAS (%)</span></div>
+        <div class="asset-val">1.17</div>
+        <div style="font-size:0.78rem; margin-top:2px;" class="up">↑ 較 03/16 +0.01 (+0.9%)</div>
+        <div class="chart-container" style="margin-top:8px;"><svg viewBox="0 0 320 100" width="100%" height="100" style="overflow:visible; font-family:sans-serif;">
+      <defs>
+        <linearGradient id="grad_ts_22799" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#a3e635" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#a3e635" stop-opacity="0.0"/>
+        </linearGradient>
+      </defs>
+      <rect width="320" height="100" fill="rgba(15,23,42,0.5)" rx="8" stroke="rgba(255,255,255,0.05)"/>
+      <path d="M 10.0,23.5 L 11.7,27.7 L 13.4,29.9 L 15.0,29.9 L 16.7,34.1 L 18.4,34.1 L 20.1,38.4 L 21.7,38.4 L 23.4,34.1 L 25.1,27.7 L 26.8,23.5 L 28.4,29.9 L 30.1,36.3 L 31.8,38.4 L 33.5,38.4 L 35.1,42.7 L 36.8,40.5 L 38.5,46.9 L 40.2,46.9 L 41.8,49.1 L 43.5,49.1 L 45.2,53.3 L 46.9,55.5 L 48.5,55.5 L 50.2,55.5 L 51.9,55.5 L 53.6,57.6 L 55.3,59.7 L 56.9,57.6 L 58.6,57.6 L 60.3,55.5 L 62.0,53.3 L 63.6,55.5 L 65.3,53.3 L 67.0,55.5 L 68.7,55.5 L 70.3,59.7 L 72.0,59.7 L 73.7,59.7 L 75.4,59.7 L 77.0,61.9 L 78.7,64.0 L 80.4,66.1 L 82.1,68.3 L 83.7,70.4 L 85.4,70.4 L 87.1,68.3 L 88.8,68.3 L 90.4,70.4 L 92.1,72.5 L 93.8,72.5 L 95.5,72.5 L 97.2,72.5 L 98.8,72.5 L 100.5,74.7 L 102.2,72.5 L 103.9,74.7 L 105.5,74.7 L 107.2,72.5 L 108.9,72.5 L 110.6,72.5 L 112.2,72.5 L 113.9,72.5 L 115.6,70.4 L 117.3,70.4 L 118.9,72.5 L 120.6,74.7 L 122.3,72.5 L 124.0,74.7 L 125.6,72.5 L 127.3,72.5 L 129.0,72.5 L 130.7,72.5 L 132.3,70.4 L 134.0,68.3 L 135.7,66.1 L 137.4,68.3 L 139.1,68.3 L 140.7,70.4 L 142.4,70.4 L 144.1,70.4 L 145.8,70.4 L 147.4,70.4 L 149.1,70.4 L 150.8,70.4 L 152.5,66.1 L 154.1,66.1 L 155.8,64.0 L 157.5,64.0 L 159.2,66.1 L 160.8,64.0 L 162.5,64.0 L 164.2,64.0 L 165.9,66.1 L 167.5,61.9 L 169.2,59.7 L 170.9,57.6 L 172.6,57.6 L 174.2,57.6 L 175.9,59.7 L 177.6,59.7 L 179.3,64.0 L 180.9,64.0 L 182.6,66.1 L 184.3,64.0 L 186.0,64.0 L 187.7,64.0 L 189.3,61.9 L 191.0,61.9 L 192.7,61.9 L 194.4,61.9 L 196.0,59.7 L 197.7,57.6 L 199.4,57.6 L 201.1,57.6 L 202.7,57.6 L 204.4,57.6 L 206.1,57.6 L 207.8,59.7 L 209.4,61.9 L 211.1,64.0 L 212.8,61.9 L 214.5,59.7 L 216.1,59.7 L 217.8,57.6 L 219.5,59.7 L 221.2,59.7 L 222.8,59.7 L 224.5,59.7 L 226.2,61.9 L 227.9,64.0 L 229.6,61.9 L 231.2,61.9 L 232.9,66.1 L 234.6,68.3 L 236.3,70.4 L 237.9,68.3 L 239.6,68.3 L 241.3,68.3 L 243.0,64.0 L 244.6,59.7 L 246.3,53.3 L 248.0,53.3 L 249.7,51.2 L 251.3,44.8 L 253.0,49.1 L 254.7,49.1 L 256.4,53.3 L 258.0,53.3 L 259.7,53.3 L 261.4,53.3 L 263.1,53.3 L 264.7,51.2 L 266.4,49.1 L 268.1,46.9 L 269.8,44.8 L 271.5,40.5 L 273.1,40.5 L 274.8,38.4 L 276.5,34.1 L 278.2,29.9 L 279.8,32.0 L 281.5,38.4 L 283.2,42.7 L 284.9,36.3 L 286.5,23.5 L 288.2,21.3 L 289.9,23.5 L 291.6,29.9 L 293.2,23.5 L 294.9,23.5 L 296.6,29.9 L 298.3,32.0 L 299.9,32.0 L 301.6,34.1 L 303.3,34.1 L 305.0,32.0 L 306.6,25.6 L 308.3,23.5 L 310.0,21.3 L 310.0,84 L 10.0,84 Z" fill="url(#grad_ts_22799)"/>
+      <path d="M 10.0,23.5 L 11.7,27.7 L 13.4,29.9 L 15.0,29.9 L 16.7,34.1 L 18.4,34.1 L 20.1,38.4 L 21.7,38.4 L 23.4,34.1 L 25.1,27.7 L 26.8,23.5 L 28.4,29.9 L 30.1,36.3 L 31.8,38.4 L 33.5,38.4 L 35.1,42.7 L 36.8,40.5 L 38.5,46.9 L 40.2,46.9 L 41.8,49.1 L 43.5,49.1 L 45.2,53.3 L 46.9,55.5 L 48.5,55.5 L 50.2,55.5 L 51.9,55.5 L 53.6,57.6 L 55.3,59.7 L 56.9,57.6 L 58.6,57.6 L 60.3,55.5 L 62.0,53.3 L 63.6,55.5 L 65.3,53.3 L 67.0,55.5 L 68.7,55.5 L 70.3,59.7 L 72.0,59.7 L 73.7,59.7 L 75.4,59.7 L 77.0,61.9 L 78.7,64.0 L 80.4,66.1 L 82.1,68.3 L 83.7,70.4 L 85.4,70.4 L 87.1,68.3 L 88.8,68.3 L 90.4,70.4 L 92.1,72.5 L 93.8,72.5 L 95.5,72.5 L 97.2,72.5 L 98.8,72.5 L 100.5,74.7 L 102.2,72.5 L 103.9,74.7 L 105.5,74.7 L 107.2,72.5 L 108.9,72.5 L 110.6,72.5 L 112.2,72.5 L 113.9,72.5 L 115.6,70.4 L 117.3,70.4 L 118.9,72.5 L 120.6,74.7 L 122.3,72.5 L 124.0,74.7 L 125.6,72.5 L 127.3,72.5 L 129.0,72.5 L 130.7,72.5 L 132.3,70.4 L 134.0,68.3 L 135.7,66.1 L 137.4,68.3 L 139.1,68.3 L 140.7,70.4 L 142.4,70.4 L 144.1,70.4 L 145.8,70.4 L 147.4,70.4 L 149.1,70.4 L 150.8,70.4 L 152.5,66.1 L 154.1,66.1 L 155.8,64.0 L 157.5,64.0 L 159.2,66.1 L 160.8,64.0 L 162.5,64.0 L 164.2,64.0 L 165.9,66.1 L 167.5,61.9 L 169.2,59.7 L 170.9,57.6 L 172.6,57.6 L 174.2,57.6 L 175.9,59.7 L 177.6,59.7 L 179.3,64.0 L 180.9,64.0 L 182.6,66.1 L 184.3,64.0 L 186.0,64.0 L 187.7,64.0 L 189.3,61.9 L 191.0,61.9 L 192.7,61.9 L 194.4,61.9 L 196.0,59.7 L 197.7,57.6 L 199.4,57.6 L 201.1,57.6 L 202.7,57.6 L 204.4,57.6 L 206.1,57.6 L 207.8,59.7 L 209.4,61.9 L 211.1,64.0 L 212.8,61.9 L 214.5,59.7 L 216.1,59.7 L 217.8,57.6 L 219.5,59.7 L 221.2,59.7 L 222.8,59.7 L 224.5,59.7 L 226.2,61.9 L 227.9,64.0 L 229.6,61.9 L 231.2,61.9 L 232.9,66.1 L 234.6,68.3 L 236.3,70.4 L 237.9,68.3 L 239.6,68.3 L 241.3,68.3 L 243.0,64.0 L 244.6,59.7 L 246.3,53.3 L 248.0,53.3 L 249.7,51.2 L 251.3,44.8 L 253.0,49.1 L 254.7,49.1 L 256.4,53.3 L 258.0,53.3 L 259.7,53.3 L 261.4,53.3 L 263.1,53.3 L 264.7,51.2 L 266.4,49.1 L 268.1,46.9 L 269.8,44.8 L 271.5,40.5 L 273.1,40.5 L 274.8,38.4 L 276.5,34.1 L 278.2,29.9 L 279.8,32.0 L 281.5,38.4 L 283.2,42.7 L 284.9,36.3 L 286.5,23.5 L 288.2,21.3 L 289.9,23.5 L 291.6,29.9 L 293.2,23.5 L 294.9,23.5 L 296.6,29.9 L 298.3,32.0 L 299.9,32.0 L 301.6,34.1 L 303.3,34.1 L 305.0,32.0 L 306.6,25.6 L 308.3,23.5 L 310.0,21.3" fill="none" stroke="#a3e635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="310.0" cy="21.3" r="3.5" fill="#a3e635" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="10" y="96" fill="#64748b" font-size="9" text-anchor="start">03/16</text>
+      <text x="160.0" y="96" fill="#64748b" font-size="9" text-anchor="middle">07/17</text>
+      <text x="310" y="96" fill="#64748b" font-size="9" text-anchor="end">11/19</text>
+    </svg></div>
+    </div><div class="asset-card">
+        <div class="asset-label">美國CCC及以下利差 <span style="font-size:0.72rem; color:var(--text-muted);">ICE BofA CCC &amp; Lower US HY OAS (%)</span></div>
+        <div class="asset-val">13.61</div>
+        <div style="font-size:0.78rem; margin-top:2px;" class="up">↑ 較 03/16 +3.88 (+39.9%)</div>
+        <div class="chart-container" style="margin-top:8px;"><svg viewBox="0 0 320 100" width="100%" height="100" style="overflow:visible; font-family:sans-serif;">
+      <defs>
+        <linearGradient id="grad_ts_22799" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f87171" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#f87171" stop-opacity="0.0"/>
+        </linearGradient>
+      </defs>
+      <rect width="320" height="100" fill="rgba(15,23,42,0.5)" rx="8" stroke="rgba(255,255,255,0.05)"/>
+      <path d="M 10.0,66.6 L 11.7,67.8 L 13.4,67.7 L 15.0,66.3 L 16.7,65.9 L 18.4,66.4 L 20.1,66.1 L 21.7,66.5 L 23.4,65.3 L 25.1,61.9 L 26.8,61.1 L 28.4,64.2 L 30.1,65.7 L 31.8,64.9 L 33.5,64.7 L 35.1,66.3 L 36.8,65.4 L 38.5,68.9 L 40.2,69.8 L 41.8,68.8 L 43.5,68.4 L 45.2,71.5 L 46.9,72.3 L 48.5,72.7 L 50.2,73.7 L 51.9,73.4 L 53.6,73.6 L 55.3,73.6 L 56.9,73.4 L 58.6,73.0 L 60.3,74.2 L 62.0,73.8 L 63.6,74.1 L 65.3,74.1 L 67.0,74.7 L 68.7,74.0 L 70.3,73.8 L 72.0,74.3 L 73.7,73.4 L 75.4,72.8 L 77.0,71.5 L 78.7,70.8 L 80.4,71.5 L 82.1,72.6 L 83.7,71.0 L 85.4,70.2 L 87.1,69.5 L 88.8,70.5 L 90.4,70.6 L 92.1,70.6 L 93.8,70.6 L 95.5,71.0 L 97.2,70.9 L 98.8,71.0 L 100.5,70.7 L 102.2,70.3 L 103.9,69.8 L 105.5,70.0 L 107.2,69.6 L 108.9,69.8 L 110.6,69.1 L 112.2,69.4 L 113.9,69.2 L 115.6,68.5 L 117.3,68.6 L 118.9,69.5 L 120.6,70.8 L 122.3,70.0 L 124.0,70.6 L 125.6,69.8 L 127.3,69.6 L 129.0,69.6 L 130.7,68.6 L 132.3,67.7 L 134.0,67.2 L 135.7,66.6 L 137.4,67.3 L 139.1,67.0 L 140.7,67.2 L 142.4,66.8 L 144.1,67.1 L 145.8,67.3 L 147.4,67.7 L 149.1,66.4 L 150.8,66.5 L 152.5,67.0 L 154.1,66.7 L 155.8,66.6 L 157.5,67.1 L 159.2,67.0 L 160.8,66.4 L 162.5,66.1 L 164.2,66.0 L 165.9,65.7 L 167.5,64.5 L 169.2,63.9 L 170.9,63.3 L 172.6,62.9 L 174.2,61.9 L 175.9,62.8 L 177.6,59.5 L 179.3,60.2 L 180.9,61.2 L 182.6,60.8 L 184.3,61.5 L 186.0,61.9 L 187.7,61.8 L 189.3,60.8 L 191.0,61.1 L 192.7,60.7 L 194.4,62.1 L 196.0,61.4 L 197.7,60.3 L 199.4,60.0 L 201.1,59.4 L 202.7,59.1 L 204.4,59.3 L 206.1,58.9 L 207.8,59.8 L 209.4,59.8 L 211.1,60.4 L 212.8,58.6 L 214.5,57.7 L 216.1,57.3 L 217.8,57.5 L 219.5,57.2 L 221.2,57.0 L 222.8,56.9 L 224.5,56.0 L 226.2,55.3 L 227.9,54.6 L 229.6,54.0 L 231.2,53.5 L 232.9,54.6 L 234.6,54.6 L 236.3,53.8 L 237.9,54.5 L 239.6,54.7 L 241.3,52.6 L 243.0,50.4 L 244.6,48.5 L 246.3,46.4 L 248.0,45.1 L 249.7,42.6 L 251.3,38.4 L 253.0,39.9 L 254.7,38.8 L 256.4,38.5 L 258.0,36.7 L 259.7,34.1 L 261.4,33.9 L 263.1,33.9 L 264.7,32.3 L 266.4,30.6 L 268.1,31.0 L 269.8,28.8 L 271.5,27.3 L 273.1,25.3 L 274.8,27.6 L 276.5,23.8 L 278.2,21.9 L 279.8,23.2 L 281.5,26.0 L 283.2,27.6 L 284.9,25.5 L 286.5,25.3 L 288.2,26.2 L 289.9,26.6 L 291.6,28.8 L 293.2,26.1 L 294.9,26.5 L 296.6,27.2 L 298.3,24.8 L 299.9,25.0 L 301.6,26.8 L 303.3,26.6 L 305.0,27.3 L 306.6,25.1 L 308.3,22.3 L 310.0,21.3 L 310.0,84 L 10.0,84 Z" fill="url(#grad_ts_22799)"/>
+      <path d="M 10.0,66.6 L 11.7,67.8 L 13.4,67.7 L 15.0,66.3 L 16.7,65.9 L 18.4,66.4 L 20.1,66.1 L 21.7,66.5 L 23.4,65.3 L 25.1,61.9 L 26.8,61.1 L 28.4,64.2 L 30.1,65.7 L 31.8,64.9 L 33.5,64.7 L 35.1,66.3 L 36.8,65.4 L 38.5,68.9 L 40.2,69.8 L 41.8,68.8 L 43.5,68.4 L 45.2,71.5 L 46.9,72.3 L 48.5,72.7 L 50.2,73.7 L 51.9,73.4 L 53.6,73.6 L 55.3,73.6 L 56.9,73.4 L 58.6,73.0 L 60.3,74.2 L 62.0,73.8 L 63.6,74.1 L 65.3,74.1 L 67.0,74.7 L 68.7,74.0 L 70.3,73.8 L 72.0,74.3 L 73.7,73.4 L 75.4,72.8 L 77.0,71.5 L 78.7,70.8 L 80.4,71.5 L 82.1,72.6 L 83.7,71.0 L 85.4,70.2 L 87.1,69.5 L 88.8,70.5 L 90.4,70.6 L 92.1,70.6 L 93.8,70.6 L 95.5,71.0 L 97.2,70.9 L 98.8,71.0 L 100.5,70.7 L 102.2,70.3 L 103.9,69.8 L 105.5,70.0 L 107.2,69.6 L 108.9,69.8 L 110.6,69.1 L 112.2,69.4 L 113.9,69.2 L 115.6,68.5 L 117.3,68.6 L 118.9,69.5 L 120.6,70.8 L 122.3,70.0 L 124.0,70.6 L 125.6,69.8 L 127.3,69.6 L 129.0,69.6 L 130.7,68.6 L 132.3,67.7 L 134.0,67.2 L 135.7,66.6 L 137.4,67.3 L 139.1,67.0 L 140.7,67.2 L 142.4,66.8 L 144.1,67.1 L 145.8,67.3 L 147.4,67.7 L 149.1,66.4 L 150.8,66.5 L 152.5,67.0 L 154.1,66.7 L 155.8,66.6 L 157.5,67.1 L 159.2,67.0 L 160.8,66.4 L 162.5,66.1 L 164.2,66.0 L 165.9,65.7 L 167.5,64.5 L 169.2,63.9 L 170.9,63.3 L 172.6,62.9 L 174.2,61.9 L 175.9,62.8 L 177.6,59.5 L 179.3,60.2 L 180.9,61.2 L 182.6,60.8 L 184.3,61.5 L 186.0,61.9 L 187.7,61.8 L 189.3,60.8 L 191.0,61.1 L 192.7,60.7 L 194.4,62.1 L 196.0,61.4 L 197.7,60.3 L 199.4,60.0 L 201.1,59.4 L 202.7,59.1 L 204.4,59.3 L 206.1,58.9 L 207.8,59.8 L 209.4,59.8 L 211.1,60.4 L 212.8,58.6 L 214.5,57.7 L 216.1,57.3 L 217.8,57.5 L 219.5,57.2 L 221.2,57.0 L 222.8,56.9 L 224.5,56.0 L 226.2,55.3 L 227.9,54.6 L 229.6,54.0 L 231.2,53.5 L 232.9,54.6 L 234.6,54.6 L 236.3,53.8 L 237.9,54.5 L 239.6,54.7 L 241.3,52.6 L 243.0,50.4 L 244.6,48.5 L 246.3,46.4 L 248.0,45.1 L 249.7,42.6 L 251.3,38.4 L 253.0,39.9 L 254.7,38.8 L 256.4,38.5 L 258.0,36.7 L 259.7,34.1 L 261.4,33.9 L 263.1,33.9 L 264.7,32.3 L 266.4,30.6 L 268.1,31.0 L 269.8,28.8 L 271.5,27.3 L 273.1,25.3 L 274.8,27.6 L 276.5,23.8 L 278.2,21.9 L 279.8,23.2 L 281.5,26.0 L 283.2,27.6 L 284.9,25.5 L 286.5,25.3 L 288.2,26.2 L 289.9,26.6 L 291.6,28.8 L 293.2,26.1 L 294.9,26.5 L 296.6,27.2 L 298.3,24.8 L 299.9,25.0 L 301.6,26.8 L 303.3,26.6 L 305.0,27.3 L 306.6,25.1 L 308.3,22.3 L 310.0,21.3" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="310.0" cy="21.3" r="3.5" fill="#f87171" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="10" y="96" fill="#64748b" font-size="9" text-anchor="start">03/16</text>
+      <text x="160.0" y="96" fill="#64748b" font-size="9" text-anchor="middle">07/17</text>
+      <text x="310" y="96" fill="#64748b" font-size="9" text-anchor="end">11/19</text>
+    </svg></div>
+    </div>
+            </div>
+            <p style="font-size:0.75rem; color:var(--text-muted); margin-top:10px;">
+                美國投資等級公司債利差(OAS)最新為 0.94%、美國高收益債利差(OAS)最新為 3.52%、BBB級利差為 1.17%、CCC及以下利差為 13.61%、高收益減投資等級價差約 258 個基點、CCC及以下減BBB價差約 1244 個基點（此價差走擴通常最早反映信用市場對違約風險升溫的定價），利差愈高代表信用市場要求的違約風險溢酬愈高，通常領先反映企業融資成本與景氣/流動性壓力；愈低評等(CCC及以下)對信用環境轉變愈敏感，通常最早出現變化。資料來源為 FRED（美國聖路易聯邦準備銀行）公開每日資料，原始指數為 ICE BofA/Merrill Lynch Option-Adjusted Spread (OAS)；為 best-effort 擷取，任一項失敗僅省略該卡片，不影響報告其餘內容。單一公司 CDS 與 CDX 指數等更細緻的信用衍生品資料需付費資料源，不在此範圍內。
+            </p>
+        </div>
+    
+
+        <!-- Section 7: Seasonality & Timeline Assessment -->
+        <div class="section-card" style="border-left: 4px solid var(--accent-purple);">
+            <div class="section-header" style="color: var(--accent-purple);">
+                <span>📅</span> 歷史季節性與時間軸評估 (Seasonality & Timeline) — 費城半導體指數(SOX)月份效應
+            </div>
+            
+            <div class="lookback-row">
+                <span class="lookback-label">回溯期間：</span>
+                <button class="lookback-chip" data-years="5">近5年</button>
+                <button class="lookback-chip" data-years="10">近10年</button>
+                <button class="lookback-chip" data-years="15">近15年</button>
+                <button class="lookback-chip" data-years="20">近20年</button>
+                <button class="lookback-chip active" data-years="all">全部（自1994年起）</button>
+            </div>
+
+            <div id="szVerdictBox" class="analysis-box" style="border-left-color: var(--accent-gold);">
+                <h4 style="color: var(--accent-gold);">11月效應：✓ 符合買進訊號</h4>
+                <p>依你設定的兩項邏輯檢視，11月符合買進條件（歷史勝率 69%（≥60% 門檻）、未來三個月 Avg 合計 +7.3%（≥5% 門檻）），統計上屬於 SOX 的偏多季節區間。 接下來最近3個符合買進訊號的月份（僅列前3個，之後可能還有，詳見下表）：<strong>12月、2月、11月</strong>。 即時追蹤：11月至今（尚未收官）累積報酬 <strong>-21.3%</strong>，低於歷史同月平均 +4.4%（差 -25.7 個百分點），可作為是否偏離歷史季節性的即時參考，未納入上方歷史統計與訊號判定。</p>
+            </div>
+            <div id="szChartContainer" class="chart-container" style="margin: 4px 0 16px;"><svg viewBox="0 0 700 220" width="100%" height="220" style="overflow:visible; font-family:sans-serif;"><line x1="8" y1="102.0" x2="692" y2="102.0" stroke="#475569" stroke-width="1"/><rect x="20.5" y="44.3" width="31.9" height="57.7" rx="3" fill="#ef4444"/><text x="36.5" y="38.3" text-anchor="middle" font-size="10" fill="#94a3b8">+3.6%</text><text x="36.5" y="212" text-anchor="middle" font-size="11" fill="#94a3b8">1月</text><rect x="77.5" y="61.2" width="31.9" height="40.8" rx="3" fill="#ef4444"/><text x="93.5" y="55.2" text-anchor="middle" font-size="10" fill="#94a3b8">+2.5%</text><text x="93.5" y="212" text-anchor="middle" font-size="11" fill="#94a3b8">2月</text><circle cx="93.5" cy="45.2" r="3" fill="#fbbf24"/><rect x="134.5" y="87.4" width="31.9" height="14.6" rx="3" fill="#ef4444"/><text x="150.5" y="81.4" text-anchor="middle" font-size="10" fill="#94a3b8">+0.9%</text><text x="150.5" y="212" text-anchor="middle" font-size="11" fill="#94a3b8">3月</text><rect x="191.5" y="51.0" width="31.9" height="51.0" rx="3" fill="#ef4444"/><text x="207.5" y="45.0" text-anchor="middle" font-size="10" fill="#94a3b8">+3.2%</text><text x="207.5" y="212" text-anchor="middle" font-size="11" fill="#94a3b8">4月</text><rect x="248.5" y="54.3" width="31.9" height="47.7" rx="3" fill="#ef4444"/><text x="264.5" y="48.3" text-anchor="middle" font-size="10" fill="#94a3b8">+3.0%</text><text x="264.5" y="212" text-anchor="middle" font-size="11" fill="#94a3b8">5月</text><rect x="305.5" y="93.4" width="31.9" height="8.6" rx="3" fill="#ef4444"/><text x="321.5" y="87.4" text-anchor="middle" font-size="10" fill="#94a3b8">+0.5%</text><text x="321.5" y="212" text-anchor="middle" font-size="11" fill="#94a3b8">6月</text><rect x="362.5" y="86.6" width="31.9" height="15.4" rx="3" fill="#ef4444"/><text x="378.5" y="80.6" text-anchor="middle" font-size="10" fill="#94a3b8">+1.0%</text><text x="378.5" y="212" text-anchor="middle" font-size="11" fill="#94a3b8">7月</text><rect x="419.5" y="101.7" width="31.9" height="1.5" rx="3" fill="#ef4444"/><text x="435.5" y="95.7" text-anchor="middle" font-size="10" fill="#94a3b8">+0.0%</text><text x="435.5" y="212" text-anchor="middle" font-size="11" fill="#94a3b8">8月</text><rect x="476.5" y="102.0" width="31.9" height="28.4" rx="3" fill="#10b981"/><text x="492.5" y="143.4" text-anchor="middle" font-size="10" fill="#94a3b8">-1.8%</text><text x="492.5" y="212" text-anchor="middle" font-size="11" fill="#94a3b8">9月</text><rect x="533.5" y="75.4" width="31.9" height="26.6" rx="3" fill="#ef4444"/><text x="549.5" y="69.4" text-anchor="middle" font-size="10" fill="#94a3b8">+1.7%</text><text x="549.5" y="212" text-anchor="middle" font-size="11" fill="#94a3b8">10月</text><rect x="582.6" y="10" width="47.9" height="184" fill="none" stroke="#f8fafc" stroke-width="1.5" stroke-dasharray="3,3" rx="6"/><rect x="590.5" y="31.5" width="31.9" height="70.5" rx="3" fill="#ef4444"/><text x="606.5" y="25.5" text-anchor="middle" font-size="10" fill="#94a3b8">+4.4%</text><text x="606.5" y="212" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">11月</text><circle cx="606.5" cy="15.5" r="3" fill="#fbbf24"/><rect x="647.5" y="83.9" width="31.9" height="18.1" rx="3" fill="#ef4444"/><text x="663.5" y="77.9" text-anchor="middle" font-size="10" fill="#94a3b8">+1.1%</text><text x="663.5" y="212" text-anchor="middle" font-size="11" fill="#94a3b8">12月</text><circle cx="663.5" cy="67.9" r="3" fill="#fbbf24"/></svg></div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr><th>月份</th><th>歷史勝率</th><th>平均報酬(Avg)</th><th>未來3月合計</th><th>本月至今</th><th>訊號</th></tr>
+                    </thead>
+                    <tbody id="szTableBody"><tr><td><strong>1月</strong></td><td>59%</td><td>+3.6%</td><td>+6.7%</td><td>－</td><td>－</td></tr><tr><td><strong>2月</strong></td><td>62%</td><td>+2.5%</td><td>+7.1%</td><td>－</td><td>✓ 買進訊號</td></tr><tr><td><strong>3月</strong></td><td>50%</td><td>+0.9%</td><td>+6.7%</td><td>－</td><td>－</td></tr><tr><td><strong>4月</strong></td><td>50%</td><td>+3.2%</td><td>+4.5%</td><td>－</td><td>－</td></tr><tr><td><strong>5月</strong></td><td>66%</td><td>+3.0%</td><td>+1.5%</td><td>－</td><td>－</td></tr><tr><td><strong>6月</strong></td><td>44%</td><td>+0.5%</td><td>-0.8%</td><td>－</td><td>－</td></tr><tr><td><strong>7月</strong></td><td>58%</td><td>+1.0%</td><td>-0.1%</td><td>－</td><td>－</td></tr><tr><td><strong>8月</strong></td><td>55%</td><td>+0.0%</td><td>+4.3%</td><td>－</td><td>－</td></tr><tr><td><strong>9月</strong></td><td>48%</td><td>-1.8%</td><td>+7.2%</td><td>－</td><td>－</td></tr><tr><td><strong>10月</strong></td><td>58%</td><td>+1.7%</td><td>+9.1%</td><td>－</td><td>－</td></tr><tr style="background:rgba(251,191,36,0.08);"><td><strong>11月 📍</strong></td><td>69%</td><td>+4.4%</td><td>+7.3%</td><td>-21.3%</td><td>✓ 買進訊號</td></tr><tr><td><strong>12月</strong></td><td>62%</td><td>+1.1%</td><td>+7.1%</td><td>－</td><td>✓ 買進訊號</td></tr></tbody>
+                </table>
+            </div>
+            <div id="szMetaLine" style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">
+                資料期間：1994年7月 ～ 2026年10月（共 388 個完整月份，已排除未收官之進行中月份；「本月至今」欄為即時累積，僅供對照）。
+                SOX 為指數無法直接交易，實務上多透過 SOXX/SMH 等 ETF 或成分股曝險；本統計僅供季節性參考，不構成投資建議。
+            </div>
+
+            <h4 style="color:var(--text-main); margin:20px 0 4px; font-size:1rem;">逐年逐月報酬率明細</h4>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+                比照 RetSeaRel.R / GenMonTableRET.R 產出格式呈現：<strong style="color:var(--hm-pos);">紅色為上漲</strong>、<strong style="color:var(--hm-neg);">綠色為下跌</strong>
+                （已統一改為與本頁其餘區塊一致的紅漲綠跌台股慣例）。最右兩欄為 SOX 該年複合報酬與年度最大回撤 (MDD)。
+                帶「*」的儲存格為當月即時累積報酬（尚未收官），已一併納入該年度複合報酬與 MDD 計算。
+                本表固定顯示全部歷史年度，不受上方回溯期間選單影響。
+            </p>
+            <div class="table-responsive"><table class="heatmap-table"><thead><tr><th>年 / 月</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th><th>SOX 年報酬</th><th>MDD</th></tr></thead><tbody><tr><td class="hm-year">1994</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-pos">+2.5</td><td class="hm-cell hm-pos">+10.2</td><td class="hm-cell hm-neg">-4.5</td><td class="hm-cell hm-pos">+10.1</td><td class="hm-cell hm-neg">-2.4</td><td class="hm-cell hm-pos">+1.2</td><td class="hm-cell hm-pos">+17.3</td><td class="hm-cell hm-mdd">-4.55</td></tr><tr><td class="hm-year">1995</td><td class="hm-cell hm-neg">-0.4</td><td class="hm-cell hm-pos">+16.2</td><td class="hm-cell hm-pos">+7.6</td><td class="hm-cell hm-pos">+13.1</td><td class="hm-cell hm-pos">+8.5</td><td class="hm-cell hm-pos">+14.0</td><td class="hm-cell hm-pos">+15.6</td><td class="hm-cell hm-neg">-2.3</td><td class="hm-cell hm-neg">-0.2</td><td class="hm-cell hm-neg">-7.4</td><td class="hm-cell hm-neg">-10.6</td><td class="hm-cell hm-neg">-11.8</td><td class="hm-cell hm-pos">+43.2</td><td class="hm-cell hm-mdd">-28.88</td></tr><tr><td class="hm-year">1996</td><td class="hm-cell hm-neg">-6.9</td><td class="hm-cell hm-neg">-0.3</td><td class="hm-cell hm-neg">-5.5</td><td class="hm-cell hm-pos">+17.1</td><td class="hm-cell hm-neg">-0.1</td><td class="hm-cell hm-neg">-15.2</td><td class="hm-cell hm-neg">-10.7</td><td class="hm-cell hm-pos">+8.7</td><td class="hm-cell hm-pos">+10.6</td><td class="hm-cell hm-neg">-0.2</td><td class="hm-cell hm-pos">+27.2</td><td class="hm-cell hm-pos">+1.0</td><td class="hm-cell hm-pos">+19.8</td><td class="hm-cell hm-mdd">-24.33</td></tr><tr><td class="hm-year">1997</td><td class="hm-cell hm-pos">+20.2</td><td class="hm-cell hm-neg">-5.5</td><td class="hm-cell hm-neg">-1.5</td><td class="hm-cell hm-pos">+5.4</td><td class="hm-cell hm-pos">+9.9</td><td class="hm-cell hm-neg">-1.8</td><td class="hm-cell hm-pos">+19.8</td><td class="hm-cell hm-pos">+1.9</td><td class="hm-cell hm-pos">+2.3</td><td class="hm-cell hm-neg">-20.9</td><td class="hm-cell hm-neg">-3.7</td><td class="hm-cell hm-neg">-9.3</td><td class="hm-cell hm-pos">+9.7</td><td class="hm-cell hm-mdd">-30.91</td></tr><tr><td class="hm-year">1998</td><td class="hm-cell hm-pos">+9.7</td><td class="hm-cell hm-pos">+9.4</td><td class="hm-cell hm-neg">-5.6</td><td class="hm-cell hm-pos">+5.8</td><td class="hm-cell hm-neg">-17.9</td><td class="hm-cell hm-neg">-5.2</td><td class="hm-cell hm-pos">+3.7</td><td class="hm-cell hm-neg">-24.2</td><td class="hm-cell hm-pos">+10.0</td><td class="hm-cell hm-pos">+23.4</td><td class="hm-cell hm-pos">+16.6</td><td class="hm-cell hm-pos">+14.5</td><td class="hm-cell hm-pos">+33.0</td><td class="hm-cell hm-mdd">-38.86</td></tr><tr><td class="hm-year">1999</td><td class="hm-cell hm-pos">+19.9</td><td class="hm-cell hm-neg">-15.3</td><td class="hm-cell hm-pos">+4.1</td><td class="hm-cell hm-neg">-0.1</td><td class="hm-cell hm-pos">+4.8</td><td class="hm-cell hm-pos">+24.8</td><td class="hm-cell hm-pos">+2.0</td><td class="hm-cell hm-pos">+5.7</td><td class="hm-cell hm-neg">-4.4</td><td class="hm-cell hm-pos">+11.4</td><td class="hm-cell hm-pos">+9.6</td><td class="hm-cell hm-pos">+15.6</td><td class="hm-cell hm-pos">+101.0</td><td class="hm-cell hm-mdd">-15.27</td></tr><tr><td class="hm-year">2000</td><td class="hm-cell hm-pos">+10.4</td><td class="hm-cell hm-pos">+50.4</td><td class="hm-cell hm-pos">+1.0</td><td class="hm-cell hm-neg">-0.9</td><td class="hm-cell hm-neg">-14.8</td><td class="hm-cell hm-pos">+14.2</td><td class="hm-cell hm-neg">-12.9</td><td class="hm-cell hm-pos">+16.0</td><td class="hm-cell hm-neg">-26.1</td><td class="hm-cell hm-neg">-12.9</td><td class="hm-cell hm-neg">-27.6</td><td class="hm-cell hm-pos">+7.4</td><td class="hm-cell hm-neg">-18.2</td><td class="hm-cell hm-mdd">-54.57</td></tr><tr><td class="hm-year">2001</td><td class="hm-cell hm-pos">+27.0</td><td class="hm-cell hm-neg">-26.1</td><td class="hm-cell hm-pos">+0.7</td><td class="hm-cell hm-pos">+21.6</td><td class="hm-cell hm-neg">-9.7</td><td class="hm-cell hm-pos">+4.2</td><td class="hm-cell hm-neg">-2.9</td><td class="hm-cell hm-neg">-7.1</td><td class="hm-cell hm-neg">-33.6</td><td class="hm-cell hm-pos">+19.9</td><td class="hm-cell hm-pos">+15.8</td><td class="hm-cell hm-pos">+0.6</td><td class="hm-cell hm-neg">-9.4</td><td class="hm-cell hm-mdd">-48.96</td></tr><tr><td class="hm-year">2002</td><td class="hm-cell hm-pos">+7.0</td><td class="hm-cell hm-neg">-8.6</td><td class="hm-cell hm-pos">+16.5</td><td class="hm-cell hm-neg">-11.7</td><td class="hm-cell hm-neg">-9.4</td><td class="hm-cell hm-neg">-18.6</td><td class="hm-cell hm-neg">-14.6</td><td class="hm-cell hm-neg">-9.3</td><td class="hm-cell hm-neg">-20.6</td><td class="hm-cell hm-pos">+23.9</td><td class="hm-cell hm-pos">+26.6</td><td class="hm-cell hm-neg">-22.6</td><td class="hm-cell hm-neg">-44.6</td><td class="hm-cell hm-mdd">-59.98</td></tr><tr><td class="hm-year">2003</td><td class="hm-cell hm-neg">-6.1</td><td class="hm-cell hm-pos">+9.5</td><td class="hm-cell hm-neg">-0.5</td><td class="hm-cell hm-pos">+12.2</td><td class="hm-cell hm-pos">+15.0</td><td class="hm-cell hm-neg">-5.9</td><td class="hm-cell hm-pos">+8.3</td><td class="hm-cell hm-pos">+17.0</td><td class="hm-cell hm-neg">-8.0</td><td class="hm-cell hm-pos">+18.3</td><td class="hm-cell hm-pos">+6.6</td><td class="hm-cell hm-neg">-4.0</td><td class="hm-cell hm-pos">+75.7</td><td class="hm-cell hm-mdd">-7.96</td></tr><tr><td class="hm-year">2004</td><td class="hm-cell hm-pos">+1.2</td><td class="hm-cell hm-neg">-2.4</td><td class="hm-cell hm-neg">-3.0</td><td class="hm-cell hm-neg">-9.0</td><td class="hm-cell hm-pos">+10.2</td><td class="hm-cell hm-neg">-0.8</td><td class="hm-cell hm-neg">-14.2</td><td class="hm-cell hm-neg">-10.9</td><td class="hm-cell hm-pos">+3.6</td><td class="hm-cell hm-pos">+7.3</td><td class="hm-cell hm-pos">+2.8</td><td class="hm-cell hm-pos">+2.2</td><td class="hm-cell hm-neg">-14.7</td><td class="hm-cell hm-mdd">-27.88</td></tr><tr><td class="hm-year">2005</td><td class="hm-cell hm-neg">-6.8</td><td class="hm-cell hm-pos">+8.2</td><td class="hm-cell hm-neg">-4.6</td><td class="hm-cell hm-neg">-7.5</td><td class="hm-cell hm-pos">+11.2</td><td class="hm-cell hm-neg">-2.3</td><td class="hm-cell hm-pos">+13.2</td><td class="hm-cell hm-neg">-0.1</td><td class="hm-cell hm-pos">+0.3</td><td class="hm-cell hm-neg">-9.0</td><td class="hm-cell hm-pos">+11.3</td><td class="hm-cell hm-neg">-0.4</td><td class="hm-cell hm-pos">+10.7</td><td class="hm-cell hm-mdd">-11.80</td></tr><tr><td class="hm-year">2006</td><td class="hm-cell hm-pos">+12.4</td><td class="hm-cell hm-neg">-3.0</td><td class="hm-cell hm-neg">-4.5</td><td class="hm-cell hm-pos">+3.5</td><td class="hm-cell hm-neg">-10.1</td><td class="hm-cell hm-neg">-5.0</td><td class="hm-cell hm-neg">-6.6</td><td class="hm-cell hm-pos">+8.8</td><td class="hm-cell hm-pos">+1.2</td><td class="hm-cell hm-pos">+0.8</td><td class="hm-cell hm-pos">+4.6</td><td class="hm-cell hm-neg">-2.5</td><td class="hm-cell hm-neg">-2.6</td><td class="hm-cell hm-mdd">-23.44</td></tr><tr><td class="hm-year">2007</td><td class="hm-cell hm-neg">-1.7</td><td class="hm-cell hm-pos">+3.2</td><td class="hm-cell hm-neg">-1.7</td><td class="hm-cell hm-pos">+5.9</td><td class="hm-cell hm-neg">-0.9</td><td class="hm-cell hm-pos">+2.6</td><td class="hm-cell hm-neg">-0.4</td><td class="hm-cell hm-neg">-0.3</td><td class="hm-cell hm-pos">+0.5</td><td class="hm-cell hm-neg">-7.3</td><td class="hm-cell hm-neg">-10.5</td><td class="hm-cell hm-neg">-1.6</td><td class="hm-cell hm-neg">-12.6</td><td class="hm-cell hm-mdd">-18.58</td></tr><tr><td class="hm-year">2008</td><td class="hm-cell hm-neg">-12.0</td><td class="hm-cell hm-neg">-3.1</td><td class="hm-cell hm-neg">-1.2</td><td class="hm-cell hm-pos">+12.0</td><td class="hm-cell hm-pos">+7.8</td><td class="hm-cell hm-neg">-11.3</td><td class="hm-cell hm-neg">-7.4</td><td class="hm-cell hm-pos">+3.5</td><td class="hm-cell hm-neg">-13.0</td><td class="hm-cell hm-neg">-22.0</td><td class="hm-cell hm-neg">-17.2</td><td class="hm-cell hm-pos">+7.0</td><td class="hm-cell hm-neg">-48.0</td><td class="hm-cell hm-mdd">-52.25</td></tr><tr><td class="hm-year">2009</td><td class="hm-cell hm-neg">-1.8</td><td class="hm-cell hm-neg">-4.4</td><td class="hm-cell hm-pos">+16.0</td><td class="hm-cell hm-pos">+12.0</td><td class="hm-cell hm-pos">+4.9</td><td class="hm-cell hm-neg">-3.0</td><td class="hm-cell hm-pos">+14.7</td><td class="hm-cell hm-pos">+1.5</td><td class="hm-cell hm-pos">+6.4</td><td class="hm-cell hm-neg">-8.9</td><td class="hm-cell hm-pos">+4.5</td><td class="hm-cell hm-pos">+16.1</td><td class="hm-cell hm-pos">+69.6</td><td class="hm-cell hm-mdd">-8.95</td></tr><tr><td class="hm-year">2010</td><td class="hm-cell hm-neg">-12.2</td><td class="hm-cell hm-pos">+7.2</td><td class="hm-cell hm-pos">+8.2</td><td class="hm-cell hm-pos">+2.6</td><td class="hm-cell hm-neg">-5.4</td><td class="hm-cell hm-neg">-6.6</td><td class="hm-cell hm-pos">+5.0</td><td class="hm-cell hm-neg">-11.8</td><td class="hm-cell hm-pos">+13.6</td><td class="hm-cell hm-pos">+6.7</td><td class="hm-cell hm-pos">+4.7</td><td class="hm-cell hm-pos">+5.6</td><td class="hm-cell hm-pos">+14.4</td><td class="hm-cell hm-mdd">-18.24</td></tr><tr><td class="hm-year">2011</td><td class="hm-cell hm-pos">+7.0</td><td class="hm-cell hm-pos">+4.1</td><td class="hm-cell hm-neg">-4.6</td><td class="hm-cell hm-pos">+2.8</td><td class="hm-cell hm-neg">-2.2</td><td class="hm-cell hm-neg">-6.7</td><td class="hm-cell hm-neg">-5.7</td><td class="hm-cell hm-neg">-8.1</td><td class="hm-cell hm-neg">-4.8</td><td class="hm-cell hm-pos">+14.1</td><td class="hm-cell hm-neg">-3.4</td><td class="hm-cell hm-neg">-2.4</td><td class="hm-cell hm-neg">-11.5</td><td class="hm-cell hm-mdd">-26.12</td></tr><tr><td class="hm-year">2012</td><td class="hm-cell hm-pos">+12.2</td><td class="hm-cell hm-pos">+3.7</td><td class="hm-cell hm-pos">+3.4</td><td class="hm-cell hm-neg">-5.8</td><td class="hm-cell hm-neg">-10.9</td><td class="hm-cell hm-pos">+4.6</td><td class="hm-cell hm-neg">-0.5</td><td class="hm-cell hm-pos">+3.2</td><td class="hm-cell hm-neg">-3.5</td><td class="hm-cell hm-neg">-4.0</td><td class="hm-cell hm-pos">+2.0</td><td class="hm-cell hm-pos">+2.6</td><td class="hm-cell hm-pos">+5.4</td><td class="hm-cell hm-mdd">-16.33</td></tr><tr><td class="hm-year">2013</td><td class="hm-cell hm-pos">+7.5</td><td class="hm-cell hm-pos">+3.4</td><td class="hm-cell hm-pos">+2.4</td><td class="hm-cell hm-pos">+1.8</td><td class="hm-cell hm-pos">+5.5</td><td class="hm-cell hm-neg">-0.0</td><td class="hm-cell hm-pos">+2.0</td><td class="hm-cell hm-neg">-4.2</td><td class="hm-cell hm-pos">+7.2</td><td class="hm-cell hm-pos">+3.3</td><td class="hm-cell hm-pos">+0.6</td><td class="hm-cell hm-pos">+4.9</td><td class="hm-cell hm-pos">+39.3</td><td class="hm-cell hm-mdd">-4.20</td></tr><tr><td class="hm-year">2014</td><td class="hm-cell hm-neg">-1.1</td><td class="hm-cell hm-pos">+6.5</td><td class="hm-cell hm-pos">+4.1</td><td class="hm-cell hm-neg">-1.8</td><td class="hm-cell hm-pos">+4.1</td><td class="hm-cell hm-pos">+6.1</td><td class="hm-cell hm-neg">-4.5</td><td class="hm-cell hm-pos">+6.2</td><td class="hm-cell hm-neg">-1.0</td><td class="hm-cell hm-pos">+0.4</td><td class="hm-cell hm-pos">+7.0</td><td class="hm-cell hm-pos">+0.2</td><td class="hm-cell hm-pos">+28.4</td><td class="hm-cell hm-mdd">-4.46</td></tr><tr><td class="hm-year">2015</td><td class="hm-cell hm-neg">-4.9</td><td class="hm-cell hm-pos">+9.4</td><td class="hm-cell hm-neg">-2.7</td><td class="hm-cell hm-neg">-1.3</td><td class="hm-cell hm-pos">+8.6</td><td class="hm-cell hm-neg">-8.7</td><td class="hm-cell hm-neg">-5.0</td><td class="hm-cell hm-neg">-5.5</td><td class="hm-cell hm-neg">-1.4</td><td class="hm-cell hm-pos">+9.9</td><td class="hm-cell hm-pos">+2.2</td><td class="hm-cell hm-neg">-2.0</td><td class="hm-cell hm-neg">-3.4</td><td class="hm-cell hm-mdd">-19.14</td></tr><tr><td class="hm-year">2016</td><td class="hm-cell hm-neg">-7.5</td><td class="hm-cell hm-pos">+1.4</td><td class="hm-cell hm-pos">+8.8</td><td class="hm-cell hm-neg">-4.7</td><td class="hm-cell hm-pos">+8.4</td><td class="hm-cell hm-neg">-1.1</td><td class="hm-cell hm-pos">+10.9</td><td class="hm-cell hm-pos">+4.5</td><td class="hm-cell hm-pos">+4.3</td><td class="hm-cell hm-neg">-1.4</td><td class="hm-cell hm-pos">+6.8</td><td class="hm-cell hm-pos">+3.1</td><td class="hm-cell hm-pos">+36.6</td><td class="hm-cell hm-mdd">-7.51</td></tr><tr><td class="hm-year">2017</td><td class="hm-cell hm-pos">+4.2</td><td class="hm-cell hm-pos">+2.7</td><td class="hm-cell hm-pos">+4.3</td><td class="hm-cell hm-neg">-0.6</td><td class="hm-cell hm-pos">+8.5</td><td class="hm-cell hm-neg">-5.2</td><td class="hm-cell hm-pos">+4.9</td><td class="hm-cell hm-pos">+2.7</td><td class="hm-cell hm-pos">+5.2</td><td class="hm-cell hm-pos">+8.9</td><td class="hm-cell hm-neg">-0.2</td><td class="hm-cell hm-neg">-1.5</td><td class="hm-cell hm-pos">+38.2</td><td class="hm-cell hm-mdd">-5.18</td></tr><tr><td class="hm-year">2018</td><td class="hm-cell hm-pos">+8.7</td><td class="hm-cell hm-pos">+0.0</td><td class="hm-cell hm-neg">-2.4</td><td class="hm-cell hm-neg">-6.4</td><td class="hm-cell hm-pos">+10.8</td><td class="hm-cell hm-neg">-4.7</td><td class="hm-cell hm-pos">+4.1</td><td class="hm-cell hm-pos">+2.5</td><td class="hm-cell hm-neg">-2.5</td><td class="hm-cell hm-neg">-12.0</td><td class="hm-cell hm-pos">+3.1</td><td class="hm-cell hm-neg">-6.8</td><td class="hm-cell hm-neg">-7.8</td><td class="hm-cell hm-mdd">-17.56</td></tr><tr><td class="hm-year">2019</td><td class="hm-cell hm-pos">+10.1</td><td class="hm-cell hm-pos">+6.1</td><td class="hm-cell hm-pos">+3.4</td><td class="hm-cell hm-pos">+11.5</td><td class="hm-cell hm-neg">-16.7</td><td class="hm-cell hm-pos">+12.6</td><td class="hm-cell hm-pos">+5.7</td><td class="hm-cell hm-neg">-2.4</td><td class="hm-cell hm-pos">+3.6</td><td class="hm-cell hm-pos">+5.9</td><td class="hm-cell hm-pos">+4.0</td><td class="hm-cell hm-pos">+7.7</td><td class="hm-cell hm-pos">+60.1</td><td class="hm-cell hm-mdd">-16.71</td></tr><tr><td class="hm-year">2020</td><td class="hm-cell hm-neg">-3.2</td><td class="hm-cell hm-neg">-4.7</td><td class="hm-cell hm-neg">-11.4</td><td class="hm-cell hm-pos">+14.6</td><td class="hm-cell hm-pos">+7.0</td><td class="hm-cell hm-pos">+7.8</td><td class="hm-cell hm-pos">+7.0</td><td class="hm-cell hm-pos">+5.8</td><td class="hm-cell hm-neg">-0.7</td><td class="hm-cell hm-pos">+0.1</td><td class="hm-cell hm-pos">+18.6</td><td class="hm-cell hm-pos">+5.0</td><td class="hm-cell hm-pos">+51.1</td><td class="hm-cell hm-mdd">-18.33</td></tr><tr><td class="hm-year">2021</td><td class="hm-cell hm-pos">+3.3</td><td class="hm-cell hm-pos">+6.3</td><td class="hm-cell hm-pos">+1.9</td><td class="hm-cell hm-neg">-0.5</td><td class="hm-cell hm-pos">+2.5</td><td class="hm-cell hm-pos">+5.0</td><td class="hm-cell hm-pos">+0.3</td><td class="hm-cell hm-pos">+1.8</td><td class="hm-cell hm-neg">-4.7</td><td class="hm-cell hm-pos">+5.9</td><td class="hm-cell hm-pos">+11.1</td><td class="hm-cell hm-pos">+2.9</td><td class="hm-cell hm-pos">+41.2</td><td class="hm-cell hm-mdd">-4.67</td></tr><tr><td class="hm-year">2022</td><td class="hm-cell hm-neg">-11.7</td><td class="hm-cell hm-neg">-1.5</td><td class="hm-cell hm-neg">-0.0</td><td class="hm-cell hm-neg">-14.9</td><td class="hm-cell hm-pos">+6.1</td><td class="hm-cell hm-neg">-17.5</td><td class="hm-cell hm-pos">+16.1</td><td class="hm-cell hm-neg">-9.8</td><td class="hm-cell hm-neg">-13.8</td><td class="hm-cell hm-pos">+3.4</td><td class="hm-cell hm-pos">+18.6</td><td class="hm-cell hm-neg">-10.4</td><td class="hm-cell hm-neg">-35.8</td><td class="hm-cell hm-mdd">-41.55</td></tr><tr><td class="hm-year">2023</td><td class="hm-cell hm-pos">+15.4</td><td class="hm-cell hm-pos">+1.2</td><td class="hm-cell hm-pos">+9.2</td><td class="hm-cell hm-neg">-7.3</td><td class="hm-cell hm-pos">+15.3</td><td class="hm-cell hm-pos">+6.4</td><td class="hm-cell hm-pos">+5.1</td><td class="hm-cell hm-neg">-4.9</td><td class="hm-cell hm-neg">-6.4</td><td class="hm-cell hm-neg">-6.4</td><td class="hm-cell hm-pos">+15.8</td><td class="hm-cell hm-pos">+12.1</td><td class="hm-cell hm-pos">+64.9</td><td class="hm-cell hm-mdd">-16.72</td></tr><tr><td class="hm-year">2024</td><td class="hm-cell hm-pos">+2.0</td><td class="hm-cell hm-pos">+10.9</td><td class="hm-cell hm-pos">+3.8</td><td class="hm-cell hm-neg">-4.7</td><td class="hm-cell hm-pos">+9.6</td><td class="hm-cell hm-pos">+6.8</td><td class="hm-cell hm-neg">-4.4</td><td class="hm-cell hm-neg">-1.4</td><td class="hm-cell hm-pos">+0.3</td><td class="hm-cell hm-neg">-4.4</td><td class="hm-cell hm-neg">-0.4</td><td class="hm-cell hm-pos">+1.1</td><td class="hm-cell hm-pos">+19.3</td><td class="hm-cell hm-mdd">-9.97</td></tr><tr><td class="hm-year">2025</td><td class="hm-cell hm-pos">+0.7</td><td class="hm-cell hm-neg">-5.0</td><td class="hm-cell hm-neg">-10.4</td><td class="hm-cell hm-neg">-0.9</td><td class="hm-cell hm-pos">+12.5</td><td class="hm-cell hm-pos">+16.6</td><td class="hm-cell hm-pos">+1.1</td><td class="hm-cell hm-pos">+1.1</td><td class="hm-cell hm-pos">+12.4</td><td class="hm-cell hm-pos">+13.5</td><td class="hm-cell hm-neg">-2.8</td><td class="hm-cell hm-pos">+0.8</td><td class="hm-cell hm-pos">+42.2</td><td class="hm-cell hm-mdd">-15.67</td></tr><tr><td class="hm-year">2026</td><td class="hm-cell hm-pos">+12.9</td><td class="hm-cell hm-pos">+1.2</td><td class="hm-cell hm-neg">-6.3</td><td class="hm-cell hm-pos">+38.4</td><td class="hm-cell hm-pos">+22.1</td><td class="hm-cell hm-pos">+11.0</td><td class="hm-cell hm-neg">-20.6</td><td class="hm-cell hm-pos">+2.0</td><td class="hm-cell hm-pos">+9.5</td><td class="hm-cell hm-neg">-15.4</td><td class="hm-cell hm-neg hm-live" title="至今累積，尚未收官，已納入年度複合報酬與MDD計算">-21.3*</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-pos">+18.7</td><td class="hm-cell hm-mdd">-40.98</td></tr><tr class="hm-avg-row"><td class="hm-year">Avg</td><td class="hm-cell hm-avg">+3.6</td><td class="hm-cell hm-avg">+2.5</td><td class="hm-cell hm-avg">+0.9</td><td class="hm-cell hm-avg">+3.2</td><td class="hm-cell hm-avg">+3.0</td><td class="hm-cell hm-avg">+0.5</td><td class="hm-cell hm-avg">+1.0</td><td class="hm-cell hm-avg">+0.0</td><td class="hm-cell hm-avg">-1.8</td><td class="hm-cell hm-avg">+1.7</td><td class="hm-cell hm-avg">+4.4</td><td class="hm-cell hm-avg">+1.1</td><td class="hm-cell hm-avg">+19.12</td><td class="hm-cell hm-avg">-22.44</td></tr></tbody></table></div>
+
+            <script>
+                (function() {
+                    var SOX_RETURNS = [{"y": 1994, "m": 7, "r": 2.5028297700752744}, {"y": 1994, "m": 8, "r": 10.162910358369395}, {"y": 1994, "m": 9, "r": -4.547809328696953}, {"y": 1994, "m": 10, "r": 10.099798038641538}, {"y": 1994, "m": 11, "r": -2.3982570732939554}, {"y": 1994, "m": 12, "r": 1.2394389370522274}, {"y": 1995, "m": 1, "r": -0.4069010221650825}, {"y": 1995, "m": 2, "r": 16.23480915713277}, {"y": 1995, "m": 3, "r": 7.5663705364641}, {"y": 1995, "m": 4, "r": 13.07937212183728}, {"y": 1995, "m": 5, "r": 8.52725339630862}, {"y": 1995, "m": 6, "r": 13.98374201634694}, {"y": 1995, "m": 7, "r": 15.632871560151665}, {"y": 1995, "m": 8, "r": -2.310823730183719}, {"y": 1995, "m": 9, "r": -0.19954950506231062}, {"y": 1995, "m": 10, "r": -7.445100141216472}, {"y": 1995, "m": 11, "r": -10.640224252651977}, {"y": 1995, "m": 12, "r": -11.801675307903805}, {"y": 1996, "m": 1, "r": -6.942094926912789}, {"y": 1996, "m": 2, "r": -0.2945445639919209}, {"y": 1996, "m": 3, "r": -5.47319131135766}, {"y": 1996, "m": 4, "r": 17.103238766530822}, {"y": 1996, "m": 5, "r": -0.08248734628855807}, {"y": 1996, "m": 6, "r": -15.156367391511024}, {"y": 1996, "m": 7, "r": -10.743519862146004}, {"y": 1996, "m": 8, "r": 8.670003886617238}, {"y": 1996, "m": 9, "r": 10.621975266643862}, {"y": 1996, "m": 10, "r": -0.19204128745234478}, {"y": 1996, "m": 11, "r": 27.17263211085237}, {"y": 1996, "m": 12, "r": 0.9918469303759561}, {"y": 1997, "m": 1, "r": 20.153977244910422}, {"y": 1997, "m": 2, "r": -5.472246635038931}, {"y": 1997, "m": 3, "r": -1.4948839195963042}, {"y": 1997, "m": 4, "r": 5.359867336793392}, {"y": 1997, "m": 5, "r": 9.881377275081816}, {"y": 1997, "m": 6, "r": -1.7702842620481927}, {"y": 1997, "m": 7, "r": 19.78805584235865}, {"y": 1997, "m": 8, "r": 1.9003992349940237}, {"y": 1997, "m": 9, "r": 2.2508021494448696}, {"y": 1997, "m": 10, "r": -20.88574709965053}, {"y": 1997, "m": 11, "r": -3.7263995453598473}, {"y": 1997, "m": 12, "r": -9.296401025659442}, {"y": 1998, "m": 1, "r": 9.672647091644645}, {"y": 1998, "m": 2, "r": 9.442115080388744}, {"y": 1998, "m": 3, "r": -5.6031289318760615}, {"y": 1998, "m": 4, "r": 5.754938647103813}, {"y": 1998, "m": 5, "r": -17.91130281620746}, {"y": 1998, "m": 6, "r": -5.1598492186130045}, {"y": 1998, "m": 7, "r": 3.749034886061335}, {"y": 1998, "m": 8, "r": -24.174012992845743}, {"y": 1998, "m": 9, "r": 9.975708342370408}, {"y": 1998, "m": 10, "r": 23.42905007460147}, {"y": 1998, "m": 11, "r": 16.575279715420265}, {"y": 1998, "m": 12, "r": 14.505962615542403}, {"y": 1999, "m": 1, "r": 19.936677069595156}, {"y": 1999, "m": 2, "r": -15.26697599661356}, {"y": 1999, "m": 3, "r": 4.0616406063152}, {"y": 1999, "m": 4, "r": -0.12408544197227529}, {"y": 1999, "m": 5, "r": 4.823511599391643}, {"y": 1999, "m": 6, "r": 24.816429060489796}, {"y": 1999, "m": 7, "r": 1.9651127616451536}, {"y": 1999, "m": 8, "r": 5.666340199361081}, {"y": 1999, "m": 9, "r": -4.385396138564158}, {"y": 1999, "m": 10, "r": 11.373155856418975}, {"y": 1999, "m": 11, "r": 9.6360390608297}, {"y": 1999, "m": 12, "r": 15.617253421039507}, {"y": 2000, "m": 1, "r": 10.432042729460733}, {"y": 2000, "m": 2, "r": 50.43312400202859}, {"y": 2000, "m": 3, "r": 0.9765437599234409}, {"y": 2000, "m": 4, "r": -0.8672549791402495}, {"y": 2000, "m": 5, "r": -14.783552952024234}, {"y": 2000, "m": 6, "r": 14.23234855357933}, {"y": 2000, "m": 7, "r": -12.860691954017575}, {"y": 2000, "m": 8, "r": 16.011471428471413}, {"y": 2000, "m": 9, "r": -26.14182190934412}, {"y": 2000, "m": 10, "r": -12.886784326657672}, {"y": 2000, "m": 11, "r": -27.612798368424663}, {"y": 2000, "m": 12, "r": 7.378162691616455}, {"y": 2001, "m": 1, "r": 26.98184579564395}, {"y": 2001, "m": 2, "r": -26.080665037206362}, {"y": 2001, "m": 3, "r": 0.7039516834034169}, {"y": 2001, "m": 4, "r": 21.58006749209261}, {"y": 2001, "m": 5, "r": -9.650492524606888}, {"y": 2001, "m": 6, "r": 4.239114755284927}, {"y": 2001, "m": 7, "r": -2.9178517824437944}, {"y": 2001, "m": 8, "r": -7.123528393718057}, {"y": 2001, "m": 9, "r": -33.590412343089795}, {"y": 2001, "m": 10, "r": 19.8876035266135}, {"y": 2001, "m": 11, "r": 15.831888070332251}, {"y": 2001, "m": 12, "r": 0.6185491592626478}, {"y": 2002, "m": 1, "r": 7.032333695964346}, {"y": 2002, "m": 2, "r": -8.597555448529983}, {"y": 2002, "m": 3, "r": 16.524089399784707}, {"y": 2002, "m": 4, "r": -11.675962828477713}, {"y": 2002, "m": 5, "r": -9.411492636634284}, {"y": 2002, "m": 6, "r": -18.620085956198633}, {"y": 2002, "m": 7, "r": -14.613753571689816}, {"y": 2002, "m": 8, "r": -9.291714441636401}, {"y": 2002, "m": 9, "r": -20.636928759922355}, {"y": 2002, "m": 10, "r": 23.887670874383545}, {"y": 2002, "m": 11, "r": 26.55599068394428}, {"y": 2002, "m": 12, "r": -22.565793596333155}, {"y": 2003, "m": 1, "r": -6.053789185187811}, {"y": 2003, "m": 2, "r": 9.531517627542256}, {"y": 2003, "m": 3, "r": -0.4569485088293136}, {"y": 2003, "m": 4, "r": 12.228714459720802}, {"y": 2003, "m": 5, "r": 14.98045039356203}, {"y": 2003, "m": 6, "r": -5.916663247531398}, {"y": 2003, "m": 7, "r": 8.323835035221336}, {"y": 2003, "m": 8, "r": 17.04950641462049}, {"y": 2003, "m": 9, "r": -7.955093402954222}, {"y": 2003, "m": 10, "r": 18.281002062397388}, {"y": 2003, "m": 11, "r": 6.5979297929737655}, {"y": 2003, "m": 12, "r": -3.9978901542530645}, {"y": 2004, "m": 1, "r": 1.2398622084367663}, {"y": 2004, "m": 2, "r": -2.363822080888136}, {"y": 2004, "m": 3, "r": -3.014377882782754}, {"y": 2004, "m": 4, "r": -8.958774956540392}, {"y": 2004, "m": 5, "r": 10.232698935924168}, {"y": 2004, "m": 6, "r": -0.7711797092496119}, {"y": 2004, "m": 7, "r": -14.154075363426807}, {"y": 2004, "m": 8, "r": -10.904594880480694}, {"y": 2004, "m": 9, "r": 3.5523755009527798}, {"y": 2004, "m": 10, "r": 7.30088154652469}, {"y": 2004, "m": 11, "r": 2.8186768022286235}, {"y": 2004, "m": 12, "r": 2.227098532604642}, {"y": 2005, "m": 1, "r": -6.773443093601091}, {"y": 2005, "m": 2, "r": 8.235968965988492}, {"y": 2005, "m": 3, "r": -4.62914718646475}, {"y": 2005, "m": 4, "r": -7.515767062004425}, {"y": 2005, "m": 5, "r": 11.227802151131215}, {"y": 2005, "m": 6, "r": -2.303299825538634}, {"y": 2005, "m": 7, "r": 13.212588386061666}, {"y": 2005, "m": 8, "r": -0.14543513149304182}, {"y": 2005, "m": 9, "r": 0.3313999628957784}, {"y": 2005, "m": 10, "r": -8.979212323934211}, {"y": 2005, "m": 11, "r": 11.32581322599513}, {"y": 2005, "m": 12, "r": -0.44639655109051996}, {"y": 2006, "m": 1, "r": 12.434043740526306}, {"y": 2006, "m": 2, "r": -2.953012064833963}, {"y": 2006, "m": 3, "r": -4.499323082450949}, {"y": 2006, "m": 4, "r": 3.4544139815646093}, {"y": 2006, "m": 5, "r": -10.092663252904426}, {"y": 2006, "m": 6, "r": -4.9533049656567245}, {"y": 2006, "m": 7, "r": -6.556187488691148}, {"y": 2006, "m": 8, "r": 8.833217994102913}, {"y": 2006, "m": 9, "r": 1.2198947000215556}, {"y": 2006, "m": 10, "r": 0.7565432920727455}, {"y": 2006, "m": 11, "r": 4.557553083691461}, {"y": 2006, "m": 12, "r": -2.5009353980023734}, {"y": 2007, "m": 1, "r": -1.7364713345239178}, {"y": 2007, "m": 2, "r": 3.1856700042518336}, {"y": 2007, "m": 3, "r": -1.6851400431750758}, {"y": 2007, "m": 4, "r": 5.878814074491547}, {"y": 2007, "m": 5, "r": -0.9494041166475512}, {"y": 2007, "m": 6, "r": 2.642033678465013}, {"y": 2007, "m": 7, "r": -0.4150405209203672}, {"y": 2007, "m": 8, "r": -0.32860146168612375}, {"y": 2007, "m": 9, "r": 0.5327263355336043}, {"y": 2007, "m": 10, "r": -7.338675430063278}, {"y": 2007, "m": 11, "r": -10.533249861502266}, {"y": 2007, "m": 12, "r": -1.5774948717172974}, {"y": 2008, "m": 1, "r": -12.018431408184565}, {"y": 2008, "m": 2, "r": -3.050142676053273}, {"y": 2008, "m": 3, "r": -1.1808606509727133}, {"y": 2008, "m": 4, "r": 11.984648755047148}, {"y": 2008, "m": 5, "r": 7.799358256127544}, {"y": 2008, "m": 6, "r": -11.324667184211064}, {"y": 2008, "m": 7, "r": -7.4202856938716675}, {"y": 2008, "m": 8, "r": 3.508778526854861}, {"y": 2008, "m": 9, "r": -13.017967156713581}, {"y": 2008, "m": 10, "r": -21.968786930056485}, {"y": 2008, "m": 11, "r": -17.21718608484083}, {"y": 2008, "m": 12, "r": 7.026832268858871}, {"y": 2009, "m": 1, "r": -1.8428635979889783}, {"y": 2009, "m": 2, "r": -4.446362600154581}, {"y": 2009, "m": 3, "r": 16.035177719652953}, {"y": 2009, "m": 4, "r": 11.961367926529437}, {"y": 2009, "m": 5, "r": 4.943333013437626}, {"y": 2009, "m": 6, "r": -3.0076310255935526}, {"y": 2009, "m": 7, "r": 14.664638887687309}, {"y": 2009, "m": 8, "r": 1.4714663568317548}, {"y": 2009, "m": 9, "r": 6.3916675786656425}, {"y": 2009, "m": 10, "r": -8.945514857540292}, {"y": 2009, "m": 11, "r": 4.53120363614065}, {"y": 2009, "m": 12, "r": 16.081282964743707}, {"y": 2010, "m": 1, "r": -12.180821842075964}, {"y": 2010, "m": 2, "r": 7.210420950813663}, {"y": 2010, "m": 3, "r": 8.177425240666137}, {"y": 2010, "m": 4, "r": 2.5915922771056312}, {"y": 2010, "m": 5, "r": -5.427181977985667}, {"y": 2010, "m": 6, "r": -6.568075023508557}, {"y": 2010, "m": 7, "r": 4.968405167655663}, {"y": 2010, "m": 8, "r": -11.845992836623823}, {"y": 2010, "m": 9, "r": 13.577677754055447}, {"y": 2010, "m": 10, "r": 6.7002706071428815}, {"y": 2010, "m": 11, "r": 4.6908490182519085}, {"y": 2010, "m": 12, "r": 5.562394257826446}, {"y": 2011, "m": 1, "r": 6.966636377823942}, {"y": 2011, "m": 2, "r": 4.111140484911566}, {"y": 2011, "m": 3, "r": -4.6356482473453}, {"y": 2011, "m": 4, "r": 2.7894669415686324}, {"y": 2011, "m": 5, "r": -2.2154977109100953}, {"y": 2011, "m": 6, "r": -6.653776067762907}, {"y": 2011, "m": 7, "r": -5.704886880446135}, {"y": 2011, "m": 8, "r": -8.05034209436678}, {"y": 2011, "m": 9, "r": -4.769667729036438}, {"y": 2011, "m": 10, "r": 14.069412041698168}, {"y": 2011, "m": 11, "r": -3.4075870638123686}, {"y": 2011, "m": 12, "r": -2.378657641860712}, {"y": 2012, "m": 1, "r": 12.210514680576152}, {"y": 2012, "m": 2, "r": 3.7242653923322924}, {"y": 2012, "m": 3, "r": 3.4113682633457474}, {"y": 2012, "m": 4, "r": -5.756428770010288}, {"y": 2012, "m": 5, "r": -10.890446778095676}, {"y": 2012, "m": 6, "r": 4.639356235421367}, {"y": 2012, "m": 7, "r": -0.4514061829884568}, {"y": 2012, "m": 8, "r": 3.2471571498592664}, {"y": 2012, "m": 9, "r": -3.5110313290082766}, {"y": 2012, "m": 10, "r": -3.9867085233912887}, {"y": 2012, "m": 11, "r": 1.9943893819481577}, {"y": 2012, "m": 12, "r": 2.59382697923427}, {"y": 2013, "m": 1, "r": 7.464982974010555}, {"y": 2013, "m": 2, "r": 3.3678175869175693}, {"y": 2013, "m": 3, "r": 2.350982974592219}, {"y": 2013, "m": 4, "r": 1.7633814924371745}, {"y": 2013, "m": 5, "r": 5.461792315086244}, {"y": 2013, "m": 6, "r": -0.04268019651905683}, {"y": 2013, "m": 7, "r": 1.9960306235102947}, {"y": 2013, "m": 8, "r": -4.202768350196524}, {"y": 2013, "m": 9, "r": 7.238359947923424}, {"y": 2013, "m": 10, "r": 3.312758024255516}, {"y": 2013, "m": 11, "r": 0.6231642676704987}, {"y": 2013, "m": 12, "r": 4.856448661807937}, {"y": 2014, "m": 1, "r": -1.0934034167730253}, {"y": 2014, "m": 2, "r": 6.54787121464207}, {"y": 2014, "m": 3, "r": 4.063276599351512}, {"y": 2014, "m": 4, "r": -1.8355693681195797}, {"y": 2014, "m": 5, "r": 4.100917991177417}, {"y": 2014, "m": 6, "r": 6.060802246978043}, {"y": 2014, "m": 7, "r": -4.46275615392803}, {"y": 2014, "m": 8, "r": 6.205252730558537}, {"y": 2014, "m": 9, "r": -1.0492087611390932}, {"y": 2014, "m": 10, "r": 0.3727610818846947}, {"y": 2014, "m": 11, "r": 7.003090520340767}, {"y": 2014, "m": 12, "r": 0.164786201607738}, {"y": 2015, "m": 1, "r": -4.91067897979665}, {"y": 2015, "m": 2, "r": 9.417584038046375}, {"y": 2015, "m": 3, "r": -2.6824380172700493}, {"y": 2015, "m": 4, "r": -1.321389932059904}, {"y": 2015, "m": 5, "r": 8.61443369566909}, {"y": 2015, "m": 6, "r": -8.702592862224764}, {"y": 2015, "m": 7, "r": -5.032768258417267}, {"y": 2015, "m": 8, "r": -5.454208048775996}, {"y": 2015, "m": 9, "r": -1.3599760829760115}, {"y": 2015, "m": 10, "r": 9.91987141837554}, {"y": 2015, "m": 11, "r": 2.206725032630942}, {"y": 2015, "m": 12, "r": -2.017313093921885}, {"y": 2016, "m": 1, "r": -7.505876478410841}, {"y": 2016, "m": 2, "r": 1.3736789167632153}, {"y": 2016, "m": 3, "r": 8.80552162587747}, {"y": 2016, "m": 4, "r": -4.661021304820865}, {"y": 2016, "m": 5, "r": 8.370774513912513}, {"y": 2016, "m": 6, "r": -1.0995771280137723}, {"y": 2016, "m": 7, "r": 10.859231749612459}, {"y": 2016, "m": 8, "r": 4.525411440839728}, {"y": 2016, "m": 9, "r": 4.257123814525253}, {"y": 2016, "m": 10, "r": -1.445662566734378}, {"y": 2016, "m": 11, "r": 6.794000126884818}, {"y": 2016, "m": 12, "r": 3.0700309162817514}, {"y": 2017, "m": 1, "r": 4.171131953154689}, {"y": 2017, "m": 2, "r": 2.6581072147239326}, {"y": 2017, "m": 3, "r": 4.334731407661928}, {"y": 2017, "m": 4, "r": -0.5803831298687364}, {"y": 2017, "m": 5, "r": 8.541765252749018}, {"y": 2017, "m": 6, "r": -5.177659149574546}, {"y": 2017, "m": 7, "r": 4.854527309148886}, {"y": 2017, "m": 8, "r": 2.6871891926125837}, {"y": 2017, "m": 9, "r": 5.153855625525009}, {"y": 2017, "m": 10, "r": 8.86459419178918}, {"y": 2017, "m": 11, "r": -0.23988025796099197}, {"y": 2017, "m": 12, "r": -1.5323562336866279}, {"y": 2018, "m": 1, "r": 8.654877853705791}, {"y": 2018, "m": 2, "r": 0.03819460383767903}, {"y": 2018, "m": 3, "r": -2.4316819607824858}, {"y": 2018, "m": 4, "r": -6.358642369448196}, {"y": 2018, "m": 5, "r": 10.816455556509263}, {"y": 2018, "m": 6, "r": -4.7353189868110945}, {"y": 2018, "m": 7, "r": 4.093021354174894}, {"y": 2018, "m": 8, "r": 2.466597526189678}, {"y": 2018, "m": 9, "r": -2.459317880269684}, {"y": 2018, "m": 10, "r": -12.031545325460995}, {"y": 2018, "m": 11, "r": 3.102380873573824}, {"y": 2018, "m": 12, "r": -6.811062705992425}, {"y": 2019, "m": 1, "r": 10.121446837010877}, {"y": 2019, "m": 2, "r": 6.140287829500561}, {"y": 2019, "m": 3, "r": 3.355803601860908}, {"y": 2019, "m": 4, "r": 11.513356609480496}, {"y": 2019, "m": 5, "r": -16.707578238134605}, {"y": 2019, "m": 6, "r": 12.558433279429574}, {"y": 2019, "m": 7, "r": 5.721882896300139}, {"y": 2019, "m": 8, "r": -2.4325029749119715}, {"y": 2019, "m": 9, "r": 3.5769312975303578}, {"y": 2019, "m": 10, "r": 5.932315682638332}, {"y": 2019, "m": 11, "r": 3.974031097095143}, {"y": 2019, "m": 12, "r": 7.733978235614536}, {"y": 2020, "m": 1, "r": -3.22714620104808}, {"y": 2020, "m": 2, "r": -4.7147101906846896}, {"y": 2020, "m": 3, "r": -11.430401443366144}, {"y": 2020, "m": 4, "r": 14.606877405957114}, {"y": 2020, "m": 5, "r": 7.003650602108907}, {"y": 2020, "m": 6, "r": 7.770619648728175}, {"y": 2020, "m": 7, "r": 7.010978281897782}, {"y": 2020, "m": 8, "r": 5.805066660114836}, {"y": 2020, "m": 9, "r": -0.7215359443275157}, {"y": 2020, "m": 10, "r": 0.09044904239768944}, {"y": 2020, "m": 11, "r": 18.58024201568874}, {"y": 2020, "m": 12, "r": 4.956279552378145}, {"y": 2021, "m": 1, "r": 3.2759820470398853}, {"y": 2021, "m": 2, "r": 6.253378298386196}, {"y": 2021, "m": 3, "r": 1.8685437579964363}, {"y": 2021, "m": 4, "r": -0.5104082469084953}, {"y": 2021, "m": 5, "r": 2.495024705870066}, {"y": 2021, "m": 6, "r": 4.981861225928295}, {"y": 2021, "m": 7, "r": 0.33539404439663445}, {"y": 2021, "m": 8, "r": 1.8230118864471487}, {"y": 2021, "m": 9, "r": -4.670654242619516}, {"y": 2021, "m": 10, "r": 5.929238493392762}, {"y": 2021, "m": 11, "r": 11.066939098081676}, {"y": 2021, "m": 12, "r": 2.9466076049675975}, {"y": 2022, "m": 1, "r": -11.731881041694404}, {"y": 2022, "m": 2, "r": -1.5411052518400912}, {"y": 2022, "m": 3, "r": -0.015454866770292343}, {"y": 2022, "m": 4, "r": -14.851560506434092}, {"y": 2022, "m": 5, "r": 6.128968735928785}, {"y": 2022, "m": 6, "r": -17.50546042564296}, {"y": 2022, "m": 7, "r": 16.073932227995112}, {"y": 2022, "m": 8, "r": -9.765296227682695}, {"y": 2022, "m": 9, "r": -13.845198356571947}, {"y": 2022, "m": 10, "r": 3.3706161029092923}, {"y": 2022, "m": 11, "r": 18.553551365880026}, {"y": 2022, "m": 12, "r": -10.426445692282899}, {"y": 2023, "m": 1, "r": 15.394662866774725}, {"y": 2023, "m": 2, "r": 1.2481509308346195}, {"y": 2023, "m": 3, "r": 9.210084699359978}, {"y": 2023, "m": 4, "r": -7.301156004150948}, {"y": 2023, "m": 5, "r": 15.299317369446836}, {"y": 2023, "m": 6, "r": 6.367467994888373}, {"y": 2023, "m": 7, "r": 5.133861717767417}, {"y": 2023, "m": 8, "r": -4.938328036579842}, {"y": 2023, "m": 9, "r": -6.446320060169741}, {"y": 2023, "m": 10, "r": -6.35939725533474}, {"y": 2023, "m": 11, "r": 15.818022461554696}, {"y": 2023, "m": 12, "r": 12.105797895631062}, {"y": 2024, "m": 1, "r": 2.0464690833496366}, {"y": 2024, "m": 2, "r": 10.936605440708181}, {"y": 2024, "m": 3, "r": 3.77180155384944}, {"y": 2024, "m": 4, "r": -4.7278334280654635}, {"y": 2024, "m": 5, "r": 9.630455511164133}, {"y": 2024, "m": 6, "r": 6.809982348581258}, {"y": 2024, "m": 7, "r": -4.368937149979103}, {"y": 2024, "m": 8, "r": -1.4209400224099662}, {"y": 2024, "m": 9, "r": 0.2760366684672213}, {"y": 2024, "m": 10, "r": -4.374781193923938}, {"y": 2024, "m": 11, "r": -0.4081455785364128}, {"y": 2024, "m": 12, "r": 1.0833140477888359}, {"y": 2025, "m": 1, "r": 0.7212936849935832}, {"y": 2025, "m": 2, "r": -4.966258815682045}, {"y": 2025, "m": 3, "r": -10.412121974484712}, {"y": 2025, "m": 4, "r": -0.9446432881640541}, {"y": 2025, "m": 5, "r": 12.481300264197255}, {"y": 2025, "m": 6, "r": 16.571459182080737}, {"y": 2025, "m": 7, "r": 1.106633728057874}, {"y": 2025, "m": 8, "r": 1.0881043306846658}, {"y": 2025, "m": 9, "r": 12.363508699276114}, {"y": 2025, "m": 10, "r": 13.482961146967536}, {"y": 2025, "m": 11, "r": -2.815324686834146}, {"y": 2025, "m": 12, "r": 0.8253201892447385}, {"y": 2026, "m": 1, "r": 12.922822921154676}, {"y": 2026, "m": 2, "r": 1.2489876146360264}, {"y": 2026, "m": 3, "r": -6.299661715784582}, {"y": 2026, "m": 4, "r": 38.42149554516244}, {"y": 2026, "m": 5, "r": 22.14152769266857}, {"y": 2026, "m": 6, "r": 11.049482446334991}, {"y": 2026, "m": 7, "r": -20.60706207402936}, {"y": 2026, "m": 8, "r": 1.9800914237681422}, {"y": 2026, "m": 9, "r": 9.480412577461136}, {"y": 2026, "m": 10, "r": -15.360508863988334}];
+                    var CURRENT_MONTH = 11;
+                    var CURRENT_MONTH_LIVE = {"y": 2026, "m": 11, "r": -21.332694278501034};
+                    var MONTH_LABELS = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+
+                    function fmtPct(v, digits) {
+                        digits = (digits === undefined) ? 1 : digits;
+                        return (v > 0 ? '+' : '') + v.toFixed(digits) + '%';
+                    }
+
+                    function filterByYears(years) {
+                        if (years === 'all') return SOX_RETURNS;
+                        var last = SOX_RETURNS[SOX_RETURNS.length - 1];
+                        var cutoffYear = last.y - years;
+                        return SOX_RETURNS.filter(function(d) {
+                            return (d.y > cutoffYear) || (d.y === cutoffYear && d.m > last.m);
+                        });
+                    }
+
+                    function computeStats(data) {
+                        var byMonth = {};
+                        for (var m = 1; m <= 12; m++) byMonth[m] = [];
+                        data.forEach(function(d) { byMonth[d.m].push(d.r); });
+                        var stats = {};
+                        for (var m2 = 1; m2 <= 12; m2++) {
+                            var arr = byMonth[m2];
+                            var n = arr.length;
+                            var avg = n ? arr.reduce(function(a, b) { return a + b; }, 0) / n : 0;
+                            var winRate = n ? (arr.filter(function(v) { return v > 0; }).length / n * 100) : 0;
+                            stats[m2] = { avg: avg, winRate: winRate, n: n };
+                        }
+                        for (var m3 = 1; m3 <= 12; m3++) {
+                            var mb = (m3 % 12) + 1, mc = ((m3 + 1) % 12) + 1, md = ((m3 + 2) % 12) + 1;
+                            var next3 = stats[mb].avg + stats[mc].avg + stats[md].avg;
+                            stats[m3].next3Sum = next3;
+                            stats[m3].buy = stats[m3].winRate >= 60 && next3 >= 5;
+                        }
+                        return stats;
+                    }
+
+                    function renderVerdict(stats) {
+                        var s = stats[CURRENT_MONTH];
+                        var reasons = [];
+                        if (s.winRate >= 60) reasons.push('歷史勝率 ' + s.winRate.toFixed(0) + '%（≥60% 門檻）');
+                        if (s.next3Sum >= 5) reasons.push('未來三個月 Avg 合計 ' + fmtPct(s.next3Sum) + '（≥5% 門檻）');
+                        var nextBuy = [];
+                        for (var i = 1; i <= 12; i++) {
+                            var mm = ((CURRENT_MONTH - 1 + i) % 12) + 1;
+                            if (stats[mm].buy) nextBuy.push(MONTH_LABELS[mm - 1]);
+                            if (nextBuy.length >= 3) break;
+                        }
+                        var verdict = s.buy ? '✓ 符合買進訊號' : '－ 中性 / 觀望';
+                        var color = s.buy ? 'var(--accent-gold)' : 'var(--text-muted)';
+                        var body;
+                        if (s.buy) {
+                            body = MONTH_LABELS[CURRENT_MONTH - 1] + '符合買進條件（' + reasons.join('、') + '），統計上屬於 SOX 的偏多季節區間。';
+                        } else {
+                            body = MONTH_LABELS[CURRENT_MONTH - 1] + '目前未觸發買進條件（歷史勝率 ' + s.winRate.toFixed(0) + '%、未來三個月 Avg 合計 ' + fmtPct(s.next3Sum) + '，兩項門檻皆未達標），統計上建議中性看待。';
+                        }
+                        if (nextBuy.length) body += ' 接下來最近3個符合買進訊號的月份（僅列前3個，之後可能還有，詳見下表）：<strong>' + nextBuy.join('、') + '</strong>。';
+
+                        if (CURRENT_MONTH_LIVE && CURRENT_MONTH_LIVE.m === CURRENT_MONTH) {
+                            var diff = CURRENT_MONTH_LIVE.r - s.avg;
+                            var cmpWord = diff > 0 ? '高於' : (diff < 0 ? '低於' : '持平於');
+                            body += ' 即時追蹤：' + MONTH_LABELS[CURRENT_MONTH - 1] + '至今（尚未收官）累積報酬 <strong>' +
+                                fmtPct(CURRENT_MONTH_LIVE.r) + '</strong>，' + cmpWord + '歷史同月平均 ' + fmtPct(s.avg) +
+                                '（差 ' + fmtPct(diff) + ' 個百分點），僅供對照，未納入上方歷史統計與訊號判定。';
+                        }
+
+                        var box = document.getElementById('szVerdictBox');
+                        box.style.borderLeftColor = color;
+                        box.innerHTML = '<h4 style="color:' + color + ';">' + MONTH_LABELS[CURRENT_MONTH - 1] + '效應：' + verdict + '</h4><p>' + body + '</p>';
+                    }
+
+                    function renderChart(stats) {
+                        var w = 700, h = 220, padL = 8, padR = 8, padT = 10, padB = 26;
+                        var plotW = w - padL - padR, plotH = h - padT - padB;
+                        var zeroY = padT + plotH / 2;
+                        var avgs = [];
+                        for (var m = 1; m <= 12; m++) avgs.push(stats[m].avg);
+                        var maxAbs = Math.max(5, Math.max.apply(null, avgs.map(Math.abs)));
+                        var scale = (plotH / 2) / (maxAbs * 1.15);
+                        var slot = plotW / 12, barW = slot * 0.56;
+
+                        var parts = ['<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="' + h + '" style="overflow:visible; font-family:sans-serif;">',
+                            '<line x1="' + padL + '" y1="' + zeroY.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + zeroY.toFixed(1) + '" stroke="#475569" stroke-width="1"/>'];
+                        for (var m2 = 1; m2 <= 12; m2++) {
+                            var s = stats[m2];
+                            var cx = padL + slot * (m2 - 1) + slot / 2;
+                            var barH = Math.abs(s.avg) * scale;
+                            var y = s.avg >= 0 ? zeroY - barH : zeroY;
+                            var color = s.avg >= 0 ? '#ef4444' : '#10b981';
+                            if (m2 === CURRENT_MONTH) {
+                                parts.push('<rect x="' + (cx - slot * 0.42).toFixed(1) + '" y="' + padT + '" width="' + (slot * 0.84).toFixed(1) + '" height="' + plotH + '" fill="none" stroke="#f8fafc" stroke-width="1.5" stroke-dasharray="3,3" rx="6"/>');
+                            }
+                            parts.push('<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(barH, 1.5).toFixed(1) + '" rx="3" fill="' + color + '"/>');
+                            var labelY = s.avg >= 0 ? (y - 6) : (y + barH + 13);
+                            parts.push('<text x="' + cx.toFixed(1) + '" y="' + labelY.toFixed(1) + '" text-anchor="middle" font-size="10" fill="#94a3b8">' + fmtPct(s.avg) + '</text>');
+                            var tickAttr = (m2 === CURRENT_MONTH) ? 'font-weight="700" fill="#f8fafc"' : 'fill="#94a3b8"';
+                            parts.push('<text x="' + cx.toFixed(1) + '" y="' + (h - 8) + '" text-anchor="middle" font-size="11" ' + tickAttr + '>' + MONTH_LABELS[m2 - 1] + '</text>');
+                            if (s.buy) {
+                                var dotY = s.avg >= 0 ? (y - 16) : (y + barH + 21);
+                                parts.push('<circle cx="' + cx.toFixed(1) + '" cy="' + dotY.toFixed(1) + '" r="3" fill="#fbbf24"/>');
+                            }
+                        }
+                        parts.push('</svg>');
+                        document.getElementById('szChartContainer').innerHTML = parts.join('');
+                    }
+
+                    function renderTable(stats) {
+                        var rows = [];
+                        for (var m = 1; m <= 12; m++) {
+                            var s = stats[m];
+                            var rowStyle = (m === CURRENT_MONTH) ? ' style="background:rgba(251,191,36,0.08);"' : '';
+                            var pin = (m === CURRENT_MONTH) ? ' 📍' : '';
+                            var signal = s.buy ? '✓ 買進訊號' : '－';
+                            var liveCell = (CURRENT_MONTH_LIVE && CURRENT_MONTH_LIVE.m === m) ? fmtPct(CURRENT_MONTH_LIVE.r) : '－';
+                            rows.push('<tr' + rowStyle + '><td><strong>' + MONTH_LABELS[m - 1] + pin + '</strong></td><td>' +
+                                s.winRate.toFixed(0) + '%</td><td>' + fmtPct(s.avg) + '</td><td>' + fmtPct(s.next3Sum) + '</td><td>' + liveCell + '</td><td>' + signal + '</td></tr>');
+                        }
+                        document.getElementById('szTableBody').innerHTML = rows.join('');
+                    }
+
+                    function renderMeta(data) {
+                        var el = document.getElementById('szMetaLine');
+                        if (!el || !data.length) return;
+                        var first = data[0], last = data[data.length - 1];
+                        el.innerHTML = '資料期間：' + first.y + '年' + first.m + '月 ～ ' + last.y + '年' + last.m + '月（共 ' + data.length +
+                            ' 個完整月份，已排除未收官之進行中月份；「本月至今」欄為即時累積，僅供對照）。' +
+                            ' SOX 為指數無法直接交易，實務上多透過 SOXX/SMH 等 ETF 或成分股曝險；本統計僅供季節性參考，不構成投資建議。';
+                    }
+
+                    function render(years) {
+                        var data = filterByYears(years);
+                        var stats = computeStats(data);
+                        renderVerdict(stats);
+                        renderChart(stats);
+                        renderTable(stats);
+                        renderMeta(data);
+                    }
+
+                    var chips = document.querySelectorAll('.lookback-chip');
+                    chips.forEach(function(chip) {
+                        chip.addEventListener('click', function() {
+                            chips.forEach(function(c) { c.classList.remove('active'); });
+                            chip.classList.add('active');
+                            var years = chip.dataset.years === 'all' ? 'all' : parseInt(chip.dataset.years, 10);
+                            render(years);
+                        });
+                    });
+                })();
+            </script>
+        
+        </div>
+
+        <!-- Section 8: Taiwan Stock Opening Strategy -->
+        <div class="taiwan-box">
+            <div class="taiwan-header">
+                <span>🇹🇼</span> 台灣看盤重點與開盤策略 (Taiwan Opening Strategy)
+            </div>
+            <div style="font-size: 0.95rem; line-height: 1.8;">
+                <p>• <strong>台積電 ADR (TSM) 觀察</strong>：最新報價 318.71 (-9.48%)。台積電 ADR 走勢為台股開盤指數波動之直接扣抵指標，若 ADR 承壓，大盤開盤指數將面臨點數調整壓力。</p>
+                <p>• <strong>匯率動態 (USD/TWD)</strong>：美元兌新台幣報 32.96 (+0.03%)，需密切留意外資淨匯出與期貨空單避險減碼趨勢。</p>
+                <p>• <strong>觀盤戰略</strong>：面對台股上週創下單週狂瀉 7,641.83 點（-17.5%）與單日融資大減 491.41 億元的史上最劇烈槓桿出清，今日開盤將成為「美股晶片重挫外溢（夜盤 33,919 點）」與「政府最高規格救市組合拳」的正面決戰。週末財政部正式證實國安基金已進場護盤，金管會同步於今日（11/23）全面啟動「限空令 3.0」——取消 3.5% 跌幅門檻、對全市場上市櫃個股一律禁止平盤以下融券及借券放空，並將融券保證金成數拉升至史上最高的 150% 及暫停新發認售權證，等於直接鎖死現貨空方順勢追殺的槓桿通道；搭配證交所週末與十大券商研議將融資維持率由 130% 調降至 120% 以緩解 6,462 戶追繳斷頭壓力，且外資上週五現貨賣超已由前幾日逾 700 億大幅收斂至 94.13 億元，顯示恐慌殺盤主力已轉為內資斷頭與自營商避險砍倉（-340.84 億元）。在籌碼劇烈清洗與政策護盤底線雙重疊加下，早盤若因反映夜盤重挫而大幅開低，反而具備檢驗「開低走高、爆量換手收下影線」的政策底築底契機。 今日開盤三大實戰觀察重點：(1) 檢驗全面禁止平盤下放空生效首日，台積電於 1,900～2,000 元大關及加權指數於 34,000 點附近是否浮現國安基金與八大公股強勢點火的承接量能；(2) 追蹤金管會對券商建議「融資維持率下限由 130% 放寬至 120%」之盤中或盤後核定進度，此舉將直接決定中小型櫃買股（上週五暴跌 7.72%）斷頭賣壓能否迅速止血；(3) 留意新台幣匯率（32.96 元）在 33 元關卡前央行的穩匯姿態，以及美股感恩節假期縮短交易週（週四休市）前，今晚美股期指與輝達對 SEC 調查報導之官方澄清反應。</p>
+            </div>
+        </div>
+
+        <footer>FinLab Daily Automated Morning Report System © 2026 · Edited by Hsiu-Chuan Lee</footer>
+    </div>
+
+    <script>
+        // Embedded at generation time so the history dropdown works even when this
+        // file is opened directly (file://), where fetch() against reports.json
+        // is blocked by the browser. If served over http(s), the fetch below still
+        // runs first and wins with the freshest list.
+        const EMBEDDED_REPORTS = [{"date": "2026-11-23", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-11-23.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-11-20", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-11-20.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-11-19", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-11-19.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-11-17", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-11-17.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-11-16", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-11-16.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-11-13", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-11-13.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-11-12", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-11-12.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-11-11", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-11-11.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-11-10", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-11-10.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-11-09", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-11-09.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-11-06", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-11-06.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-11-05", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-11-05.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-11-04", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-11-04.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-11-03", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-11-03.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-11-02", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-11-02.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-10-30", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-10-30.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-10-29", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-10-29.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-10-28", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-10-28.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-10-27", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-10-27.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-10-22", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-10-22.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-10-21", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-10-21.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-10-20", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-10-20.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-10-19", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-10-19.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-10-16", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-10-16.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-10-15", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-10-15.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-10-14", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-10-14.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-10-13", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-10-13.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-10-12", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-10-12.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-10-08", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-10-08.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-10-07", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-10-07.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-10-06", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-10-06.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-10-05", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-10-05.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-10-02", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-10-02.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-10-01", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-10-01.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-09-30", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-09-30.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-09-29", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-09-29.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-09-24", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-09-24.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-09-23", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-09-23.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-09-22", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-09-22.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-09-21", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-09-21.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-09-18", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-09-18.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-09-17", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-09-17.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-09-16", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-09-16.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-09-15", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-09-15.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-09-11", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-09-11.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-09-10", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-09-10.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-09-09", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-09-09.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-09-08", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-09-08.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-09-07", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-09-07.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-09-04", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-09-04.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-09-03", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-09-03.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-09-02", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-09-02.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-09-01", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-09-01.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-08-31", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-08-31.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-08-28", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-08-28.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-08-27", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-08-27.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-08-26", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-08-26.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-08-25", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-08-25.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-08-24", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-08-24.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-08-21", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-08-21.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-08-20", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-08-20.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-08-19", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-08-19.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-08-17", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-08-17.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-08-14", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-08-14.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-08-13", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-08-13.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-08-12", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-08-12.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-08-11", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-08-11.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-08-10", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-08-10.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-08-07", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-08-07.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-08-06", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-08-06.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-08-05", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-08-05.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-08-04", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-08-04.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-08-03", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-08-03.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-07-31", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-07-31.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-07-30", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-07-30.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-07-29", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-07-29.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-07-28", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-07-28.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-07-27", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-07-27.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-07-26", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-07-26.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-07-25", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-07-25.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}, {"date": "2026-07-24", "title": "全球市場觀盤與台股開盤焦點", "filename": "2026-07-24.html", "summary": "包含觀盤速覽重點、美股四大指數與費半日內走勢圖、匯率/債市/黃金大宗商品與區域股市分析"}];
+
+        function populateHistorySelect(data) {
+            const selector = document.getElementById('quickHistorySelect');
+            if (!selector) return;
+            selector.innerHTML = '<option value="">📅 切換歷史日報...</option>';
+            data.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.filename;
+                opt.textContent = `${item.date} ${item.date === '2026-11-23' ? '(本日)' : ''}`;
+                if (item.date === '2026-11-23') opt.selected = true;
+                selector.appendChild(opt);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            fetch('reports.json?t=' + new Date().getTime())
+                .then(res => res.json())
+                .then(data => populateHistorySelect(data))
+                .catch(err => {
+                    console.log('reports.json fetch failed (expected when opening this file directly); using embedded list.', err);
+                    populateHistorySelect(EMBEDDED_REPORTS);
+                });
+        });
+    </script>
+</body>
+</html>
